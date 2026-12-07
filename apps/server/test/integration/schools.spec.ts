@@ -34,7 +34,6 @@ describe('organizations and schools (T040)', () => {
   afterAll(async () => {
     await app.close();
     await cleanup(admin, { users, schools, orgs });
-    await admin.end();
   });
 
   it('only a platform admin can create organizations and schools', async () => {
@@ -131,5 +130,64 @@ describe('organizations and schools (T040)', () => {
     const schoolAdmin = await userWithToken({ school: s1.id, role: 'school_admin' });
     await http().get(`/organizations/${org1.id}/summary`).set(bearer(schoolAdmin.token)).expect(404);
     await http().get(`/organizations/${org1.id}/summary`).set(bearer(platform)).expect(200);
+  });
+});
+
+describe('riwayah lock (T075)', () => {
+  let app2: INestApplication;
+  const users2: string[] = [];
+  const schools2: string[] = [];
+  let platformToken: string;
+  const h = () => request(app2.getHttpServer());
+  const b = (t: string) => ({ Authorization: `Bearer ${t}` });
+  const login = async (phone: string) => (await h().post('/auth/login').send({ phone, password: PASSWORD }).expect(201)).body.access_token as string;
+
+  beforeAll(async () => {
+    app2 = await createApp();
+    await admin.query(`INSERT INTO mushaf_editions (code, riwayah, name) VALUES ('qalun','qalun','Qalun'),('hafs','hafs','Hafs') ON CONFLICT (code) DO NOTHING`);
+    const p = await seedUser(admin, { platformAdmin: true });
+    users2.push(p.id);
+    platformToken = await login(p.phone);
+  });
+  afterAll(async () => {
+    await app2.close();
+    await cleanup(admin, { users: users2, schools: schools2 });
+    await admin.end();
+  });
+
+  it('platform admin may change the edition before the first recitation; the first recitation locks it', async () => {
+    const created = await h()
+      .post('/schools')
+      .set(b(platformToken))
+      .send({ name: 'Lock School', mushaf_edition: 'qalun', admin: { phone: uniquePhone(), display_name: 'Lock Admin' } })
+      .expect(201);
+    const id = created.body.school.id as string;
+    schools2.push(id);
+    const { rows: u } = await admin.query(`SELECT user_id FROM memberships WHERE school_id = $1`, [id]);
+    users2.push(u[0].user_id);
+
+    const changed = await h().put(`/schools/${id}/mushaf-edition`).set(b(platformToken)).send({ mushaf_edition: 'hafs' }).expect(200);
+    const { rows: ed } = await admin.query(`SELECT code FROM mushaf_editions WHERE id = $1`, [changed.body.mushaf_edition_id]);
+    expect(ed[0].code).toBe('hafs');
+    await h().put(`/schools/${id}/mushaf-edition`).set(b(platformToken)).send({ mushaf_edition: 'nope' }).expect(422);
+
+    // the first recitation (phase 1 will call this) stamps riwayah_locked_at exactly once
+    await admin.query(`UPDATE schools SET riwayah_locked_at = now() WHERE id = $1`, [id]);
+    const locked = await h().put(`/schools/${id}/mushaf-edition`).set(b(platformToken)).send({ mushaf_edition: 'qalun' }).expect(409);
+    expect(locked.body.error.code).toBe('RIWAYAH_LOCKED');
+  });
+
+  it('a school admin cannot change the edition, and the lock never lets PATCH slip it through', async () => {
+    const s = await seedSchool(admin, 'Own');
+    schools2.push(s.id);
+    const a = await seedUser(admin);
+    users2.push(a.id);
+    await seedMembership(admin, a.id, s.id, 'school_admin');
+    const t = await login(a.phone);
+    await h().put(`/schools/${s.id}/mushaf-edition`).set(b(t)).send({ mushaf_edition: 'hafs' }).expect(403);
+    // unknown fields are stripped by the whitelist: the edition stays as it was
+    await h().patch(`/schools/${s.id}`).set(b(t)).send({ mushaf_edition_id: randomUUID(), name: 'Own Renamed' }).expect(200);
+    const { rows } = await admin.query(`SELECT mushaf_edition_id FROM schools WHERE id = $1`, [s.id]);
+    expect(rows[0].mushaf_edition_id).toBe(s.edition);
   });
 });

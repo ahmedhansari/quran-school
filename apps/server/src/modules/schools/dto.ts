@@ -21,3 +21,7 @@ export class UpdateSchoolDto {
   study_days?: number[];
   @IsOptional() @IsInt() @Min(0) @Max(6) weekly_summary_day?: number;
 }
+
+export class SetMushafEditionDto {
+  @IsString() @MaxLength(40) mushaf_edition!: string;
+}
