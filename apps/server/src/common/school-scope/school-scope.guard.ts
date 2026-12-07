@@ -1,5 +1,5 @@
+import { AppError } from '../errors/app-error.js';
 import {
-  BadRequestException,
   type CanActivate,
   type ExecutionContext,
   Injectable,
@@ -29,7 +29,7 @@ export class SchoolScopeGuard implements CanActivate {
 
     const schoolId = req.headers['x-school-id'];
     if (typeof schoolId !== 'string' || !UUID.test(schoolId)) {
-      throw new BadRequestException('X-School-Id header must be a UUID');
+      throw new AppError(422, 'VALIDATION_FAILED', 'X-School-Id header must be a UUID');
     }
     const isMember = user.memberships.some((m) => m.school_id === schoolId);
     if (!isMember && !user.isPlatformAdmin) throw new NotFoundException();

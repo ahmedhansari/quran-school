@@ -28,10 +28,10 @@
 - [x] T011 سياسات RLS في `apps/server/prisma/rls/*.sql` + سكربت `db:rls` + مستخدم قاعدة بيانات `app_user` بلا BYPASSRLS
 - [x] T012 اختبار (Vitest، وpostgres محلي أو خدمة CI بدل Testcontainers): `test/isolation/rls.spec.ts` يتصل كـ `app_user` دون ضبط `app.school_id` ويتوقع صفر صفوف، ثم بمدرسة A ويتوقع عدم رؤية B
 - [x] T013 `common/school-scope`: guard يحدد المدرسة من `X-School-Id` والعضوية، وPrisma extension يغلّف كل استعلام بمعاملة `SET LOCAL app.school_id`
-- [ ] T014 [P] `common/errors`: فلتر أخطاء موحّد بالرموز في contracts/api.md
-- [ ] T015 [P] `common/app-version`: interceptor يقرأ `X-App-Version` ويرد 426 لما هو أقدم من `MIN_SUPPORTED_APP_VERSION`
-- [ ] T016 [P] `common/audit`: interceptor + decorator `@Audited('student.read')` يكتب في `audit_log`
-- [ ] T017 [P] rate limiting عبر `@nestjs/throttler` مع Redis
+- [x] T014 [P] `common/errors`: فلتر أخطاء موحّد بالرموز في contracts/api.md
+- [x] T015 [P] `common/app-version`: interceptor يقرأ `X-App-Version` ويرد 426 لما هو أقدم من `MIN_SUPPORTED_APP_VERSION`
+- [x] T016 [P] `common/audit`: interceptor + decorator `@Audited('student.read')` يكتب في `audit_log`
+- [x] T017 [P] rate limiting عبر `@nestjs/throttler` مع Redis
 - [ ] T018 مولّد اختبارات العزل: `test/isolation/endpoints.spec.ts` يمر على كل route في OpenAPI ويحاول الوصول ببيانات مدرسة أخرى، ويتوقع 404 أو 403
 - [ ] T019 التطبيق: `core/db` بـ Drift + SQLCipher، والمفتاح في `flutter_secure_storage`، وتعطيل التخزين المحلي على الويب (`kIsWeb`)
 - [ ] T020 [P] التطبيق: `core/api` عميل HTTP بـ dio يضيف الترويسات، ويجدد الرمز تلقائياً، ويعالج 426 بشاشة "حدّث التطبيق"

@@ -83,9 +83,9 @@ describe('SchoolScopeGuard + PrismaService.withSchool (T013)', () => {
     await get(outsider, asMemberOf(schoolA)).expect(404);
   });
 
-  it('missing or malformed X-School-Id is a 400', async () => {
-    await get(undefined, asMemberOf(schoolA)).expect(400);
-    await get('not-a-uuid', asMemberOf(schoolA)).expect(400);
+  it('missing or malformed X-School-Id is a 422', async () => {
+    await get(undefined, asMemberOf(schoolA)).expect(422);
+    await get('not-a-uuid', asMemberOf(schoolA)).expect(422);
   });
 
   it('unauthenticated caller gets 401', async () => {
