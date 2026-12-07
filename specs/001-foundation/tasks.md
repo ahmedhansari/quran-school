@@ -11,12 +11,12 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 إنشاء الـ monorepo: `apps/server`، `apps/app`، `packages/quran-data`، `infra/`، مع `pnpm-workspace.yaml` و`.editorconfig` و`.gitignore`
-- [ ] T002 [P] تهيئة NestJS في `apps/server` مع ESLint وPrettier وJest وإعداد `@nestjs/config`
+- [x] T001 إنشاء الـ monorepo: `apps/server`، `apps/app`، `packages/quran-data`، `infra/`، مع `pnpm-workspace.yaml` و`.editorconfig` و`.gitignore`
+- [x] T002 [P] تهيئة NestJS في `apps/server` مع ESLint وPrettier وJest وإعداد `@nestjs/config`
 - [ ] T003 [P] تهيئة Flutter في `apps/app` لمنصات android وios وwindows وweb، مع Riverpod وgo_router وflutter_lints
-- [ ] T004 [P] `infra/docker-compose.yml`: postgres:16، redis:7، minio
+- [x] T004 [P] `infra/docker-compose.yml`: postgres:16، redis:7، minio
 - [ ] T005 [P] إعداد l10n في التطبيق: `l10n/app_ar.arb` و`app_en.arb`، والعربية افتراضية، وRTL، وخط عربي واضح
-- [ ] T006 GitHub Actions `ci.yml`: lint + test للخادم والتطبيق + اختبارات العزل + فحص المكتبات (`pnpm audit`، `dart pub outdated`)، ويمنع الدمج عند الفشل، ويشمل اختبارات العقود (Schemathesis على OpenAPI)
+- [ ] T006 (جزئي: وظيفة الخادم في `.github/workflows/ci.yml` تعمل: lint + build + test + audit. الباقي: وظيفة Flutter، اختبارات العزل، Schemathesis) GitHub Actions `ci.yml`: lint + test للخادم والتطبيق + اختبارات العزل + فحص المكتبات (`pnpm audit`، `dart pub outdated`)، ويمنع الدمج عند الفشل، ويشمل اختبارات العقود (Schemathesis على OpenAPI)
 - [ ] T007 [P] `deploy-staging.yml` و`deploy-prod.yml` بصورة Docker للخادم، والإنتاج يتطلب موافقة يدوية
 
 - [ ] T008 [P] مكوّن تاريخ مشترك (هجري + ميلادي) حسب التقويم الرسمي الليبي من جدول `hijri_month_starts` (يعمل دون إنترنت)، مع اختبارات: شهر معلن، شهر غير معلن (تقريبي)، تصحيح بداية شهر. وشاشة مشرف المنصة لإدخال بدايات الأشهر

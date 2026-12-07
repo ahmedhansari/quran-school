@@ -20,6 +20,13 @@
 9. **Quran ranges** are stored as `surah:ayah`. Page numbers are computed from `ayah_pages` for the school's mushaf edition (default Qalun).
 10. **Teacher flow budget:** recording a recitation = max 3 taps on the default path. A widget test enforces this.
 
+## Server scaffold notes (NestJS 12)
+
+- ESM only: relative imports end in `.js`; no `__dirname` (use `import.meta.dirname`).
+- Tests run on **Vitest** (`vi.fn()`, not `jest.fn()`). The constitution's "Jest" means Vitest here (see `specs/001-foundation/plan.md`).
+- No third-party telemetry: `@nestjs/observe` was removed from the scaffold. Monitoring is Sentry only (T100).
+- pnpm workspace root is the repo root; one lockfile at `pnpm-lock.yaml`.
+
 ## Commands
 
 ```bash
