@@ -1,4 +1,5 @@
 import { type ArgumentsHost, Catch, type ExceptionFilter, HttpException, Logger } from '@nestjs/common';
+import { reportError } from '../telemetry/report.js';
 import { AppError, type ErrorCode } from './app-error.js';
 
 const BY_STATUS: Record<number, ErrorCode> = {
@@ -35,6 +36,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
         message = exception.message;
       }
     } else {
+      reportError(exception);
       this.log.error(exception instanceof Error ? (exception.stack ?? exception.message) : String(exception));
     }
     res.status(status).json({ error: { code, message, ...(details ? { details } : {}) } });
