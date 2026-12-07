@@ -253,6 +253,7 @@
 - **تنظيف التخزين:** `modules/storage-cleanup`: يحذف ملفات التصدير المنتهية (24 ساعة) وملفات الاستيراد الأقدم من 7 أيام عبر دالتين SECURITY DEFINER (`rls/003_storage_cleanup.sql`) لأن العملية عابرة للمدارس، ثم يفرّغ `file_key` (التصدير) أو يضع `deleted` (الاستيراد). مجدوَل يومياً 03:00 عبر BullMQ عند `STORAGE_CLEANUP_SCHEDULE=on`. ترحيل مضاف: `imports.created_at` (مع down.sql). `FileStore.delete` جديدة.
 - **اكتشاف جانبي:** `createApp` في الاختبارات لم يكن يضم `FeatureFlagsModule` فكان مسار الميزات خارج مولّد العزل T018؛ أُضيف.
 - **ثغرات باقية:** الشعارات المستبدلة لا تُنظَّف بعد؛ `preview` JSON للاستيراد (فيه أسماء وهواتف) يبقى في القاعدة بعد حذف الملف؛ التنظيف لا يغطي الحذف الفاشل المتكرر إلا بإعادة المحاولة يومياً.
+- **تدقيق الحزم:** ظهر advisory جديد **high** في `unzipper` (Zip Slip، عبر exceljs)؛ رُفع بتجاوز `exceljs>unzipper: 0.12.5` في `pnpm-workspace.yaml`. المتبقي: 1 low و1 moderate.
 - الاختبارات: 155، العزل 33.
 
 ### 2026-12-08 · Claude Sonnet 5.5 · الدفعة 0.12 (شعار المدرسة، T110)

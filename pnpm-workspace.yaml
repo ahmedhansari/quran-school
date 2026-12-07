@@ -10,3 +10,4 @@ overrides:
   tinyexec: "1.4.0"
   effect: "3.22.5"
   "exceljs>uuid": "11.1.1"
+  "exceljs>unzipper": "0.12.5"
