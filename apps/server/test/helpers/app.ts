@@ -6,12 +6,14 @@ import type pg from 'pg';
 import { AuthModule } from '../../src/modules/auth/auth.module.js';
 import { OrganizationsModule } from '../../src/modules/organizations/organizations.module.js';
 import { SchoolsModule } from '../../src/modules/schools/schools.module.js';
+import { HalaqatModule } from '../../src/modules/halaqat/halaqat.module.js';
+import { PeopleModule } from '../../src/modules/people/people.module.js';
 import { CommonModule } from '../../src/common/common.module.js';
 import { PrismaModule } from '../../src/common/prisma/prisma.module.js';
 
 export async function createApp(): Promise<INestApplication> {
   const mod = await Test.createTestingModule({
-    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
+    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
   }).compile();
   const app = mod.createNestApplication();
   await app.init();
@@ -61,7 +63,7 @@ export async function cleanup(admin: pg.Pool, ids: { users?: string[]; schools?:
   await admin.query(`DELETE FROM refresh_tokens WHERE user_id = ANY($1)`, [users]);
   await admin.query(`DELETE FROM login_attempts WHERE phone IN (SELECT phone FROM users WHERE id = ANY($1))`, [users]);
   await admin.query(`DELETE FROM audit_log WHERE actor_user_id = ANY($1)`, [users]);
-  for (const t of ['guardian_links', 'link_codes', 'setup_codes', 'feature_flags', 'memberships', 'students']) {
+  for (const t of ['enrollments', 'halaqa_teachers', 'sections', 'guardian_links', 'link_codes', 'setup_codes', 'feature_flags', 'memberships', 'students']) {
     await admin.query(`DELETE FROM ${t} WHERE school_id = ANY($1)`, [schools]);
   }
   await admin.query(`DELETE FROM audit_log WHERE school_id = ANY($1)`, [schools]);
