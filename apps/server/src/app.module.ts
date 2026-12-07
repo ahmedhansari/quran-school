@@ -10,12 +10,13 @@ import { AccessGrantsModule } from './modules/access-grants/access-grants.module
 import { FeatureFlagsModule } from './modules/feature-flags/feature-flags.module.js';
 import { StorageModule } from './common/storage/file-store.js';
 import { ExportsModule } from './modules/exports/exports.module.js';
+import { ImportsModule } from './modules/imports/imports.module.js';
 import { PrismaModule } from './common/prisma/prisma.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, FeatureFlagsModule, ExportsModule, StorageModule, CommonModule.forRoot()],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, FeatureFlagsModule, ExportsModule, ImportsModule, StorageModule, CommonModule.forRoot()],
   controllers: [AppController],
   providers: [AppService],
 })
