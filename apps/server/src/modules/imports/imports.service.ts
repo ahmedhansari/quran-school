@@ -5,7 +5,8 @@ import { PrismaService } from '../../common/prisma/prisma.service.js';
 import { newRedis, queuePrefix } from '../../common/queue/redis.js';
 import { FILE_STORE, type FileStore } from '../../common/storage/file-store.js';
 import { MAX_ERRORS_SHOWN } from './columns.js';
-import { type HalaqaInfo, parseWorkbook } from './parser.js';
+import { commitRows } from './commit.js';
+import { type HalaqaInfo, type StudentRow, type TeacherRow, parseWorkbook } from './parser.js';
 import { buildTemplate } from './template.js';
 
 type JobData = { importId: string; schoolId: string };
@@ -82,6 +83,33 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
       errors: p.errors ?? [],
       ...(p.fatal ? { fatal: p.fatal, detail: p.detail ?? null } : {}),
     };
+  }
+
+  /** Saves the valid rows of a preview in one transaction. Teachers' and guardians' one-time codes are returned once, never stored in clear. */
+  async commit(schoolId: string, adminId: string, id: string) {
+    const imp = await this.prisma.withSchool(schoolId, (tx) => tx.import.findUnique({ where: { id } }));
+    if (!imp) throw new AppError(404, 'NOT_FOUND', 'Import not found');
+    // Claim it: of two simultaneous saves only one gets count === 1.
+    const claimed = await this.prisma.withSchool(schoolId, (tx) =>
+      tx.import.updateMany({ where: { id, status: 'preview' }, data: { status: 'committing' } }),
+    );
+    if (claimed.count !== 1) throw new AppError(409, 'IMPORT_NOT_READY', 'This import is not waiting to be saved');
+    const valid = (imp.preview as Preview | null)?.valid as { students: StudentRow[]; teachers: TeacherRow[] } | undefined;
+    try {
+      return await this.prisma.withSchool(
+        schoolId,
+        async (tx) => {
+          const result = await commitRows(tx, schoolId, adminId, valid?.students ?? [], valid?.teachers ?? []);
+          const { setup_codes: _g, teacher_codes: _t, ...counts } = result;
+          await tx.import.update({ where: { id }, data: { status: 'done', preview: counts } });
+          return result;
+        },
+        { timeout: 120_000 },
+      );
+    } catch (e) {
+      await this.prisma.withSchool(schoolId, (tx) => tx.import.updateMany({ where: { id, status: 'committing' }, data: { status: 'preview' } }));
+      throw e;
+    }
   }
 
   private fail(d: JobData, fatal: string, detail?: string) {

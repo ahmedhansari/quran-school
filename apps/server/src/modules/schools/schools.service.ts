@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import argon2 from 'argon2';
-import { randomBytes, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { AppError } from '../../common/errors/app-error.js';
 import { normalizePhone } from '../../common/phone.js';
 import { PrismaService } from '../../common/prisma/prisma.service.js';
 import type { AuthUser } from '../../common/school-scope/school-scope.guard.js';
 import { AuthService } from '../auth/auth.service.js';
+import { unusablePasswordHash } from '../auth/password.js';
 import type { Tx } from '../../common/prisma/prisma.service.js';
 import type { CreateSchoolDto, UpdateSchoolDto } from './dto.js';
 
@@ -47,7 +47,7 @@ export class SchoolsService {
       let user = await tx.user.findUnique({ where: { phone } });
       if (!user) {
         // Unusable random password; the admin sets a real one with the setup code.
-        const password_hash = await argon2.hash(randomBytes(32).toString('hex'), { type: argon2.argon2id });
+        const password_hash = await unusablePasswordHash();
         user = await tx.user.create({ data: { phone, display_name: dto.admin.display_name, password_hash } });
         setupCode = AuthService.newLinkCode();
         await tx.setupCode.create({

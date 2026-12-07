@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import argon2 from 'argon2';
-import { randomBytes, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { AppError } from '../../common/errors/app-error.js';
 import { normalizePhone } from '../../common/phone.js';
 import { PrismaService, type Tx } from '../../common/prisma/prisma.service.js';
 import type { AuthUser } from '../../common/school-scope/school-scope.guard.js';
 import { AuthService } from '../auth/auth.service.js';
+import { unusablePasswordHash } from '../auth/password.js';
 import { visibleHalaqaIds } from '../halaqat/halaqat.service.js';
 import type { CreateStaffDto, CreateStudentDto, LinkGuardianDto, ListStudentsQuery, UpdateStudentDto } from './dto.js';
 
@@ -112,7 +112,7 @@ const SETUP_CODE_TTL_DAYS = 7;
 async function provisionUser(tx: Tx, schoolId: string, createdBy: string, phone: string, displayName: string) {
   const existing = await tx.user.findUnique({ where: { phone } });
   if (existing) return { user: existing, setupCode: null as string | null };
-  const password_hash = await argon2.hash(randomBytes(32).toString('hex'), { type: argon2.argon2id });
+  const password_hash = await unusablePasswordHash();
   const user = await tx.user.create({ data: { phone, display_name: displayName, password_hash } });
   const code = AuthService.newLinkCode();
   await tx.setupCode.create({
