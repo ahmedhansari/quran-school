@@ -34,7 +34,7 @@ export class HalaqatController {
   constructor(private readonly service: HalaqatService) {}
 
   @Get()
-  @Roles('school_admin', 'teacher')
+  @Roles('school_admin', 'teacher', 'supervisor')
   list(@SchoolId() schoolId: string, @Req() req: R) {
     return this.service.list(schoolId, req.user);
   }

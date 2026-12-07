@@ -6,19 +6,19 @@ import { normalizePhone } from '../../common/phone.js';
 import { PrismaService, type Tx } from '../../common/prisma/prisma.service.js';
 import type { AuthUser } from '../../common/school-scope/school-scope.guard.js';
 import { AuthService } from '../auth/auth.service.js';
-import { isAdmin, teachingHalaqaIds } from '../halaqat/halaqat.service.js';
+import { visibleHalaqaIds } from '../halaqat/halaqat.service.js';
 import type { CreateStaffDto, CreateStudentDto, LinkGuardianDto, ListStudentsQuery, UpdateStudentDto } from './dto.js';
 
 @Injectable()
 export class PeopleService {
   constructor(private readonly prisma: PrismaService) {}
 
-  /** Admin: every student. Teacher: only students currently enrolled in the teacher's own halaqat. */
+  /** Admin: every student. Teacher/supervisor: only students currently enrolled in the halaqat they teach or are granted. */
   list(schoolId: string, user: AuthUser, query: ListStudentsQuery) {
     const page = query.page ?? 1;
     const pageSize = query.page_size ?? 50;
     return this.prisma.withSchool(schoolId, async (tx) => {
-      let halaqat: string[] | null = isAdmin(user, schoolId) ? null : await teachingHalaqaIds(tx, user, schoolId);
+      let halaqat = await visibleHalaqaIds(tx, user, schoolId);
       if (query.halaqa_id) halaqat = halaqat === null || halaqat.includes(query.halaqa_id) ? [query.halaqa_id] : [];
       const where: Record<string, unknown> = {};
       if (query.q) where.full_name = { contains: query.q, mode: 'insensitive' };
