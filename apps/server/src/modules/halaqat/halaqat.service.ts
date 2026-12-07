@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { AppError } from '../../common/errors/app-error.js';
 import { PrismaService, type Tx } from '../../common/prisma/prisma.service.js';
 import type { AuthUser } from '../../common/school-scope/school-scope.guard.js';
+import { supervisedHalaqaIds } from '../access-grants/access-grants.service.js';
 import type { AddTeacherDto, CreateHalaqaDto, CreateSectionDto, UpdateHalaqaDto } from './dto.js';
 
 const forbidden = () => new AppError(403, 'FORBIDDEN', 'Your role does not allow this action');
@@ -16,6 +17,17 @@ export async function teachingHalaqaIds(tx: Tx, user: AuthUser, schoolId: string
   if (!m) return [];
   const rows = await tx.halaqaTeacher.findMany({ where: { membership_id: m.id, ...(primaryOnly ? { is_primary: true } : {}) } });
   return rows.map((r) => r.halaqa_id);
+}
+
+/**
+ * Halaqat the caller may read: `null` = all (admin, or a school-wide supervisor); otherwise the union of
+ * the halaqat they teach and those a supervisor grant covers.
+ */
+export async function visibleHalaqaIds(tx: Tx, user: AuthUser, schoolId: string): Promise<string[] | null> {
+  if (isAdmin(user, schoolId)) return null;
+  const supervised = await supervisedHalaqaIds(tx, user.id, schoolId);
+  if (supervised === null) return null;
+  return [...new Set([...(await teachingHalaqaIds(tx, user, schoolId)), ...supervised])];
 }
 
 @Injectable()
@@ -33,7 +45,8 @@ export class HalaqatService {
 
   list(schoolId: string, user: AuthUser) {
     return this.prisma.withSchool(schoolId, async (tx) => {
-      const where = isAdmin(user, schoolId) ? {} : { id: { in: await teachingHalaqaIds(tx, user, schoolId) } };
+      const visible = await visibleHalaqaIds(tx, user, schoolId);
+      const where = visible === null ? {} : { id: { in: visible } };
       return tx.halaqa.findMany({ where, orderBy: [{ name: 'asc' }, { id: 'asc' }] });
     });
   }

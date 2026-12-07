@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { adminPool } from '../helpers/db.js';
-import { PASSWORD, cleanup, createApp, seedMembership, seedSchool, seedUser } from '../helpers/app.js';
+import { PASSWORD, cleanup, createApp, seedMembership, seedSchool, seedUser, uniquePhone } from '../helpers/app.js';
 
 const admin = adminPool();
 let app: INestApplication;
@@ -59,7 +59,7 @@ describe('auth: login, refresh, logout (T030)', () => {
     const u = await seedUser(admin);
     users.push(u.id);
     const bad = await login(u.phone, 'wrong-password-1').expect(401);
-    const none = await login('+218900000099', 'whatever-123').expect(401);
+    const none = await login(uniquePhone(), 'whatever-123').expect(401);
     expect(bad.body).toEqual(none.body);
     expect(bad.body.error.code).toBe('UNAUTHENTICATED');
   });
