@@ -11,13 +11,15 @@ import { PeopleModule } from '../../src/modules/people/people.module.js';
 import { AccessGrantsModule } from '../../src/modules/access-grants/access-grants.module.js';
 import { StorageModule } from '../../src/common/storage/file-store.js';
 import { ExportsModule } from '../../src/modules/exports/exports.module.js';
+import { FeatureFlagsModule } from '../../src/modules/feature-flags/feature-flags.module.js';
+import { HealthModule } from '../../src/modules/health/health.module.js';
 import { ImportsModule } from '../../src/modules/imports/imports.module.js';
 import { CommonModule } from '../../src/common/common.module.js';
 import { PrismaModule } from '../../src/common/prisma/prisma.module.js';
 
 export async function createApp(): Promise<INestApplication> {
   const mod = await Test.createTestingModule({
-    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
+    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
   }).compile();
   const app = mod.createNestApplication();
   await app.init();

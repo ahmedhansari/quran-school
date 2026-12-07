@@ -19,7 +19,7 @@ pnpm install
 pnpm prisma migrate dev
 pnpm db:rls          # يطبّق سياسات RLS من prisma/rls/
 # pnpm db:seed      # [غير موجود بعد: يأتي مع بيانات المصحف 0.5]
-pnpm start:dev       # http://localhost:3000/api/v1  (/docs للـ OpenAPI غير موجود بعد)
+pnpm start:dev       # http://localhost:3000/api/v1  (الصحة: /api/v1/health)  (/docs للـ OpenAPI غير موجود بعد)
 
 # 3. التطبيق
 cd ../app

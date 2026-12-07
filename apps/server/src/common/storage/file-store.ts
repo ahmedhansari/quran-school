@@ -1,5 +1,5 @@
 import { Global, Module } from '@nestjs/common';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, normalize, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -10,6 +10,8 @@ export interface FileStore {
   put(key: string, data: Uint8Array): Promise<void>;
   /** Returns null when the key does not exist. */
   get(key: string): Promise<Buffer | null>;
+  /** Deleting a key that does not exist is not an error. */
+  delete(key: string): Promise<void>;
 }
 
 export class LocalFileStore implements FileStore {
@@ -27,6 +29,9 @@ export class LocalFileStore implements FileStore {
   }
   async get(key: string) {
     return readFile(this.path(key)).catch(() => null);
+  }
+  async delete(key: string) {
+    await rm(this.path(key), { force: true });
   }
 }
 
