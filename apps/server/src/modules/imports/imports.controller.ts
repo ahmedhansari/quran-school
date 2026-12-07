@@ -28,6 +28,12 @@ export class ImportsController {
     return this.service.upload(schoolId, req.user.id, file);
   }
 
+  @Post(':id/commit')
+  @Audited('import.commit')
+  commit(@SchoolId() schoolId: string, @Param('id', ParseUUIDPipe) id: string, @Req() req: { user: AuthUser }) {
+    return this.service.commit(schoolId, req.user.id, id);
+  }
+
   @Get(':id')
   get(@SchoolId() schoolId: string, @Param('id', ParseUUIDPipe) id: string) {
     return this.service.get(schoolId, id);

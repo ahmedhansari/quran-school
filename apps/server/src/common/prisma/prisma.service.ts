@@ -19,11 +19,15 @@ export class PrismaService implements OnModuleDestroy {
     this.client = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
   }
 
-  withSchool<T>(schoolId: string, fn: (tx: Tx) => Promise<T>): Promise<T> {
-    return this.client.$transaction(async (tx) => {
-      await tx.$executeRaw`SELECT set_config('app.school_id', ${schoolId}, true)`;
-      return fn(tx);
-    });
+  /** `timeout` (ms) is for bulk work such as an import; the default suits ordinary requests. */
+  withSchool<T>(schoolId: string, fn: (tx: Tx) => Promise<T>, opts?: { timeout?: number }): Promise<T> {
+    return this.client.$transaction(
+      async (tx) => {
+        await tx.$executeRaw`SELECT set_config('app.school_id', ${schoolId}, true)`;
+        return fn(tx);
+      },
+      opts?.timeout ? { timeout: opts.timeout, maxWait: 10_000 } : undefined,
+    );
   }
 
   async onModuleDestroy() {
