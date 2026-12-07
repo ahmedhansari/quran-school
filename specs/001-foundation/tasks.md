@@ -24,10 +24,10 @@
 
 ## Phase 2: Foundational (يحجب كل القصص)
 
-- [ ] T010 Prisma schema للجداول المشتركة وجداول المدرسة في `apps/server/prisma/schema.prisma` حسب data-model.md
-- [ ] T011 سياسات RLS في `apps/server/prisma/rls/*.sql` + سكربت `db:rls` + مستخدم قاعدة بيانات `app_user` بلا BYPASSRLS
-- [ ] T012 اختبار: `test/isolation/rls.spec.ts` يتصل كـ `app_user` دون ضبط `app.school_id` ويتوقع صفر صفوف، ثم بمدرسة A ويتوقع عدم رؤية B
-- [ ] T013 `common/school-scope`: guard يحدد المدرسة من `X-School-Id` والعضوية، وPrisma extension يغلّف كل استعلام بمعاملة `SET LOCAL app.school_id`
+- [x] T010 Prisma schema للجداول المشتركة وجداول المدرسة في `apps/server/prisma/schema.prisma` حسب data-model.md
+- [x] T011 سياسات RLS في `apps/server/prisma/rls/*.sql` + سكربت `db:rls` + مستخدم قاعدة بيانات `app_user` بلا BYPASSRLS
+- [x] T012 اختبار (Vitest، وpostgres محلي أو خدمة CI بدل Testcontainers): `test/isolation/rls.spec.ts` يتصل كـ `app_user` دون ضبط `app.school_id` ويتوقع صفر صفوف، ثم بمدرسة A ويتوقع عدم رؤية B
+- [x] T013 `common/school-scope`: guard يحدد المدرسة من `X-School-Id` والعضوية، وPrisma extension يغلّف كل استعلام بمعاملة `SET LOCAL app.school_id`
 - [ ] T014 [P] `common/errors`: فلتر أخطاء موحّد بالرموز في contracts/api.md
 - [ ] T015 [P] `common/app-version`: interceptor يقرأ `X-App-Version` ويرد 426 لما هو أقدم من `MIN_SUPPORTED_APP_VERSION`
 - [ ] T016 [P] `common/audit`: interceptor + decorator `@Audited('student.read')` يكتب في `audit_log`

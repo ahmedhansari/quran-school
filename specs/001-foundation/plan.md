@@ -11,7 +11,7 @@
 **Language/Version**: TypeScript 5 (Node.js 22 LTS)، Dart 3 / Flutter 3 stable
 **Primary Dependencies**: NestJS 10+، Prisma، Riverpod، go_router، Drift، sqlcipher_flutter_libs، flutter_secure_storage، BullMQ، exceljs، pdfkit (للخادم) وحزمة pdf (للتطبيق)
 **Storage**: PostgreSQL 16 مع RLS، Redis 7، تخزين متوافق مع S3، وSQLite مشفّرة على الأجهزة
-**Testing**: Vitest + Supertest + Testcontainers (الخادم) — قرار 2026-12-07: NestJS 12 يولّد مشروع ESM بـ Vitest، وJest مع ESM أصعب، فاعتُمد Vitest بدل Jest، flutter_test + integration_test (التطبيق)، Schemathesis (عقود OpenAPI)
+**Testing**: Vitest + Supertest + postgres حقيقي (خدمة CI محلياً أو `pg_ctlcluster`) بدل Testcontainers لأن بيئة التطوير بلا Docker daemon (الخادم) — قرار 2026-12-07: NestJS 12 يولّد مشروع ESM بـ Vitest، وJest مع ESM أصعب، فاعتُمد Vitest بدل Jest، flutter_test + integration_test (التطبيق)، Schemathesis (عقود OpenAPI)
 **Target Platform**: Android 8+، iOS 15+، Windows 10+، الويب (Chrome/Edge حديث)، وخادم Linux في Docker
 **Project Type**: mobile + desktop + web (Flutter واحد) + API
 **Performance Goals**: p95 < 300ms للـ API، واستيراد 1,000 صف < 30 ثانية
