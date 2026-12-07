@@ -12,7 +12,6 @@ import { SchoolScopeGuard } from '../../src/common/school-scope/school-scope.gua
 import { Audited } from '../../src/common/audit/audited.decorator.js';
 import { AppError } from '../../src/common/errors/app-error.js';
 import { adminPool, appPool } from '../helpers/db.js';
-import { Module } from '@nestjs/common';
 
 @Controller('probe')
 class Probe {
