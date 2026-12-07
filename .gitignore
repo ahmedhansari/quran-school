@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+build/
+dist/
+.dart_tool/
+.flutter-plugins*
+coverage/
+.DS_Store

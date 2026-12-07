@@ -1,0 +1,112 @@
+# Tasks: الأساس (001-foundation)
+
+**Input**: `specs/001-foundation/` (plan.md، spec.md، data-model.md، contracts/api.md)
+**Tests**: إلزامية (المادة 5). كل مهمة اختبار يجب أن تفشل قبل مهمة التنفيذ التي تليها.
+
+**الصيغة**: `[ID] [P?] [Story] الوصف`
+- **[P]**: يمكن تنفيذها بالتوازي (ملفات مختلفة، بلا اعتماد)
+- **[US#]**: قصة المستخدم في spec.md
+
+---
+
+## Phase 1: Setup
+
+- [ ] T001 إنشاء الـ monorepo: `apps/server`، `apps/app`، `packages/quran-data`، `infra/`، مع `pnpm-workspace.yaml` و`.editorconfig` و`.gitignore`
+- [ ] T002 [P] تهيئة NestJS في `apps/server` مع ESLint وPrettier وJest وإعداد `@nestjs/config`
+- [ ] T003 [P] تهيئة Flutter في `apps/app` لمنصات android وios وwindows وweb، مع Riverpod وgo_router وflutter_lints
+- [ ] T004 [P] `infra/docker-compose.yml`: postgres:16، redis:7، minio
+- [ ] T005 [P] إعداد l10n في التطبيق: `l10n/app_ar.arb` و`app_en.arb`، والعربية افتراضية، وRTL، وخط عربي واضح
+- [ ] T006 GitHub Actions `ci.yml`: lint + test للخادم والتطبيق + اختبارات العزل + فحص المكتبات (`pnpm audit`، `dart pub outdated`)، ويمنع الدمج عند الفشل، ويشمل اختبارات العقود (Schemathesis على OpenAPI)
+- [ ] T007 [P] `deploy-staging.yml` و`deploy-prod.yml` بصورة Docker للخادم، والإنتاج يتطلب موافقة يدوية
+
+- [ ] T008 [P] مكوّن تاريخ مشترك (هجري + ميلادي) حسب التقويم الرسمي الليبي من جدول `hijri_month_starts` (يعمل دون إنترنت)، مع اختبارات: شهر معلن، شهر غير معلن (تقريبي)، تصحيح بداية شهر. وشاشة مشرف المنصة لإدخال بدايات الأشهر
+- [ ] T009 [P] TLS 1.2+ في الـ reverse proxy، وأن staging والإنتاج على قاعدتين منفصلتين حتى لو على خادم واحد (Oracle Always Free في التجربة)
+
+## Phase 2: Foundational (يحجب كل القصص)
+
+- [ ] T010 Prisma schema للجداول المشتركة وجداول المدرسة في `apps/server/prisma/schema.prisma` حسب data-model.md
+- [ ] T011 سياسات RLS في `apps/server/prisma/rls/*.sql` + سكربت `db:rls` + مستخدم قاعدة بيانات `app_user` بلا BYPASSRLS
+- [ ] T012 اختبار: `test/isolation/rls.spec.ts` يتصل كـ `app_user` دون ضبط `app.school_id` ويتوقع صفر صفوف، ثم بمدرسة A ويتوقع عدم رؤية B
+- [ ] T013 `common/school-scope`: guard يحدد المدرسة من `X-School-Id` والعضوية، وPrisma extension يغلّف كل استعلام بمعاملة `SET LOCAL app.school_id`
+- [ ] T014 [P] `common/errors`: فلتر أخطاء موحّد بالرموز في contracts/api.md
+- [ ] T015 [P] `common/app-version`: interceptor يقرأ `X-App-Version` ويرد 426 لما هو أقدم من `MIN_SUPPORTED_APP_VERSION`
+- [ ] T016 [P] `common/audit`: interceptor + decorator `@Audited('student.read')` يكتب في `audit_log`
+- [ ] T017 [P] rate limiting عبر `@nestjs/throttler` مع Redis
+- [ ] T018 مولّد اختبارات العزل: `test/isolation/endpoints.spec.ts` يمر على كل route في OpenAPI ويحاول الوصول ببيانات مدرسة أخرى، ويتوقع 404 أو 403
+- [ ] T019 التطبيق: `core/db` بـ Drift + SQLCipher، والمفتاح في `flutter_secure_storage`، وتعطيل التخزين المحلي على الويب (`kIsWeb`)
+- [ ] T020 [P] التطبيق: `core/api` عميل HTTP بـ dio يضيف الترويسات، ويجدد الرمز تلقائياً، ويعالج 426 بشاشة "حدّث التطبيق"
+
+## Phase 3: User Story 2 - الدخول والأدوار (P1) 🎯
+
+- [ ] T030 [US2] اختبارات: `test/integration/auth.spec.ts` — دخول صحيح وخاطئ، قفل بعد 5 محاولات، تدوير refresh، كشف إعادة الاستعمال يلغي العائلة
+- [ ] T031 [US2] `modules/auth`: login، refresh، logout بـ argon2id وJWT 15 دقيقة
+- [ ] T032 [US2] اختبارات: `link-code.spec.ts` — كود صالح، منتهٍ، مستعمل، ولي أمر موجود مسبقاً
+- [ ] T033 [US2] `POST /link-codes` و`POST /auth/link-code/redeem`
+- [ ] T034 [US2] `GET /me` و`GET /me/features`
+- [ ] T035 [US2] التطبيق (نسخة الويب للإدارة فقط: مدير، مشرف المنصة، الجهة المشرفة، المشرف المخوَّل؛ ومن يدخل بدور معلم أو ولي أمر تظهر له رسالة توجّهه إلى التطبيق): شاشة الدخول، وشاشة ربط ولي الأمر بالكود أو مسح QR، وشاشة اختيار الدور، وقفل PIN محلي
+- [ ] T036 [US2] التطبيق: widget tests لشاشات الدخول بالعربية RTL
+
+- [ ] T037 [US2] خروج تلقائي بعد 15 دقيقة خمول على ويندوز والويب (NFR-018) + اختبار
+- [ ] T038 [US2] سحب الجهاز: إلغاء الجهاز في الخادم وإرسال أمر مسح البيانات المحلية مع المزامنة (NFR-013) + اختبار
+- [ ] T039 [US2] كود الدخول الأول للمعلم (مثل كود ولي الأمر) وإعادة تعيين كلمة المرور من المدير (قرارا C3 وC4) + اختبارات
+
+## Phase 4: User Story 1 - المدارس والجهات (P1)
+
+- [ ] T040 [US1] اختبارات: إنشاء مدرسة، تعيين مدير، مدير A لا يرى B، الجهة المشرفة ترى إحصائيات بلا أسماء
+- [ ] T041 [US1] `modules/organizations` و`modules/schools`
+- [ ] T042 [US1] view `org_school_summary` لا يحوي بيانات شخصية
+- [ ] T043 [US1] التطبيق: لوحة مشرف المنصة (إنشاء جهة ومدرسة)، وإعدادات المدرسة للمدير
+
+## Phase 5: User Story 5 - بيانات المصحف (P1)
+
+- [ ] T050 [US5] `packages/quran-data`: JSON للسور والآيات وجداول الصفحات لطبعتي قالون وحفص، مع ملف `SOURCES.md` يذكر المصدر والترخيص — **محجوبة بسؤال في research.md**
+- [ ] T051 [US5] اختبارات: عدد الآيات لكل سورة، وصفحة آيات معروفة في كل طبعة، وحساب صفحات نطاق
+- [ ] T052 [US5] `modules/mushaf` + seed + `GET /mushaf/editions/:code/bundle` مع ETag
+- [ ] T053 [US5] التطبيق: تنزيل الحزمة وتخزينها محلياً، ودالة `pagesBetween(from, to, edition)`
+
+## Phase 6: User Story 3 - الاستيراد من Excel (P1)
+
+- [ ] T060 [US3] اختبارات: ملف صالح، ملف بأخطاء بأرقام صفوفها، ولي أمر مكرر، ترميز عربي، 1,000 صف في أقل من 30 ثانية
+- [ ] T061 [US3] قالب Excel بأعمدة عربية في `GET /imports/template`
+- [ ] T062 [US3] `modules/imports`: رفع إلى S3 ← مهمة BullMQ تحلل بـ exceljs ← معاينة ← commit في معاملة واحدة
+- [ ] T063 [US3] توليد PDF لأكواد ربط أولياء الأمور بعد الحفظ
+- [ ] T064 [US3] التطبيق: شاشة الاستيراد للمدير (رفع، معاينة، أخطاء، تأكيد)
+
+## Phase 7: People & Halaqat (يخدم US1 وUS3)
+
+- [ ] T070 اختبارات: CRUD الطلاب والمعلمين والحلقات، والمعلم يرى طلاب حلقاته فقط
+- [ ] T071 `modules/people` و`modules/halaqat` حسب contracts/api.md
+- [ ] T072 التطبيق: شاشات المدير لإدارة الطلاب والمعلمين والحلقات (جداول مع بحث وترقيم صفحات)
+
+- [ ] T073 صور الطلاب مقفلة: endpoint موافقة ولي الأمر (`photo_consent`)، واختبار أن الصورة لا تُرجَع دونها (NFR-017)
+- [ ] T074 التخويل (مشرفة البنات مثلاً مخوَّلة بقسم البنات فقط؛ مسؤول أعلى واحد للمدرسة بكل الصلاحيات، ومدير المدرسة الواحد يشمل قسمي البنين والبنات): جدول `access_grants` وendpoints، ودور `supervisor` للقراءة فقط بنطاق (مدرسة/قسم/حلقة)، وتوسيع اختبارات العزل: لا يرى خارج نطاقه، والسحب يوقف الوصول فوراً، وكل منح وسحب في audit_log
+- [ ] T076 سقف 20 طالباً للحلقة: اختبار أن إضافة الطالب 21 يُرفض برمز `HALAQA_FULL`، وأن الإضافة والإخراج بين الحلقات مفتوحان للمعلم الأساسي حسب الظروف (مع حفظ التاريخ في `enrollments`)
+- [ ] T075 الأقسام (`sections`) و`halaqa_teachers` (أكثر من معلم للحلقة) وتثبيت رواية المدرسة بعد أول تسميع (`riwayah_locked_at`) + اختبارات
+
+## Phase 8: User Story 4 - مفاتيح الميزات (P2)
+
+- [ ] T080 [US4] اختبارات: وحدة مطفأة ترد 403 `FEATURE_DISABLED`، ومدرسة أخرى غير متأثرة
+- [ ] T081 [US4] `modules/feature-flags` + decorator `@RequireFeature()`
+- [ ] T082 [US4] التطبيق: `core/flags` يقرأ `/me/features` ويخفي الشاشات المطفأة
+
+## Phase 9: User Story 6 - التصدير (P2)
+
+- [ ] T090 [US6] اختبارات: الملف يحوي كل الجداول ولا يحوي صفاً من مدرسة أخرى
+- [ ] T091 [US6] `modules/exports`: مهمة BullMQ تولّد ZIP (CSV + JSON) ورابط موقّع صالح 24 ساعة
+
+## Phase 10: Polish
+
+- [ ] T100 [P] Sentry في الخادم والتطبيق، مع حذف البيانات الشخصية من التقارير
+- [ ] T101 [P] نسخ احتياطي يومي مشفّر لقاعدة البيانات + سكربت استرجاع مُختبَر
+- [ ] T102 [P] بناء ويندوز MSIX + توقيع + تحديث تلقائي (مسار beta ومسار stable)
+- [ ] T103 تشغيل quickstart.md من الصفر والتأكد أنه يعمل
+- [ ] T104 `/speckit.analyze` والتأكد من تغطية كل FR بمهمة
+
+---
+
+## Dependencies
+
+- Phase 1 ← Phase 2 ← كل القصص.
+- US2 (الدخول) قبل US1 وUS3.
+- US5 (المصحف) يحجب `002-daily-record`.
+- اختبار العزل T018 يُشغَّل بعد كل قصة تضيف endpoints.
