@@ -11,12 +11,14 @@ import { FeatureFlagsModule } from './modules/feature-flags/feature-flags.module
 import { StorageModule } from './common/storage/file-store.js';
 import { ExportsModule } from './modules/exports/exports.module.js';
 import { ImportsModule } from './modules/imports/imports.module.js';
+import { HealthModule } from './modules/health/health.module.js';
+import { StorageCleanupModule } from './modules/storage-cleanup/storage-cleanup.module.js';
 import { PrismaModule } from './common/prisma/prisma.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, FeatureFlagsModule, ExportsModule, ImportsModule, StorageModule, CommonModule.forRoot()],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, FeatureFlagsModule, ExportsModule, ImportsModule, HealthModule, StorageCleanupModule, StorageModule, CommonModule.forRoot()],
   controllers: [AppController],
   providers: [AppService],
 })

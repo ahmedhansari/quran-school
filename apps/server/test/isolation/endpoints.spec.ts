@@ -17,6 +17,7 @@ import { SchoolScopeGuard } from '../../src/common/school-scope/school-scope.gua
 const PUBLIC_ALLOWLIST = new Set([
   'POST /auth/login', 'POST /auth/refresh', 'POST /auth/logout',
   'POST /auth/link-code/redeem', 'POST /auth/setup-code/redeem',
+  'GET /health', // uptime monitors: up/down only, no data
   'GET /exports/:id/download', // signed link: the HMAC is the credential
 ]);
 
