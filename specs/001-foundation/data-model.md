@@ -53,7 +53,7 @@
 | study_days | smallint[] | default الأحد–الخميس |
 | weekly_summary_day | smallint | default السبت |
 | weekly_summary_time | time | default 18:00 |
-| riwayah_locked_at | timestamptz NULL | يُضبط عند أول تسميع، وبعده لا تتغير الرواية |
+| riwayah_locked_at | timestamptz NULL | تُختار الرواية عند إنشاء المدرسة (قالون أو حفص)، وتُثبَّت عند أول تسميع فلا تتغير. قبل أول تسميع (أي أثناء التجربة) يعدّلها مشرف المنصة |
 | hijri_adjust_days | smallint | default 0 |
 | status | enum(active, suspended) | |
 
