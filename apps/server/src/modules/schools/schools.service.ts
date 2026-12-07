@@ -6,6 +6,7 @@ import { normalizePhone } from '../../common/phone.js';
 import { PrismaService } from '../../common/prisma/prisma.service.js';
 import type { AuthUser } from '../../common/school-scope/school-scope.guard.js';
 import { AuthService } from '../auth/auth.service.js';
+import type { Tx } from '../../common/prisma/prisma.service.js';
 import type { CreateSchoolDto, UpdateSchoolDto } from './dto.js';
 
 const SETUP_CODE_TTL_DAYS = 7;
@@ -82,6 +83,22 @@ export class SchoolsService {
       if (!found) throw new AppError(404, 'NOT_FOUND', 'School not found');
       return view(await tx.school.update({ where: { id }, data: dto }));
     });
+  }
+
+  async setMushafEdition(id: string, code: string) {
+    const edition = await this.prisma.client.mushafEdition.findUnique({ where: { code } });
+    if (!edition) throw new AppError(422, 'VALIDATION_FAILED', 'Unknown mushaf edition', [{ field: 'mushaf_edition', issue: 'unknown' }]);
+    return this.prisma.withSchool(id, async (tx) => {
+      const school = await tx.school.findUnique({ where: { id } });
+      if (!school) throw new AppError(404, 'NOT_FOUND', 'School not found');
+      if (school.riwayah_locked_at) throw new AppError(409, 'RIWAYAH_LOCKED', 'The riwayah is locked after the first recitation');
+      return view(await tx.school.update({ where: { id }, data: { mushaf_edition_id: edition.id } }));
+    });
+  }
+
+  /** Called by the recitation module on the first recorded recitation; idempotent. */
+  static lockRiwayah(tx: Tx, schoolId: string) {
+    return tx.school.updateMany({ where: { id: schoolId, riwayah_locked_at: null }, data: { riwayah_locked_at: new Date() } });
   }
 
   /** Not a member => 404 (never reveal that a school exists). */
