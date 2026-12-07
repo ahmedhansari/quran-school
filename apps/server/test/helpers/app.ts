@@ -4,12 +4,14 @@ import argon2 from 'argon2';
 import { randomUUID } from 'node:crypto';
 import type pg from 'pg';
 import { AuthModule } from '../../src/modules/auth/auth.module.js';
+import { OrganizationsModule } from '../../src/modules/organizations/organizations.module.js';
+import { SchoolsModule } from '../../src/modules/schools/schools.module.js';
 import { CommonModule } from '../../src/common/common.module.js';
 import { PrismaModule } from '../../src/common/prisma/prisma.module.js';
 
 export async function createApp(): Promise<INestApplication> {
   const mod = await Test.createTestingModule({
-    imports: [PrismaModule, AuthModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
+    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
   }).compile();
   const app = mod.createNestApplication();
   await app.init();
@@ -53,7 +55,7 @@ export async function seedStudent(admin: pg.Pool, schoolId: string, name = 'stud
   return id;
 }
 
-export async function cleanup(admin: pg.Pool, ids: { users?: string[]; schools?: string[] }) {
+export async function cleanup(admin: pg.Pool, ids: { users?: string[]; schools?: string[]; orgs?: string[] }) {
   const users = ids.users ?? [];
   const schools = ids.schools ?? [];
   await admin.query(`DELETE FROM refresh_tokens WHERE user_id = ANY($1)`, [users]);
@@ -62,6 +64,10 @@ export async function cleanup(admin: pg.Pool, ids: { users?: string[]; schools?:
   for (const t of ['guardian_links', 'link_codes', 'setup_codes', 'feature_flags', 'memberships', 'students']) {
     await admin.query(`DELETE FROM ${t} WHERE school_id = ANY($1)`, [schools]);
   }
+  await admin.query(`DELETE FROM audit_log WHERE school_id = ANY($1)`, [schools]);
+  await admin.query(`DELETE FROM halaqat WHERE school_id = ANY($1)`, [schools]);
+  await admin.query(`DELETE FROM org_memberships WHERE user_id = ANY($1)`, [users]);
   await admin.query(`DELETE FROM users WHERE id = ANY($1)`, [users]);
   await admin.query(`DELETE FROM schools WHERE id = ANY($1)`, [schools]);
+  await admin.query(`DELETE FROM organizations WHERE id = ANY($1)`, [ids.orgs ?? []]);
 }

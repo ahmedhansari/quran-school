@@ -35,7 +35,8 @@ export class AuditInterceptor implements NestInterceptor {
               tx.auditLog.create({ data: { ...data, school_id: req.schoolId } }),
             );
           } else {
-            await this.prisma.client.auditLog.create({ data });
+            // createMany returns no row: the SELECT policy hides rows without a school.
+            await this.prisma.client.auditLog.createMany({ data: [data] });
           }
         }
         return value;
