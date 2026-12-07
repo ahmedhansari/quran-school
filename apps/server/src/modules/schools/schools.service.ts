@@ -12,7 +12,7 @@ import type { CreateSchoolDto, UpdateSchoolDto } from './dto.js';
 const SETUP_CODE_TTL_DAYS = 7;
 const view = (s: {
   id: string; name: string; organization_id: string | null; timezone: string; status: string;
-  study_days: number[]; weekly_summary_day: number; mushaf_edition_id: string;
+  study_days: number[]; weekly_summary_day: number; mushaf_edition_id: string; logo_key?: string | null;
 }) => ({
   id: s.id,
   name: s.name,
@@ -22,6 +22,7 @@ const view = (s: {
   study_days: s.study_days,
   weekly_summary_day: s.weekly_summary_day,
   mushaf_edition_id: s.mushaf_edition_id,
+  has_logo: !!s.logo_key,
 });
 
 @Injectable()
