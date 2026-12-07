@@ -89,6 +89,13 @@ CREATE POLICY school_isolation ON access_grants
   USING (school_id = app_school_id())
   WITH CHECK (school_id = app_school_id());
 
+ALTER TABLE setup_codes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE setup_codes FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS school_isolation ON setup_codes;
+CREATE POLICY school_isolation ON setup_codes
+  USING (school_id = app_school_id())
+  WITH CHECK (school_id = app_school_id());
+
 ALTER TABLE schools ENABLE ROW LEVEL SECURITY;
 ALTER TABLE schools FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS school_isolation ON schools;

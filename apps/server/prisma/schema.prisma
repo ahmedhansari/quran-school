@@ -347,3 +347,18 @@ model LoginAttempt {
   @@index([phone, at])
   @@map("login_attempts")
 }
+
+// One-time code that lets a member (new teacher, or anyone whose password was reset by the
+// school admin) set their own password. Stored hashed, single use.
+model SetupCode {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id  String    @db.Uuid
+  user_id    String    @db.Uuid
+  code_hash  String
+  created_by String    @db.Uuid
+  expires_at DateTime  @db.Timestamptz
+  used_at    DateTime? @db.Timestamptz
+  @@index([school_id])
+  @@index([user_id])
+  @@map("setup_codes")
+}
