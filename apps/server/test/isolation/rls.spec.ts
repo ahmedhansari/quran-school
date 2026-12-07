@@ -11,7 +11,7 @@ const schoolB = randomUUID();
 const SCOPED_TABLES = [
   'memberships', 'students', 'guardian_links', 'link_codes', 'halaqat',
   'halaqa_teachers', 'sections', 'enrollments', 'feature_flags', 'imports',
-  'exports', 'access_grants',
+  'exports', 'access_grants', 'audit_log', 'schools',
 ];
 
 describe('RLS tenant isolation (T012)', () => {
