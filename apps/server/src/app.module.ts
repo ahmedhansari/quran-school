@@ -4,12 +4,14 @@ import { CommonModule } from './common/common.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { OrganizationsModule } from './modules/organizations/organizations.module.js';
 import { SchoolsModule } from './modules/schools/schools.module.js';
+import { HalaqatModule } from './modules/halaqat/halaqat.module.js';
+import { PeopleModule } from './modules/people/people.module.js';
 import { PrismaModule } from './common/prisma/prisma.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, CommonModule.forRoot()],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, CommonModule.forRoot()],
   controllers: [AppController],
   providers: [AppService],
 })
