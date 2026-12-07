@@ -336,3 +336,14 @@ model AuditLog {
   @@index([school_id, at])
   @@map("audit_log")
 }
+
+// Failed/successful logins, used for the "5 failures in 15 minutes" lockout.
+model LoginAttempt {
+  id      BigInt   @id @default(autoincrement())
+  phone   String
+  success Boolean
+  ip      String?
+  at      DateTime @default(now()) @db.Timestamptz
+  @@index([phone, at])
+  @@map("login_attempts")
+}

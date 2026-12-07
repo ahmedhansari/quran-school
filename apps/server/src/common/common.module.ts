@@ -1,8 +1,10 @@
-import { type DynamicModule, Module } from '@nestjs/common';
-import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { type DynamicModule, Module, ValidationPipe } from '@nestjs/common';
+import { ValidationError } from 'class-validator';
+import { APP_FILTER, APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AppVersionGuard, MIN_APP_VERSION } from './app-version/app-version.guard.js';
 import { AuditInterceptor } from './audit/audit.interceptor.js';
+import { AppError } from './errors/app-error.js';
 import { AllExceptionsFilter } from './errors/all-exceptions.filter.js';
 
 export interface CommonOptions {
@@ -37,6 +39,20 @@ export class CommonModule {
       providers: [
         { provide: MIN_APP_VERSION, useValue: min },
         { provide: APP_FILTER, useClass: AllExceptionsFilter },
+        {
+          provide: APP_PIPE,
+          useValue: new ValidationPipe({
+            whitelist: true,
+            transform: true,
+            exceptionFactory: (errors: ValidationError[]) =>
+              new AppError(
+                422,
+                'VALIDATION_FAILED',
+                'Validation failed',
+                errors.flatMap((e) => Object.values(e.constraints ?? {}).map((issue) => ({ field: e.property, issue }))),
+              ),
+          }),
+        },
         { provide: APP_GUARD, useClass: AppVersionGuard },
         { provide: APP_GUARD, useClass: ThrottlerGuard },
         AuditInterceptor,
