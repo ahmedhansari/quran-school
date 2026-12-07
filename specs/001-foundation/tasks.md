@@ -38,11 +38,11 @@
 
 ## Phase 3: User Story 2 - الدخول والأدوار (P1) 🎯
 
-- [ ] T030 [US2] اختبارات: `test/integration/auth.spec.ts` — دخول صحيح وخاطئ، قفل بعد 5 محاولات، تدوير refresh، كشف إعادة الاستعمال يلغي العائلة
-- [ ] T031 [US2] `modules/auth`: login، refresh، logout بـ argon2id وJWT 15 دقيقة
-- [ ] T032 [US2] اختبارات: `link-code.spec.ts` — كود صالح، منتهٍ، مستعمل، ولي أمر موجود مسبقاً
-- [ ] T033 [US2] `POST /link-codes` و`POST /auth/link-code/redeem`
-- [ ] T034 [US2] `GET /me` و`GET /me/features`
+- [x] T030 [US2] اختبارات: `test/integration/auth.spec.ts` — دخول صحيح وخاطئ، قفل بعد 5 محاولات، تدوير refresh، كشف إعادة الاستعمال يلغي العائلة
+- [x] T031 [US2] `modules/auth`: login، refresh، logout بـ argon2id وJWT 15 دقيقة
+- [x] T032 [US2] اختبارات: `link-code.spec.ts` — كود صالح، منتهٍ، مستعمل، ولي أمر موجود مسبقاً
+- [x] T033 [US2] `POST /link-codes` و`POST /auth/link-code/redeem`
+- [x] T034 [US2] `GET /me` و`GET /me/features`
 - [ ] T035 [US2] التطبيق (نسخة الويب للإدارة فقط: مدير، مشرف المنصة، الجهة المشرفة، المشرف المخوَّل؛ ومن يدخل بدور معلم أو ولي أمر تظهر له رسالة توجّهه إلى التطبيق): شاشة الدخول، وشاشة ربط ولي الأمر بالكود أو مسح QR، وشاشة اختيار الدور، وقفل PIN محلي
 - [ ] T036 [US2] التطبيق: widget tests لشاشات الدخول بالعربية RTL
 
