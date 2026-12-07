@@ -6,7 +6,9 @@ import { AuthService } from './auth.service.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 import { LinkCodesController } from './link-codes.controller.js';
 import { LinkCodesService } from './link-codes.service.js';
+import { MembersController } from './members.controller.js';
 import { MeController } from './me.controller.js';
+import { SetupCodesService } from './setup-codes.service.js';
 import { TokenService } from './token.service.js';
 
 export function jwtSecret(): string {
@@ -20,8 +22,8 @@ export function jwtSecret(): string {
 
 @Module({
   imports: [JwtModule.register({ secret: jwtSecret(), signOptions: { expiresIn: 15 * 60 } })],
-  controllers: [AuthController, MeController, LinkCodesController],
-  providers: [AuthService, TokenService, LinkCodesService, { provide: APP_GUARD, useClass: JwtAuthGuard }],
+  controllers: [AuthController, MeController, LinkCodesController, MembersController],
+  providers: [AuthService, TokenService, LinkCodesService, SetupCodesService, { provide: APP_GUARD, useClass: JwtAuthGuard }],
   exports: [AuthService, TokenService],
 })
 export class AuthModule {}

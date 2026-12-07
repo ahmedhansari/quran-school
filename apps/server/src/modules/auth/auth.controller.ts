@@ -1,7 +1,8 @@
 import { Body, Controller, Headers, HttpCode, Ip, Post } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
-import { LoginDto, RedeemDto, RefreshDto } from './dto.js';
+import { LoginDto, RedeemDto, RefreshDto, SetupCodeRedeemDto } from './dto.js';
 import { LinkCodesService } from './link-codes.service.js';
+import { SetupCodesService } from './setup-codes.service.js';
 import { Public } from './public.decorator.js';
 
 const device = (h?: string) => (h && h.length <= 100 ? h : 'unknown');
@@ -12,6 +13,7 @@ export class AuthController {
   constructor(
     private readonly auth: AuthService,
     private readonly linkCodes: LinkCodesService,
+    private readonly setupCodes: SetupCodesService,
   ) {}
 
   @Post('login')
@@ -33,5 +35,10 @@ export class AuthController {
   @Post('link-code/redeem')
   redeem(@Body() dto: RedeemDto, @Headers('x-device-id') deviceId: string | undefined) {
     return this.linkCodes.redeem(dto, device(deviceId));
+  }
+
+  @Post('setup-code/redeem')
+  redeemSetup(@Body() dto: SetupCodeRedeemDto, @Headers('x-device-id') deviceId: string | undefined) {
+    return this.setupCodes.redeem(dto, device(deviceId));
   }
 }

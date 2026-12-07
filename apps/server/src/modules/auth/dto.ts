@@ -17,3 +17,8 @@ export class CreateLinkCodeDto {
   @IsString() @MaxLength(32) guardian_phone!: string;
   @IsArray() @ArrayMinSize(1) @ArrayMaxSize(20) @IsUUID('all', { each: true }) student_ids!: string[];
 }
+export class SetupCodeRedeemDto {
+  @IsString() @MaxLength(20) code!: string;
+  @IsString() @MaxLength(32) phone!: string;
+  @IsString() @MinLength(8) @MaxLength(200) password!: string;
+}
