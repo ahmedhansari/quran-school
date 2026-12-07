@@ -14,6 +14,7 @@ export class PeopleController {
 
   @Get()
   @Roles('school_admin', 'teacher', 'supervisor')
+  @Audited('student.read')
   list(@SchoolId() schoolId: string, @Query() query: ListStudentsQuery, @Req() req: { user: AuthUser }) {
     return this.service.list(schoolId, req.user, query);
   }
