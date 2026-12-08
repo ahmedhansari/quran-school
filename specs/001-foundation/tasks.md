@@ -59,9 +59,9 @@
 
 ## Phase 5: User Story 5 - بيانات المصحف (P1)
 
-- [ ] T050 [US5] `packages/quran-data`: JSON للسور والآيات وجداول الصفحات لطبعتي قالون وحفص، مع ملف `SOURCES.md` يذكر المصدر والترخيص — **محجوبة بسؤال في research.md**
-- [ ] T051 [US5] اختبارات: عدد الآيات لكل سورة، وصفحة آيات معروفة في كل طبعة، وحساب صفحات نطاق
-- [ ] T052 [US5] `modules/mushaf` + seed + `GET /mushaf/editions/:code/bundle` مع ETag
+- [~] T050 [US5] (قالون منجز في 0.5 من استخراج أحمد؛ حفص لاحقاً) `packages/quran-data`: JSON للسور والآيات وجداول الصفحات لطبعتي قالون وحفص، مع ملف `SOURCES.md` يذكر المصدر والترخيص — **محجوبة بسؤال في research.md**
+- [x] T051 [US5] (قالون) اختبارات: عدد الآيات لكل سورة، وصفحة آيات معروفة في كل طبعة، وحساب صفحات نطاق
+- [x] T052 [US5] `modules/mushaf` + seed + `GET /mushaf/editions/:code/bundle` مع ETag
 - [ ] T053 [US5] التطبيق: تنزيل الحزمة وتخزينها محلياً، ودالة `pagesBetween(from, to, edition)`
 
 ## Phase 6: User Story 3 - الاستيراد من Excel (P1)

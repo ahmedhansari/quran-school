@@ -22,7 +22,9 @@ const PUBLIC_ALLOWLIST = new Set([
 ]);
 
 /** Routes with a JWT only (no X-School-Id): the service must scope them itself. 'self' = returns only the caller's own data; 'by-id' = foreign or unknown ids must be 404. */
-const AUTH_ONLY: Record<string, 'self' | 'by-id'> = {
+const AUTH_ONLY: Record<string, 'self' | 'by-id' | 'reference'> = {
+  'GET /mushaf/editions': 'reference', // reference data, no school data
+  'GET /mushaf/editions/:code/bundle': 'reference',
   'GET /me': 'self',
   'GET /me/features': 'self',
   'GET /schools/:id': 'by-id',
@@ -142,6 +144,12 @@ describe('every endpoint enforces tenant isolation (T018)', () => {
       if (anon.status !== 401) bad.push(`${r.key} without token -> ${anon.status}`);
     }
     expect(bad).toEqual([]);
+  });
+
+  it('reference routes need a token', async () => {
+    for (const r of routes.filter((x) => x.kind === 'authonly' && AUTH_ONLY[x.key] === 'reference')) {
+      expect((await send(r)).status, r.key).toBe(401);
+    }
   });
 
   it('platform routes: a school member is 403, no token is 401', async () => {

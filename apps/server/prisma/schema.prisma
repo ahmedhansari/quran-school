@@ -128,14 +128,36 @@ model MushafEdition {
   name    String
   schools School[]
   ayah_pages AyahPage[]
+  surah_counts EditionSurah[]
+  juz_starts   EditionJuzStart[]
   @@map("mushaf_editions")
 }
 
 model Surah {
   number      Int    @id @db.SmallInt
   name_ar     String
-  ayah_count  Int    @db.SmallInt
+  /// Deprecated: counts differ per edition, see edition_surahs.
+  ayah_count  Int?   @db.SmallInt
   @@map("surahs")
+}
+
+model EditionSurah {
+  edition_id String        @db.Uuid
+  surah      Int           @db.SmallInt
+  ayah_count Int           @db.SmallInt
+  edition    MushafEdition @relation(fields: [edition_id], references: [id])
+  @@id([edition_id, surah])
+  @@map("edition_surahs")
+}
+
+model EditionJuzStart {
+  edition_id String        @db.Uuid
+  juz        Int           @db.SmallInt
+  surah      Int           @db.SmallInt
+  ayah       Int           @db.SmallInt
+  edition    MushafEdition @relation(fields: [edition_id], references: [id])
+  @@id([edition_id, juz])
+  @@map("edition_juz_starts")
 }
 
 model AyahPage {
@@ -144,7 +166,9 @@ model AyahPage {
   ayah         Int           @db.SmallInt
   page         Int           @db.SmallInt
   juz          Int           @db.SmallInt
-  hizb_quarter Int           @db.SmallInt
+  hizb_quarter Int?          @db.SmallInt
+  /// Where the ayah ends: differs from `page` only for an ayah split across two pages.
+  last_page    Int?          @db.SmallInt
   edition      MushafEdition @relation(fields: [edition_id], references: [id])
   @@id([edition_id, surah, ayah])
   @@map("ayah_pages")

@@ -248,6 +248,13 @@
 
 ## 7. سجل التقدم (الأحدث في الأعلى)
 
+### 2026-12-08 · Claude Sonnet 5.5 · الدفعة 0.5 (المصحف، قالون)
+- **المدخل:** ناتج أحمد: `surahs.csv` و`pages.csv` وتقريرا NOTES وRECONCILIATION لمصحف الأوقاف الليبي (قالون، **602 صفحة، 6214 آية**). تحقق `validate_mushaf.py` نجح عندي أيضاً. نُسخت إلى `packages/quran-data/qalun-libya/` مع `juz_starts.csv` و`surah_names.csv` (مستخرجان من RECONCILIATION) و`SOURCES.md`.
+- **اكتمل (171 اختباراً، العزل 34):** T051 (قالون) وT052: `modules/mushaf` (`mushaf-data.ts` بناء صف لكل آية وفهرس `AyahPageIndex.pagesBetween`، `seed.ts` وCLI `pnpm db:seed`، `GET /mushaf/editions` و`GET /mushaf/editions/:code/bundle` بـ ETag و304، حزمة نحو 30KB). ترحيل مضاف مع down: `edition_surahs` (عدد الآيات **لكل طبعة**) و`edition_juz_starts` وعمود `ayah_pages.last_page`؛ وتخفيف `surahs.ayah_count` و`ayah_pages.hizb_quarter` إلى NULL.
+- **قرار تصميم:** الآية المنقسمة بين صفحتين (5 حالات: 2:218، 4:44، 14:27، 24:36، 24:42) صفحتها = صفحة البداية و`last_page` = صفحة النهاية؛ ونطاق التسميع يشمل الصفحات من بداية أول آية إلى نهاية آخر آية.
+- **ينقص:** المراجعة البشرية لقائمة 40 صفحة (RECONCILIATION §6) شرط قبل الإنتاج؛ إذن استعمال الصور (Q1)؛ أرباع الأحزاب غير متوفرة؛ حفص لم يُحمَّل؛ T053 (Flutter).
+- **الخطوة التالية بالضبط:** المرحلة 1 (`002-daily-record`) تحتاج Flutter؛ جانب الخادم منها (أحداث التسميع والحضور) يمكن بدؤه بقرار أحمد.
+
 ### 2026-12-08 · Claude Sonnet 5.5 · الدفعة 0.13 (الصحة وتنظيف التخزين)
 - **`GET /health`:** عام بلا توكن ولا `X-App-Version` (ديكوريتر `@SkipAppVersion`)، يعيد 200 `{status, checks:{database, redis}}` أو 503 مع اسم التبعية المعطّلة، ولا يكشف شيئاً آخر. أُضيف إلى القائمة البيضاء في T018.
 - **تنظيف التخزين:** `modules/storage-cleanup`: يحذف ملفات التصدير المنتهية (24 ساعة) وملفات الاستيراد الأقدم من 7 أيام عبر دالتين SECURITY DEFINER (`rls/003_storage_cleanup.sql`) لأن العملية عابرة للمدارس، ثم يفرّغ `file_key` (التصدير) أو يضع `deleted` (الاستيراد). مجدوَل يومياً 03:00 عبر BullMQ عند `STORAGE_CLEANUP_SCHEDULE=on`. ترحيل مضاف: `imports.created_at` (مع down.sql). `FileStore.delete` جديدة.
