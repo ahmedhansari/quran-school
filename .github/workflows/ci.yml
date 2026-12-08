@@ -49,6 +49,7 @@ jobs:
       - run: pnpm db:rls
       - run: pnpm lint
       - run: pnpm build
+      - run: pnpm db:seed
       - run: pnpm test
       - run: pnpm test:isolation
       # contract tests (Schemathesis) and the per-endpoint isolation generator (T018) are added later
