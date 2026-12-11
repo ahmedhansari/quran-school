@@ -248,6 +248,14 @@
 
 ## 7. سجل التقدم (الأحدث في الأعلى)
 
+### 2026-12-11 · Claude Sonnet 5.5 · الدفعة 1.2 (`POST /sync/push`، T210/T211)
+- **الفرع** `002-daily-record-sync-push`. الاختبارات كُتبت أولاً (20 اختباراً، فشلت كلها بـ404 قبل التنفيذ).
+- **اكتمل (208 اختبارات، العزل 51، lint وbuild نظيفان):** `modules/sync` (`POST /sync/push`، للمعلم ومدير المدرسة فقط). كل حدث يُحكم عليه مستقلاً؛ الرد `{results:[{index,id,status,error?,field?,warning?}]}`. `teacher_membership_id` من الرمز لا من الجهاز. الإدراج `createManyAndReturn` مع `skipDuplicates` (أي `ON CONFLICT DO NOTHING`) فيبقى الدفع المتزامن آمناً. معرّف حدث يخص مدرسة أخرى يُرفض بـ`ID_CONFLICT` ولا يُعد مكرراً. أول تسميع مقبول يستدعي `lockRiwayah`. `sync_cursors` تسجّل آخر نسخة تطبيق للجهاز. ساعة جهاز تسبق الخادم بأكثر من 5 دقائق تُصحَّح إلى وقت الخادم مع `warning: CLOCK_ADJUSTED`.
+- **رموز الرفض:** INVALID_FIELD (مع `field`)، INVALID_RANGE، INVALID_ID (يجب UUIDv7)، EDITION_MISMATCH، UNKNOWN_ENTITY، UNSUPPORTED_SCHEMA، UNKNOWN_STUDENT، UNKNOWN_HALAQA، NOT_YOUR_HALAQA، STUDENT_NOT_IN_HALAQA (أي تسجيل سابق يكفي، فحدث دُوِّن دون إنترنت لطالب انتقل لا يضيع)، CORRECTION_TARGET_INVALID، ID_CONFLICT.
+- **إضافات:** `src/app.setup.ts` يرفع حد جسم JSON إلى 2MB (500 حدث تتجاوز 100KB الافتراضية)، ويُستدعى من `main.ts` ومن `createApp()` في الاختبارات.
+- **ملاحظة:** `tsc --noEmit` على مجلد الاختبارات يُظهر أخطاء أنواع قديمة في `imports.spec.ts` و`events.spec.ts` (ليست من هذه الدفعة ولا يعتمد عليها البناء ولا CI).
+- **الخطوة التالية بالضبط:** T212/T213 (`GET /sync/pull`): المعلم يستلم حلقاته فقط، `removed.halaqa_ids` عند النقل، ترقيم `has_more` بالاعتماد على `received_at`.
+
 ### 2026-12-11 · Claude Sonnet 5.5 · الدفعة 1.1 (جداول السجل اليومي، T200/T201)
 - **بدأت المرحلة 1** بموافقة أحمد («ابدأ»). الفرع `002-daily-record-schema`. (مراجعة المصحف البشرية مسجَّلة في PR #20.)
 - **اكتمل (188 اختباراً، العزل 51):** ترحيل مضاف `20261211000000_daily_record_tables` (مع `down.sql` جُرِّب: تراجع ثم إعادة تطبيق على قاعدة جديدة): `recitation_events` و`attendance_events` و`memorization_plans` و`student_progress` و`daily_school_stats` و`sync_cursors` و`guardian_notification_prefs`، مع RLS مفروضة (`rls/004_daily_record.sql`) و`REVOKE UPDATE, DELETE, TRUNCATE` على جدولَي الأحداث. قيود في القاعدة: التقدير 1..5، التصحيح يحمل `corrects_event_id` وغيره لا يحمله، وترتيب نطاق الآيات.
