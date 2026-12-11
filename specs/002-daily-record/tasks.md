@@ -10,8 +10,8 @@
 
 ## Phase 1: Foundational
 
-- [ ] T200 Prisma: `recitation_events`، `attendance_events`، `memorization_plans`، `student_progress`، `daily_school_stats`، `sync_cursors`، `guardian_notification_prefs` + سياسات RLS + `REVOKE UPDATE, DELETE` على جداول الأحداث
-- [ ] T201 اختبار: `test/isolation/events.spec.ts` — لا تعديل ولا حذف على جداول الأحداث، ولا رؤية لأحداث مدرسة أخرى
+- [x] T200 Prisma: `recitation_events`، `attendance_events`، `memorization_plans`، `student_progress`، `daily_school_stats`، `sync_cursors`، `guardian_notification_prefs` + سياسات RLS + `REVOKE UPDATE, DELETE` على جداول الأحداث
+- [x] T201 اختبار: `test/isolation/events.spec.ts` — لا تعديل ولا حذف على جداول الأحداث، ولا رؤية لأحداث مدرسة أخرى
 - [ ] T202 [P] ملف حالات مشترك `packages/quran-data/test-cases/next-range.json` (30 حالة على الأقل: أمامي، عكسي، عبور سورتين، تقدير منخفض، تصحيح، قالون مقابل حفص)
 - [ ] T203 [P] Drift: الجداول المحلية + `outbox` + `sync_state` في `apps/app/lib/core/db`
 
