@@ -13,7 +13,7 @@ CREATE TABLE "recitation_events" (
   "teacher_membership_id" UUID NOT NULL,
   "type" "recitation_type" NOT NULL,
   "corrects_event_id" UUID,
-  "mushaf_edition_id" UUID NOT NULL REFERENCES "mushaf_editions"("id"),
+  "mushaf_edition_id" UUID NOT NULL,
   "session_slot" SMALLINT,
   "from_surah" SMALLINT NOT NULL,
   "from_ayah" SMALLINT NOT NULL,
@@ -30,9 +30,9 @@ CREATE TABLE "recitation_events" (
   CONSTRAINT "recitation_correction_link" CHECK (("type" = 'correction') = ("corrects_event_id" IS NOT NULL)),
   CONSTRAINT "recitation_range_order" CHECK (("from_surah", "from_ayah") <= ("to_surah", "to_ayah"))
 );
-CREATE INDEX "recitation_events_student_idx" ON "recitation_events" ("school_id", "student_id", "recorded_at");
-CREATE INDEX "recitation_events_halaqa_idx" ON "recitation_events" ("school_id", "halaqa_id", "recorded_at");
-CREATE INDEX "recitation_events_received_idx" ON "recitation_events" ("school_id", "received_at");
+CREATE INDEX "recitation_events_school_id_student_id_recorded_at_idx" ON "recitation_events" ("school_id", "student_id", "recorded_at");
+CREATE INDEX "recitation_events_school_id_halaqa_id_recorded_at_idx" ON "recitation_events" ("school_id", "halaqa_id", "recorded_at");
+CREATE INDEX "recitation_events_school_id_received_at_idx" ON "recitation_events" ("school_id", "received_at");
 
 CREATE TABLE "attendance_events" (
   "id" UUID NOT NULL PRIMARY KEY,
@@ -47,9 +47,9 @@ CREATE TABLE "attendance_events" (
   "device_id" TEXT NOT NULL,
   "app_version" TEXT NOT NULL
 );
-CREATE INDEX "attendance_events_session_idx" ON "attendance_events" ("school_id", "halaqa_id", "session_date", "session_slot");
-CREATE INDEX "attendance_events_student_idx" ON "attendance_events" ("school_id", "student_id", "session_date");
-CREATE INDEX "attendance_events_received_idx" ON "attendance_events" ("school_id", "received_at");
+CREATE INDEX "attendance_events_school_id_halaqa_id_session_date_session__idx" ON "attendance_events" ("school_id", "halaqa_id", "session_date", "session_slot");
+CREATE INDEX "attendance_events_school_id_student_id_session_date_idx" ON "attendance_events" ("school_id", "student_id", "session_date");
+CREATE INDEX "attendance_events_school_id_received_at_idx" ON "attendance_events" ("school_id", "received_at");
 
 CREATE TABLE "memorization_plans" (
   "student_id" UUID NOT NULL PRIMARY KEY,
@@ -64,20 +64,20 @@ CREATE TABLE "memorization_plans" (
   "updated_at" TIMESTAMPTZ NOT NULL DEFAULT now(),
   "updated_by" UUID NOT NULL
 );
-CREATE INDEX "memorization_plans_school_idx" ON "memorization_plans" ("school_id");
+CREATE INDEX "memorization_plans_school_id_idx" ON "memorization_plans" ("school_id");
 
 CREATE TABLE "student_progress" (
   "student_id" UUID NOT NULL PRIMARY KEY,
   "school_id" UUID NOT NULL,
   "last_new_surah" SMALLINT,
   "last_new_ayah" SMALLINT,
-  "total_pages_memorized" NUMERIC NOT NULL DEFAULT 0,
-  "solid_pages" NUMERIC NOT NULL DEFAULT 0,
+  "total_pages_memorized" DECIMAL(7,2) NOT NULL DEFAULT 0,
+  "solid_pages" DECIMAL(7,2) NOT NULL DEFAULT 0,
   "last_recitation_at" TIMESTAMPTZ,
   "struggling_reason" TEXT,
   "computed_at" TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX "student_progress_school_idx" ON "student_progress" ("school_id");
+CREATE INDEX "student_progress_school_id_idx" ON "student_progress" ("school_id");
 
 CREATE TABLE "daily_school_stats" (
   "id" UUID NOT NULL PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -85,8 +85,8 @@ CREATE TABLE "daily_school_stats" (
   "halaqa_id" UUID,
   "stat_date" DATE NOT NULL,
   "attendance_rate" NUMERIC(5,4),
-  "new_pages" NUMERIC NOT NULL DEFAULT 0,
-  "solid_pages" NUMERIC NOT NULL DEFAULT 0,
+  "new_pages" DECIMAL(7,2) NOT NULL DEFAULT 0,
+  "solid_pages" DECIMAL(7,2) NOT NULL DEFAULT 0,
   "review_success_rate" NUMERIC(5,4),
   "struggling_count" INTEGER NOT NULL DEFAULT 0
 );
@@ -109,3 +109,5 @@ CREATE TABLE "guardian_notification_prefs" (
   "channel" "notification_channel" NOT NULL DEFAULT 'push',
   PRIMARY KEY ("guardian_user_id", "school_id")
 );
+
+ALTER TABLE "recitation_events" ADD CONSTRAINT "recitation_events_mushaf_edition_id_fkey" FOREIGN KEY ("mushaf_edition_id") REFERENCES "mushaf_editions"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

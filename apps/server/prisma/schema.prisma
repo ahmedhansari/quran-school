@@ -166,6 +166,7 @@ model MushafEdition {
   ayah_pages AyahPage[]
   surah_counts EditionSurah[]
   juz_starts   EditionJuzStart[]
+  recitation_events RecitationEvent[]
   @@map("mushaf_editions")
 }
 
@@ -447,6 +448,7 @@ model RecitationEvent {
   device_id             String
   app_version           String
   schema_version        Int             @db.SmallInt
+  mushaf_edition        MushafEdition   @relation(fields: [mushaf_edition_id], references: [id])
   @@index([school_id, student_id, recorded_at])
   @@index([school_id, halaqa_id, recorded_at])
   @@index([school_id, received_at])
@@ -492,8 +494,8 @@ model StudentProgress {
   school_id             String    @db.Uuid
   last_new_surah        Int?      @db.SmallInt
   last_new_ayah         Int?      @db.SmallInt
-  total_pages_memorized Decimal   @default(0)
-  solid_pages           Decimal   @default(0)
+  total_pages_memorized Decimal   @default(0) @db.Decimal(7, 2)
+  solid_pages           Decimal   @default(0) @db.Decimal(7, 2)
   last_recitation_at    DateTime? @db.Timestamptz
   struggling_reason     String?
   computed_at           DateTime  @default(now()) @db.Timestamptz
@@ -507,8 +509,8 @@ model DailySchoolStat {
   halaqa_id           String?  @db.Uuid
   stat_date           DateTime @db.Date
   attendance_rate     Decimal? @db.Decimal(5, 4)
-  new_pages           Decimal  @default(0)
-  solid_pages         Decimal  @default(0)
+  new_pages           Decimal  @default(0) @db.Decimal(7, 2)
+  solid_pages         Decimal  @default(0) @db.Decimal(7, 2)
   review_success_rate Decimal? @db.Decimal(5, 4)
   struggling_count    Int      @default(0)
   @@map("daily_school_stats")
