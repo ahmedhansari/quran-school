@@ -12,3 +12,6 @@ coverage/
 *.tsbuildinfo
 pnpm-debug.log*
 apps/server/src/generated/
+
+# Local Redis dumps
+dump.rdb
