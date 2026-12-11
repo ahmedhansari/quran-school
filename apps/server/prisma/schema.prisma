@@ -71,6 +71,42 @@ enum JobStatus {
   @@map("job_status")
 }
 
+enum RecitationType {
+  new
+  minor_review
+  major_review
+  correction
+  @@map("recitation_type")
+}
+
+enum AttendanceStatus {
+  present
+  absent
+  late
+  excused
+  @@map("attendance_status")
+}
+
+enum PlanDirection {
+  forward
+  backward
+  @@map("plan_direction")
+}
+
+enum NotificationFrequency {
+  daily
+  weekly
+  off
+  @@map("notification_frequency")
+}
+
+enum NotificationChannel {
+  push
+  whatsapp
+  sms
+  @@map("notification_channel")
+}
+
 // ───────────── shared tables (no school_id) ─────────────
 
 model Organization {
@@ -130,6 +166,7 @@ model MushafEdition {
   ayah_pages AyahPage[]
   surah_counts EditionSurah[]
   juz_starts   EditionJuzStart[]
+  recitation_events RecitationEvent[]
   @@map("mushaf_editions")
 }
 
@@ -387,3 +424,114 @@ model SetupCode {
   @@index([user_id])
   @@map("setup_codes")
 }
+
+// ───────────── daily record (spec 002). Events are append-only: the app user has no UPDATE or DELETE. ─────────────
+model RecitationEvent {
+  id                    String          @id @db.Uuid
+  school_id             String          @db.Uuid
+  student_id            String          @db.Uuid
+  halaqa_id             String          @db.Uuid
+  teacher_membership_id String          @db.Uuid
+  type                  RecitationType
+  corrects_event_id     String?         @db.Uuid
+  mushaf_edition_id     String          @db.Uuid
+  session_slot          Int?            @db.SmallInt
+  from_surah            Int             @db.SmallInt
+  from_ayah             Int             @db.SmallInt
+  to_surah              Int             @db.SmallInt
+  to_ayah               Int             @db.SmallInt
+  grade                 Int             @db.SmallInt
+  error_tags            String[]        @default([])
+  note                  String?
+  recorded_at           DateTime        @db.Timestamptz
+  received_at           DateTime        @default(now()) @db.Timestamptz
+  device_id             String
+  app_version           String
+  schema_version        Int             @db.SmallInt
+  mushaf_edition        MushafEdition   @relation(fields: [mushaf_edition_id], references: [id])
+  @@index([school_id, student_id, recorded_at])
+  @@index([school_id, halaqa_id, recorded_at])
+  @@index([school_id, received_at])
+  @@map("recitation_events")
+}
+
+model AttendanceEvent {
+  id           String           @id @db.Uuid
+  school_id    String           @db.Uuid
+  student_id   String           @db.Uuid
+  halaqa_id    String           @db.Uuid
+  session_date DateTime         @db.Date
+  session_slot Int              @default(1) @db.SmallInt
+  status       AttendanceStatus
+  recorded_at  DateTime         @db.Timestamptz
+  received_at  DateTime         @default(now()) @db.Timestamptz
+  device_id    String
+  app_version  String
+  @@index([school_id, halaqa_id, session_date, session_slot])
+  @@index([school_id, student_id, session_date])
+  @@index([school_id, received_at])
+  @@map("attendance_events")
+}
+
+model MemorizationPlan {
+  student_id         String        @id @db.Uuid
+  school_id          String        @db.Uuid
+  direction          PlanDirection
+  start_surah        Int           @db.SmallInt
+  start_ayah         Int           @db.SmallInt
+  daily_new_ayahs    Int?          @db.SmallInt
+  daily_new_lines    Int?          @db.SmallInt
+  minor_review_pages Int           @default(0) @db.SmallInt
+  major_review_juz   Decimal       @default(0) @db.Decimal(3, 1)
+  updated_at         DateTime      @default(now()) @db.Timestamptz
+  updated_by         String        @db.Uuid
+  @@index([school_id])
+  @@map("memorization_plans")
+}
+
+model StudentProgress {
+  student_id            String    @id @db.Uuid
+  school_id             String    @db.Uuid
+  last_new_surah        Int?      @db.SmallInt
+  last_new_ayah         Int?      @db.SmallInt
+  total_pages_memorized Decimal   @default(0) @db.Decimal(7, 2)
+  solid_pages           Decimal   @default(0) @db.Decimal(7, 2)
+  last_recitation_at    DateTime? @db.Timestamptz
+  struggling_reason     String?
+  computed_at           DateTime  @default(now()) @db.Timestamptz
+  @@index([school_id])
+  @@map("student_progress")
+}
+
+model DailySchoolStat {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id           String   @db.Uuid
+  halaqa_id           String?  @db.Uuid
+  stat_date           DateTime @db.Date
+  attendance_rate     Decimal? @db.Decimal(5, 4)
+  new_pages           Decimal  @default(0) @db.Decimal(7, 2)
+  solid_pages         Decimal  @default(0) @db.Decimal(7, 2)
+  review_success_rate Decimal? @db.Decimal(5, 4)
+  struggling_count    Int      @default(0)
+  @@map("daily_school_stats")
+}
+
+model SyncCursor {
+  device_id             String
+  user_id               String    @db.Uuid
+  school_id             String    @db.Uuid
+  last_pulled_at        DateTime? @db.Timestamptz
+  last_seen_app_version String?
+  @@id([device_id, user_id, school_id])
+  @@map("sync_cursors")
+}
+
+model GuardianNotificationPref {
+  guardian_user_id String                @db.Uuid
+  school_id        String                @db.Uuid
+  frequency        NotificationFrequency @default(daily)
+  channel          NotificationChannel   @default(push)
+  @@id([guardian_user_id, school_id])
+  @@map("guardian_notification_prefs")
+}
+

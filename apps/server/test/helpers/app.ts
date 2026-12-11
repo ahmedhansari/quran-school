@@ -71,7 +71,7 @@ export async function cleanup(admin: pg.Pool, ids: { users?: string[]; schools?:
   await admin.query(`DELETE FROM refresh_tokens WHERE user_id = ANY($1)`, [users]);
   await admin.query(`DELETE FROM login_attempts WHERE phone IN (SELECT phone FROM users WHERE id = ANY($1))`, [users]);
   await admin.query(`DELETE FROM audit_log WHERE actor_user_id = ANY($1)`, [users]);
-  for (const t of ['imports', 'exports', 'access_grants', 'enrollments', 'halaqa_teachers', 'sections', 'guardian_links', 'link_codes', 'setup_codes', 'feature_flags', 'memberships', 'students']) {
+  for (const t of ['recitation_events', 'attendance_events', 'memorization_plans', 'student_progress', 'daily_school_stats', 'sync_cursors', 'guardian_notification_prefs', 'imports', 'exports', 'access_grants', 'enrollments', 'halaqa_teachers', 'sections', 'guardian_links', 'link_codes', 'setup_codes', 'feature_flags', 'memberships', 'students']) {
     await admin.query(`DELETE FROM ${t} WHERE school_id = ANY($1)`, [schools]);
   }
   await admin.query(`DELETE FROM audit_log WHERE school_id = ANY($1)`, [schools]);
