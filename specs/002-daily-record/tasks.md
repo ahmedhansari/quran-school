@@ -12,7 +12,7 @@
 
 - [x] T200 Prisma: `recitation_events`، `attendance_events`، `memorization_plans`، `student_progress`، `daily_school_stats`، `sync_cursors`، `guardian_notification_prefs` + سياسات RLS + `REVOKE UPDATE, DELETE` على جداول الأحداث
 - [x] T201 اختبار: `test/isolation/events.spec.ts` — لا تعديل ولا حذف على جداول الأحداث، ولا رؤية لأحداث مدرسة أخرى
-- [ ] T202 [P] ملف حالات مشترك `packages/quran-data/test-cases/next-range.json` (30 حالة على الأقل: أمامي، عكسي، عبور سورتين، تقدير منخفض، تصحيح، قالون مقابل حفص)
+- [x] T202 [P] ملف حالات مشترك `packages/quran-data/test-cases/next-range.json` (30 حالة على الأقل: أمامي، عكسي، عبور سورتين، تقدير منخفض، تصحيح، قالون مقابل حفص)
 - [ ] T203 [P] Drift: الجداول المحلية + `outbox` + `sync_state` في `apps/app/lib/core/db`
 
 ## Phase 2: User Story 3 - المزامنة (P1) — تُبنى قبل الواجهات
@@ -29,8 +29,8 @@
 ## Phase 3: User Story 1 - تسجيل التسميع (P1) 🎯 MVP
 
 - [ ] T220 [P] [US1] اختبارات Dart: `next_range_test.dart` يقرأ ملف الحالات المشترك
-- [ ] T221 [P] [US1] اختبارات TS: `next-range.spec.ts` يقرأ نفس الملف
-- [ ] T222 [US1] `core/progress/next_range.dart` + `modules/progress/next-range.ts` حتى تنجح الحالات في اللغتين
+- [x] T221 [P] [US1] اختبارات TS: `next-range.spec.ts` يقرأ نفس الملف
+- [ ] T222 [US1] `core/progress/next_range.dart` + `modules/progress/next-range.ts` حتى تنجح الحالات في اللغتين (TS منجز في 1.4؛ Dart معلّق: لا Flutter SDK)
 - [ ] T223 [US1] اختبارات: الحفظ الثابت وتطبيق التصحيحات على الإسقاط
 - [ ] T224 [US1] `modules/progress`: إعادة حساب `student_progress` بعد المزامنة (BullMQ) وكاملاً كل ليلة
 - [ ] T225 [US1] `modules/plans`: CRUD الخطة للمدير والمعلم
