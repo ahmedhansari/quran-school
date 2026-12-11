@@ -19,8 +19,8 @@
 
 - [x] T210 [US3] اختبارات الخادم: `sync.push.spec.ts` — قبول، تكرار بنفس UUID، رفض جزئي، نسخة قديمة 426، حد 500 حدث، ساعة جهاز في المستقبل
 - [x] T211 [US3] `modules/sync`: `POST /sync/push` معالجة كل حدث مستقلاً و`ON CONFLICT (id) DO NOTHING`
-- [ ] T212 [US3] اختبارات: `sync.pull.spec.ts` — المعلم يستلم حلقاته فقط، و`removed.halaqa_ids` عند النقل، وترقيم `has_more`
-- [ ] T213 [US3] `GET /sync/pull` بالاعتماد على `received_at`
+- [x] T212 [US3] اختبارات: `sync.pull.spec.ts` — المعلم يستلم حلقاته فقط، و`removed.halaqa_ids` عند النقل، وترقيم `has_more`
+- [x] T213 [US3] `GET /sync/pull` بالاعتماد على `received_at`
 - [ ] T214 [US3] اختبارات التطبيق: `outbox_test.dart` — حفظ، إرسال، حذف المؤكد فقط، بقاء المرفوض، الاستمرار بعد انقطاع في المنتصف
 - [ ] T215 [US3] `core/sync`: محرك push/pull + جدولة (workmanager، connectivity_plus، مؤقت ويندوز) + زر "زامن الآن" + عداد الانتظار + تنبيه 24 ساعة
 - [ ] T216 [US3] اختبار فوضى (chaos): 10,000 حدث مع انقطاع عشوائي، والتحقق من صفر تكرار وصفر فقدان (SC-012)
