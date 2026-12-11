@@ -248,6 +248,12 @@
 
 ## 7. سجل التقدم (الأحدث في الأعلى)
 
+### 2026-12-11 · Claude Sonnet 5.5 · الدفعة 1.1 (جداول السجل اليومي، T200/T201)
+- **بدأت المرحلة 1** بموافقة أحمد («ابدأ»). الفرع `002-daily-record-schema`. (مراجعة المصحف البشرية مسجَّلة في PR #20.)
+- **اكتمل (188 اختباراً، العزل 51):** ترحيل مضاف `20261211000000_daily_record_tables` (مع `down.sql` جُرِّب: تراجع ثم إعادة تطبيق على قاعدة جديدة): `recitation_events` و`attendance_events` و`memorization_plans` و`student_progress` و`daily_school_stats` و`sync_cursors` و`guardian_notification_prefs`، مع RLS مفروضة (`rls/004_daily_record.sql`) و`REVOKE UPDATE, DELETE, TRUNCATE` على جدولَي الأحداث. قيود في القاعدة: التقدير 1..5، التصحيح يحمل `corrects_event_id` وغيره لا يحمله، وترتيب نطاق الآيات.
+- **قرارات تصميم:** `guardian_notification_prefs` لكل (ولي أمر، مدرسة) لأن لولي الأمر أبناء في مدرستين؛ لا مفاتيح خارجية بين جداول المدرسة (كما في السابق)؛ `received_at` افتراضي من الخادم.
+- **الخطوة التالية بالضبط:** T210/T211 (`POST /sync/push`): قبول، تكرار بنفس UUID، رفض جزئي، 426 للنسخة القديمة، حد 500، وساعة جهاز في المستقبل. ثم T212/T213 (pull).
+
 ### 2026-12-08 · Claude Sonnet 5.5 · الدفعة 0.5 (المصحف، قالون)
 - **المدخل:** ناتج أحمد: `surahs.csv` و`pages.csv` وتقريرا NOTES وRECONCILIATION لمصحف الأوقاف الليبي (قالون، **602 صفحة، 6214 آية**). تحقق `validate_mushaf.py` نجح عندي أيضاً. نُسخت إلى `packages/quran-data/qalun-libya/` مع `juz_starts.csv` و`surah_names.csv` (مستخرجان من RECONCILIATION) و`SOURCES.md`.
 - **اكتمل (171 اختباراً، العزل 34):** T051 (قالون) وT052: `modules/mushaf` (`mushaf-data.ts` بناء صف لكل آية وفهرس `AyahPageIndex.pagesBetween`، `seed.ts` وCLI `pnpm db:seed`، `GET /mushaf/editions` و`GET /mushaf/editions/:code/bundle` بـ ETag و304، حزمة نحو 30KB). ترحيل مضاف مع down: `edition_surahs` (عدد الآيات **لكل طبعة**) و`edition_juz_starts` وعمود `ayah_pages.last_page`؛ وتخفيف `surahs.ayah_count` و`ayah_pages.hizb_quarter` إلى NULL.
