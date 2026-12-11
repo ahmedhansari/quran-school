@@ -15,14 +15,18 @@ import { FeatureFlagsModule } from '../../src/modules/feature-flags/feature-flag
 import { HealthModule } from '../../src/modules/health/health.module.js';
 import { MushafModule } from '../../src/modules/mushaf/mushaf.module.js';
 import { ImportsModule } from '../../src/modules/imports/imports.module.js';
+import { SyncModule } from '../../src/modules/sync/sync.module.js';
+import { configureApp } from '../../src/app.setup.js';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { CommonModule } from '../../src/common/common.module.js';
 import { PrismaModule } from '../../src/common/prisma/prisma.module.js';
 
 export async function createApp(): Promise<INestApplication> {
   const mod = await Test.createTestingModule({
-    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
+    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, SyncModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
   }).compile();
-  const app = mod.createNestApplication();
+  const app = mod.createNestApplication<NestExpressApplication>();
+  configureApp(app);
   await app.init();
   return app;
 }
