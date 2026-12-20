@@ -18,8 +18,8 @@ cp .env.example .env
 pnpm install
 pnpm prisma migrate dev
 pnpm db:rls          # يطبّق سياسات RLS من prisma/rls/
-pnpm db:seed         # بيانات المصحف + مدرستان تجريبيتان
-pnpm start:dev       # http://localhost:3000/api/v1 و /docs للـ OpenAPI
+pnpm build && pnpm db:seed   # بيانات المصحف (قالون)  [المدارس التجريبية لاحقاً]
+pnpm start:dev       # http://localhost:3000/api/v1  (الصحة: /api/v1/health)  (/docs للـ OpenAPI غير موجود بعد)
 
 # 3. التطبيق
 cd ../app

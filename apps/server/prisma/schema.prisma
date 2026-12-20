@@ -1,0 +1,578 @@
+// Foundation schema (specs/001-foundation/data-model.md).
+// Every school-scoped table carries school_id and gets an RLS policy from prisma/rls/*.sql.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EntityStatus {
+  active
+  suspended
+  @@map("entity_status")
+}
+
+enum Role {
+  school_admin
+  supervisor
+  teacher
+  guardian
+  student
+  @@map("role")
+}
+
+enum MembershipStatus {
+  active
+  disabled
+  @@map("membership_status")
+}
+
+enum Gender {
+  m
+  f
+  @@map("gender")
+}
+
+enum StudentStatus {
+  active
+  graduated
+  transferred
+  left
+  @@map("student_status")
+}
+
+enum GuardianRelation {
+  father
+  mother
+  other
+  @@map("guardian_relation")
+}
+
+enum GrantScope {
+  school
+  section
+  halaqa
+  @@map("grant_scope")
+}
+
+enum JobStatus {
+  parsing
+  preview
+  committing
+  done
+  failed
+  queued
+  running
+  @@map("job_status")
+}
+
+enum RecitationType {
+  new
+  minor_review
+  major_review
+  correction
+  @@map("recitation_type")
+}
+
+enum AttendanceStatus {
+  present
+  absent
+  late
+  excused
+  @@map("attendance_status")
+}
+
+enum PlanDirection {
+  forward
+  backward
+  @@map("plan_direction")
+}
+
+enum NotificationFrequency {
+  daily
+  weekly
+  off
+  @@map("notification_frequency")
+}
+
+enum NotificationChannel {
+  push
+  whatsapp
+  sms
+  @@map("notification_channel")
+}
+
+// ───────────── shared tables (no school_id) ─────────────
+
+model Organization {
+  id         String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name       String
+  status     EntityStatus @default(active)
+  created_at DateTime     @default(now()) @db.Timestamptz
+  schools    School[]
+  members    OrgMembership[]
+  @@map("organizations")
+}
+
+model User {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  phone             String   @unique
+  password_hash     String
+  display_name      String
+  is_platform_admin Boolean  @default(false)
+  locale            String   @default("ar")
+  created_at        DateTime @default(now()) @db.Timestamptz
+  updated_at        DateTime @default(now()) @updatedAt @db.Timestamptz
+  memberships       Membership[]
+  org_memberships   OrgMembership[]
+  refresh_tokens    RefreshToken[]
+  @@map("users")
+}
+
+model RefreshToken {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String    @db.Uuid
+  token_hash String
+  family_id  String    @db.Uuid
+  device_id  String
+  expires_at DateTime  @db.Timestamptz
+  revoked_at DateTime? @db.Timestamptz
+  user       User      @relation(fields: [user_id], references: [id])
+  @@index([user_id])
+  @@index([family_id])
+  @@map("refresh_tokens")
+}
+
+model OrgMembership {
+  user_id         String       @db.Uuid
+  organization_id String       @db.Uuid
+  user            User         @relation(fields: [user_id], references: [id])
+  organization    Organization @relation(fields: [organization_id], references: [id])
+  @@id([user_id, organization_id])
+  @@map("org_memberships")
+}
+
+model MushafEdition {
+  id      String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code    String @unique
+  riwayah String
+  name    String
+  schools School[]
+  ayah_pages AyahPage[]
+  surah_counts EditionSurah[]
+  juz_starts   EditionJuzStart[]
+  ayah_lines   AyahLine[]
+  page_lines   PageLine[]
+  divisions    EditionDivision[]
+  recitation_events RecitationEvent[]
+  @@map("mushaf_editions")
+}
+
+model Surah {
+  number      Int    @id @db.SmallInt
+  name_ar     String
+  /// Deprecated: counts differ per edition, see edition_surahs.
+  ayah_count  Int?   @db.SmallInt
+  @@map("surahs")
+}
+
+model EditionSurah {
+  edition_id String        @db.Uuid
+  surah      Int           @db.SmallInt
+  ayah_count Int           @db.SmallInt
+  edition    MushafEdition @relation(fields: [edition_id], references: [id])
+  @@id([edition_id, surah])
+  @@map("edition_surahs")
+}
+
+model EditionJuzStart {
+  edition_id String        @db.Uuid
+  juz        Int           @db.SmallInt
+  surah      Int           @db.SmallInt
+  ayah       Int           @db.SmallInt
+  edition    MushafEdition @relation(fields: [edition_id], references: [id])
+  @@id([edition_id, juz])
+  @@map("edition_juz_starts")
+}
+
+model AyahLine {
+  edition_id String        @db.Uuid
+  surah      Int           @db.SmallInt
+  ayah       Int           @db.SmallInt
+  start_page Int           @db.SmallInt
+  start_line Int           @db.SmallInt
+  end_page   Int           @db.SmallInt
+  end_line   Int           @db.SmallInt
+  edition    MushafEdition @relation(fields: [edition_id], references: [id])
+  @@id([edition_id, surah, ayah])
+  @@map("ayah_lines")
+}
+
+/// Non-text lines of a page (surah header, basmalah). Every other line is ayah text.
+model PageLine {
+  edition_id String        @db.Uuid
+  page       Int           @db.SmallInt
+  line       Int           @db.SmallInt
+  type       String
+  edition    MushafEdition @relation(fields: [edition_id], references: [id])
+  @@id([edition_id, page, line])
+  @@map("page_lines")
+}
+
+/// Where each of the 480 thumns starts. Quarter, half-hizb, hizb and juz are derived from `thumn`.
+model EditionDivision {
+  edition_id String        @db.Uuid
+  thumn      Int           @db.SmallInt
+  surah      Int           @db.SmallInt
+  ayah       Int           @db.SmallInt
+  page       Int           @db.SmallInt
+  line       Int           @db.SmallInt
+  edition    MushafEdition @relation(fields: [edition_id], references: [id])
+  @@id([edition_id, thumn])
+  @@map("edition_divisions")
+}
+
+model AyahPage {
+  edition_id   String        @db.Uuid
+  surah        Int           @db.SmallInt
+  ayah         Int           @db.SmallInt
+  page         Int           @db.SmallInt
+  juz          Int           @db.SmallInt
+  hizb_quarter Int?          @db.SmallInt
+  /// Where the ayah ends: differs from `page` only for an ayah split across two pages.
+  last_page    Int?          @db.SmallInt
+  edition      MushafEdition @relation(fields: [edition_id], references: [id])
+  @@id([edition_id, surah, ayah])
+  @@map("ayah_pages")
+}
+
+model HijriMonthStart {
+  hijri_year      Int      @db.SmallInt
+  hijri_month     Int      @db.SmallInt
+  gregorian_start DateTime @db.Date
+  announced       Boolean  @default(true)
+  @@id([hijri_year, hijri_month])
+  @@map("hijri_month_starts")
+}
+
+// ───────────── school-scoped tables ─────────────
+
+model School {
+  id                String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  organization_id   String?       @db.Uuid
+  name              String
+  logo_key          String?
+  mushaf_edition_id String        @db.Uuid
+  timezone          String        @default("Africa/Tripoli")
+  status            EntityStatus  @default(active)
+  study_days        Int[]         @default([0, 1, 2, 3, 4]) @db.SmallInt
+  weekly_summary_day  Int         @default(6) @db.SmallInt
+  weekly_summary_time DateTime    @default(dbgenerated("'18:00'::time")) @db.Time
+  riwayah_locked_at DateTime?     @db.Timestamptz
+  hijri_adjust_days Int           @default(0) @db.SmallInt
+  organization      Organization? @relation(fields: [organization_id], references: [id])
+  mushaf_edition    MushafEdition @relation(fields: [mushaf_edition_id], references: [id])
+  @@map("schools")
+}
+
+model Membership {
+  id        String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id   String           @db.Uuid
+  school_id String           @db.Uuid
+  role      Role
+  status    MembershipStatus @default(active)
+  user      User             @relation(fields: [user_id], references: [id])
+  @@unique([user_id, school_id, role])
+  @@index([school_id])
+  @@map("memberships")
+}
+
+model Section {
+  id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id String @db.Uuid
+  name      String
+  gender    Gender
+  location  String?
+  @@index([school_id])
+  @@map("sections")
+}
+
+model Student {
+  id                String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  global_student_id String        @db.Uuid
+  school_id         String        @db.Uuid
+  full_name         String
+  gender            Gender
+  birth_date        DateTime?     @db.Date
+  photo_key         String?
+  photo_consent     Boolean       @default(false)
+  status            StudentStatus @default(active)
+  user_id           String?       @db.Uuid
+  @@index([school_id])
+  @@index([global_student_id])
+  @@map("students")
+}
+
+model GuardianLink {
+  guardian_user_id String           @db.Uuid
+  student_id       String           @db.Uuid
+  school_id        String           @db.Uuid
+  relation         GuardianRelation @default(other)
+  @@id([guardian_user_id, student_id])
+  @@index([school_id])
+  @@map("guardian_links")
+}
+
+model LinkCode {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id      String    @db.Uuid
+  code_hash      String
+  guardian_phone String
+  student_ids    String[]  @db.Uuid
+  expires_at     DateTime  @db.Timestamptz
+  used_at        DateTime? @db.Timestamptz
+  @@index([school_id])
+  @@map("link_codes")
+}
+
+model Halaqa {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id    String   @db.Uuid
+  name         String
+  section_id   String?  @db.Uuid
+  level        String?
+  schedule     Json     @default("[]")
+  max_students Int      @default(20) @db.SmallInt
+  status       EntityStatus @default(active)
+  @@index([school_id])
+  @@map("halaqat")
+}
+
+model HalaqaTeacher {
+  halaqa_id     String  @db.Uuid
+  membership_id String  @db.Uuid
+  school_id     String  @db.Uuid
+  is_primary    Boolean @default(false)
+  @@id([halaqa_id, membership_id])
+  @@index([school_id])
+  @@map("halaqa_teachers")
+}
+
+model Enrollment {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id  String    @db.Uuid
+  student_id String    @db.Uuid
+  halaqa_id  String    @db.Uuid
+  from_date  DateTime  @db.Date
+  to_date    DateTime? @db.Date
+  @@index([school_id])
+  @@index([halaqa_id])
+  @@map("enrollments")
+}
+
+model FeatureFlag {
+  school_id  String   @db.Uuid
+  feature    String
+  enabled    Boolean  @default(false)
+  updated_by String?  @db.Uuid
+  updated_at DateTime @default(now()) @db.Timestamptz
+  @@id([school_id, feature])
+  @@map("feature_flags")
+}
+
+model AccessGrant {
+  id            String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id     String     @db.Uuid
+  membership_id String     @db.Uuid
+  scope_type    GrantScope
+  scope_id      String?    @db.Uuid
+  granted_by    String     @db.Uuid
+  granted_at    DateTime   @default(now()) @db.Timestamptz
+  revoked_at    DateTime?  @db.Timestamptz
+  @@index([school_id])
+  @@index([membership_id])
+  @@map("access_grants")
+}
+
+model Import {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id   String    @db.Uuid
+  uploaded_by String    @db.Uuid
+  file_key    String
+  status      JobStatus @default(parsing)
+  preview     Json?
+  error_count Int       @default(0)
+  row_count   Int       @default(0)
+  created_at  DateTime  @default(now()) @db.Timestamptz
+  @@index([school_id])
+  @@map("imports")
+}
+
+model Export {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id    String    @db.Uuid
+  requested_by String    @db.Uuid
+  status       JobStatus @default(queued)
+  file_key     String?
+  expires_at   DateTime? @db.Timestamptz
+  @@index([school_id])
+  @@map("exports")
+}
+
+// audit_log: school_id nullable (platform-level actions). Append-only; partitioning is added later.
+model AuditLog {
+  id            BigInt   @id @default(autoincrement())
+  school_id     String?  @db.Uuid
+  actor_user_id String   @db.Uuid
+  action        String
+  entity_type   String
+  entity_id     String?  @db.Uuid
+  at            DateTime @default(now()) @db.Timestamptz
+  ip            String?
+  device_id     String?
+  @@index([school_id, at])
+  @@map("audit_log")
+}
+
+// Failed/successful logins, used for the "5 failures in 15 minutes" lockout.
+model LoginAttempt {
+  id      BigInt   @id @default(autoincrement())
+  phone   String
+  success Boolean
+  ip      String?
+  at      DateTime @default(now()) @db.Timestamptz
+  @@index([phone, at])
+  @@map("login_attempts")
+}
+
+// One-time code that lets a member (new teacher, or anyone whose password was reset by the
+// school admin) set their own password. Stored hashed, single use.
+model SetupCode {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id  String    @db.Uuid
+  user_id    String    @db.Uuid
+  code_hash  String
+  created_by String    @db.Uuid
+  expires_at DateTime  @db.Timestamptz
+  used_at    DateTime? @db.Timestamptz
+  @@index([school_id])
+  @@index([user_id])
+  @@map("setup_codes")
+}
+
+// ───────────── daily record (spec 002). Events are append-only: the app user has no UPDATE or DELETE. ─────────────
+model RecitationEvent {
+  id                    String          @id @db.Uuid
+  school_id             String          @db.Uuid
+  student_id            String          @db.Uuid
+  halaqa_id             String          @db.Uuid
+  teacher_membership_id String          @db.Uuid
+  type                  RecitationType
+  corrects_event_id     String?         @db.Uuid
+  mushaf_edition_id     String          @db.Uuid
+  session_slot          Int?            @db.SmallInt
+  from_surah            Int             @db.SmallInt
+  from_ayah             Int             @db.SmallInt
+  to_surah              Int             @db.SmallInt
+  to_ayah               Int             @db.SmallInt
+  grade                 Int             @db.SmallInt
+  error_tags            String[]        @default([])
+  note                  String?
+  recorded_at           DateTime        @db.Timestamptz
+  received_at           DateTime        @default(now()) @db.Timestamptz
+  device_id             String
+  app_version           String
+  schema_version        Int             @db.SmallInt
+  mushaf_edition        MushafEdition   @relation(fields: [mushaf_edition_id], references: [id])
+  @@index([school_id, student_id, recorded_at])
+  @@index([school_id, halaqa_id, recorded_at])
+  @@index([school_id, received_at])
+  @@map("recitation_events")
+}
+
+model AttendanceEvent {
+  id           String           @id @db.Uuid
+  school_id    String           @db.Uuid
+  student_id   String           @db.Uuid
+  halaqa_id    String           @db.Uuid
+  session_date DateTime         @db.Date
+  session_slot Int              @default(1) @db.SmallInt
+  status       AttendanceStatus
+  recorded_at  DateTime         @db.Timestamptz
+  received_at  DateTime         @default(now()) @db.Timestamptz
+  device_id    String
+  app_version  String
+  @@index([school_id, halaqa_id, session_date, session_slot])
+  @@index([school_id, student_id, session_date])
+  @@index([school_id, received_at])
+  @@map("attendance_events")
+}
+
+model MemorizationPlan {
+  student_id         String        @id @db.Uuid
+  school_id          String        @db.Uuid
+  direction          PlanDirection
+  start_surah        Int           @db.SmallInt
+  start_ayah         Int           @db.SmallInt
+  daily_new_ayahs    Int?          @db.SmallInt
+  daily_new_lines    Int?          @db.SmallInt
+  minor_review_pages Int           @default(0) @db.SmallInt
+  major_review_juz   Decimal       @default(0) @db.Decimal(3, 1)
+  major_review_thumns Int?         @db.SmallInt
+  updated_at         DateTime      @default(now()) @db.Timestamptz
+  updated_by         String        @db.Uuid
+  @@index([school_id])
+  @@map("memorization_plans")
+}
+
+model StudentProgress {
+  student_id            String    @id @db.Uuid
+  school_id             String    @db.Uuid
+  last_new_surah        Int?      @db.SmallInt
+  last_new_ayah         Int?      @db.SmallInt
+  total_pages_memorized Decimal   @default(0) @db.Decimal(7, 2)
+  solid_pages           Decimal   @default(0) @db.Decimal(7, 2)
+  last_recitation_at    DateTime? @db.Timestamptz
+  struggling_reason     String?
+  computed_at           DateTime  @default(now()) @db.Timestamptz
+  @@index([school_id])
+  @@map("student_progress")
+}
+
+model DailySchoolStat {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id           String   @db.Uuid
+  halaqa_id           String?  @db.Uuid
+  stat_date           DateTime @db.Date
+  attendance_rate     Decimal? @db.Decimal(5, 4)
+  new_pages           Decimal  @default(0) @db.Decimal(7, 2)
+  solid_pages         Decimal  @default(0) @db.Decimal(7, 2)
+  review_success_rate Decimal? @db.Decimal(5, 4)
+  struggling_count    Int      @default(0)
+  @@map("daily_school_stats")
+}
+
+model SyncCursor {
+  device_id             String
+  user_id               String    @db.Uuid
+  school_id             String    @db.Uuid
+  last_pulled_at        DateTime? @db.Timestamptz
+  last_seen_app_version String?
+  @@id([device_id, user_id, school_id])
+  @@map("sync_cursors")
+}
+
+model GuardianNotificationPref {
+  guardian_user_id String                @db.Uuid
+  school_id        String                @db.Uuid
+  frequency        NotificationFrequency @default(daily)
+  channel          NotificationChannel   @default(push)
+  @@id([guardian_user_id, school_id])
+  @@map("guardian_notification_prefs")
+}
+
