@@ -9,6 +9,12 @@ export type Bundle = {
   surahs: { number: number; name_ar: string; ayah_count: number }[];
   pages: { page: number; first: Ref; last: Ref }[];
   juz_starts: { juz: number; surah: number; ayah: number }[];
+  /** Flat [start_line, end_line] pairs, one per ayah in surah/ayah order. The pages come from `pages`. */
+  ayah_lines: number[];
+  /** Non-text lines: [page, line, 'surah_header' | 'basmalah' | 'other']. */
+  page_lines: [number, number, string][];
+  /** Start of each thumn, index = thumn - 1: [surah, ayah, page, line]. Quarter, hizb and juz are derived from the thumn number. */
+  divisions: [number, number, number, number][];
 };
 
 const lt = (a: Ref, b: Ref) => a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
@@ -50,11 +56,17 @@ export class MushafService {
       }
     }
     const juz = await this.prisma.client.editionJuzStart.findMany({ where: { edition_id: ed.id }, orderBy: { juz: 'asc' } });
+    const lines = await this.prisma.client.ayahLine.findMany({ where: { edition_id: ed.id }, orderBy: [{ surah: 'asc' }, { ayah: 'asc' }] });
+    const pageLines = await this.prisma.client.pageLine.findMany({ where: { edition_id: ed.id }, orderBy: [{ page: 'asc' }, { line: 'asc' }] });
+    const divisions = await this.prisma.client.editionDivision.findMany({ where: { edition_id: ed.id }, orderBy: { thumn: 'asc' } });
     const body: Bundle = {
       edition: { code: ed.code, riwayah: ed.riwayah, name: ed.name },
       surahs,
       pages: [...ranges.entries()].sort((x, y) => x[0] - y[0]).map(([page, r]) => ({ page, first: r.first, last: r.last })),
       juz_starts: juz.map((j) => ({ juz: j.juz, surah: j.surah, ayah: j.ayah })),
+      ayah_lines: lines.flatMap((l) => [l.start_line, l.end_line]),
+      page_lines: pageLines.map((l) => [l.page, l.line, l.type]),
+      divisions: divisions.map((d) => [d.surah, d.ayah, d.page, d.line]),
     };
     const json = JSON.stringify(body);
     return { body, json, etag: `"${createHash('sha256').update(json).digest('hex').slice(0, 32)}"` };

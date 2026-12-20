@@ -88,3 +88,5 @@
 | --- | --- | --- |
 | GET | `/mushaf/editions` | الطبعات |
 | GET | `/mushaf/editions/:code/bundle` | حزمة كاملة يخزّنها التطبيق محلياً (مع ETag) |
+
+> حقول الحزمة: `surahs` و`pages` و`juz_starts`، و`ayah_lines` (مصفوفة مسطّحة من أزواج `[start_line, end_line]` لكل آية بترتيب السورة والآية؛ الصفحات من `pages`)، و`page_lines` (`[page, line, type]` للأسطر غير النصية)، و`divisions` (480 عنصراً بترتيب الثمن `[surah, ayah, page, line]`؛ الربع والحزب والجزء تُشتق من رقم الثمن).
