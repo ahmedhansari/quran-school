@@ -97,7 +97,7 @@ describe('GET /sync/pull (T212, T213)', () => {
     expect(c.students[0]).toMatchObject({ full_name: 'Student One' });
     expect(c.enrollments.map((e: { halaqa_id: string }) => e.halaqa_id)).toEqual([H1]);
     expect(c.plans.map((p: { student_id: string }) => p.student_id)).toEqual([S1]);
-    expect(c.plans[0]).toMatchObject({ direction: 'forward', start_surah: 1, major_review_juz: 0 });
+    expect(c.plans[0]).toMatchObject({ direction: 'forward', start_surah: 1, major_review_juz: 0, major_review_thumns: null });
     expect(ids(c.recitation_events)).toEqual([r1.data.id]);
     expect(ids(c.attendance_events)).toEqual([a1.data.id]);
     expect(c.feature_flags).toEqual({ guardian_portal: true });

@@ -1,4 +1,4 @@
-import type { AyahRow } from '../mushaf/mushaf-data.js';
+import type { AyahRow, Division } from '../mushaf/mushaf-data.js';
 
 /**
  * Suggests the next recitation range (FR-031). Pure and free of I/O: the Dart twin in
@@ -14,6 +14,8 @@ export type Plan = {
   daily_new_ayahs: number | null;
   minor_review_pages: number;
   major_review_juz: number;
+  /** Major review amount in thumns (1 thumn, 2 quarter, 4 half hizb, 8 hizb, 16 juz). When above 0 it replaces `major_review_juz`. */
+  major_review_thumns?: number | null;
 };
 export type RangeEvent = {
   id: string;
@@ -25,7 +27,11 @@ export type RangeEvent = {
   corrects_event_id?: string | null;
 };
 /** `counts[surah]` is the ayah count (index 0 unused). `ayahs`, one row per ayah in mushaf order, is needed only for reviews. */
-export type Mushaf = { counts: number[]; ayahs?: AyahRow[] };
+export type Mushaf = {
+  counts: number[];
+  ayahs?: AyahRow[];
+  divisions?: Division[];
+};
 export type Range = { from: Pair; to: Pair };
 
 const PAGES_PER_JUZ = 20;
@@ -181,8 +187,9 @@ function nextMinor(m: Mushaf, plan: Plan, events: RangeEvent[]): Range | null {
  * The same cycle serves both directions: it only differs in where the area lies.
  */
 function nextMajor(m: Mushaf, plan: Plan, events: RangeEvent[]): Range | null {
+  const thumns = plan.major_review_thumns ?? 0;
   const juz = plan.major_review_juz;
-  const area = juz > 0 ? memorisedArea(m, plan, events) : null;
+  const area = thumns > 0 || juz > 0 ? memorisedArea(m, plan, events) : null;
   if (!area) return null;
   const { rows, at } = index(m);
   const { startAt, endAt } = area;
@@ -193,11 +200,40 @@ function nextMajor(m: Mushaf, plan: Plan, events: RangeEvent[]): Range | null {
     if (priorAt !== undefined && priorAt + 1 <= endAt && priorAt + 1 > startAt)
       fromAt = priorAt + 1;
   }
-  const pages = Math.ceil(Math.round(juz * PAGES_PER_JUZ * 1000) / 1000);
-  const lastPage = rows[fromAt].page + pages - 1;
   let toAt = fromAt;
-  while (toAt + 1 < rows.length && rows[toAt + 1].page <= lastPage) toAt++;
+  if (thumns > 0) {
+    const t = thumnWindowEnd(m, at, fromAt, thumns);
+    if (t === null) return null;
+    toAt = t;
+  } else {
+    const pages = Math.ceil(Math.round(juz * PAGES_PER_JUZ * 1000) / 1000);
+    const lastPage = rows[fromAt].page + pages - 1;
+    while (toAt + 1 < rows.length && rows[toAt + 1].page <= lastPage) toAt++;
+  }
   return { from: pair(rows[fromAt]), to: pair(rows[Math.min(toAt, endAt)]) };
+}
+
+/**
+ * Last ayah index of a window of `n` thumns that starts inside the thumn holding ayah `fromAt`: it ends where thumn
+ * (holder + n) begins, so a window beginning mid-thumn is shorter, and the last thumn runs to the end of the mushaf.
+ * Null when the edition has no divisions. Thumns are unequal in length, which is why this counts thumns, not pages.
+ */
+function thumnWindowEnd(
+  m: Mushaf,
+  at: (p: Pair) => number | undefined,
+  fromAt: number,
+  n: number,
+): number | null {
+  const starts = (m.divisions ?? [])
+    .slice()
+    .sort((a, b) => a.thumn - b.thumn)
+    .map((d) => at([d.surah, d.ayah]));
+  if (starts.length === 0 || starts.some((x) => x === undefined)) return null;
+  const idx = starts as number[];
+  let holder = 0;
+  while (holder + 1 < idx.length && idx[holder + 1] <= fromAt) holder++;
+  const next = idx[holder + n];
+  return next === undefined ? (m.ayahs?.length ?? 0) - 1 : next - 1;
 }
 
 export function suggestNextRange(

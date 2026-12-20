@@ -55,6 +55,7 @@
 | daily_new_lines | smallint NULL | بديل بالأسطر |
 | minor_review_pages | smallint | |
 | major_review_juz | numeric(3,1) | |
+| major_review_thumns | smallint NULL | مقدار المراجعة الكبرى بالأثمان (1 ثمن، 2 ربع، 4 نصف حزب، 8 حزب، 16 جزء)، وإن وُجد حلّ محل `major_review_juz` |
 | updated_at, updated_by | | بيانات إدارية: يفوز آخر تعديل |
 
 ## student_progress (projection)
