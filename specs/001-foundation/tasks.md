@@ -17,7 +17,7 @@
 - [ ] T004 [P] `infra/docker-compose.yml`: postgres:16، redis:7، minio
 - [x] T005 [P] إعداد l10n في التطبيق: `l10n/app_ar.arb` و`app_en.arb`، والعربية افتراضية، وRTL، وخط عربي واضح
 - [x] T006 GitHub Actions `ci.yml`: lint + test للخادم والتطبيق + اختبارات العزل + فحص المكتبات (`pnpm audit`، `dart pub outdated`)، ويمنع الدمج عند الفشل، ويشمل اختبارات العقود (Schemathesis على OpenAPI)
-- [ ] T007 [P] `deploy-staging.yml` و`deploy-prod.yml` بصورة Docker للخادم، والإنتاج يتطلب موافقة يدوية
+- [x] T007 [P] `deploy-staging.yml` و`deploy-prod.yml` بصورة Docker للخادم، والإنتاج يتطلب موافقة يدوية
 
 - [ ] T008 [P] مكوّن تاريخ مشترك (هجري + ميلادي) حسب التقويم الرسمي الليبي من جدول `hijri_month_starts` (يعمل دون إنترنت)، مع اختبارات: شهر معلن، شهر غير معلن (تقريبي)، تصحيح بداية شهر. وشاشة مشرف المنصة لإدخال بدايات الأشهر
 - [ ] T009 [P] TLS 1.2+ في الـ reverse proxy، وأن staging والإنتاج على قاعدتين منفصلتين حتى لو على خادم واحد (Oracle Always Free في التجربة)
