@@ -16,7 +16,7 @@
 - [x] T003 [P] تهيئة Flutter في `apps/app` لمنصات android وios وwindows وweb، مع Riverpod وgo_router وflutter_lints
 - [ ] T004 [P] `infra/docker-compose.yml`: postgres:16، redis:7، minio
 - [x] T005 [P] إعداد l10n في التطبيق: `l10n/app_ar.arb` و`app_en.arb`، والعربية افتراضية، وRTL، وخط عربي واضح
-- [ ] T006 GitHub Actions `ci.yml`: lint + test للخادم والتطبيق + اختبارات العزل + فحص المكتبات (`pnpm audit`، `dart pub outdated`)، ويمنع الدمج عند الفشل، ويشمل اختبارات العقود (Schemathesis على OpenAPI)
+- [x] T006 GitHub Actions `ci.yml`: lint + test للخادم والتطبيق + اختبارات العزل + فحص المكتبات (`pnpm audit`، `dart pub outdated`)، ويمنع الدمج عند الفشل، ويشمل اختبارات العقود (Schemathesis على OpenAPI)
 - [ ] T007 [P] `deploy-staging.yml` و`deploy-prod.yml` بصورة Docker للخادم، والإنتاج يتطلب موافقة يدوية
 
 - [ ] T008 [P] مكوّن تاريخ مشترك (هجري + ميلادي) حسب التقويم الرسمي الليبي من جدول `hijri_month_starts` (يعمل دون إنترنت)، مع اختبارات: شهر معلن، شهر غير معلن (تقريبي)، تصحيح بداية شهر. وشاشة مشرف المنصة لإدخال بدايات الأشهر
