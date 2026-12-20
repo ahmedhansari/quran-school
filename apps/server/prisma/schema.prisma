@@ -523,6 +523,7 @@ model MemorizationPlan {
   daily_new_lines    Int?          @db.SmallInt
   minor_review_pages Int           @default(0) @db.SmallInt
   major_review_juz   Decimal       @default(0) @db.Decimal(3, 1)
+  major_review_thumns Int?         @db.SmallInt
   updated_at         DateTime      @default(now()) @db.Timestamptz
   updated_by         String        @db.Uuid
   @@index([school_id])

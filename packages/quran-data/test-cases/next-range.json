@@ -3236,6 +3236,715 @@
      6
     ]
    }
+  },
+  {
+   "name": "major thumns: one thumn ends where the next thumn starts",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      2,
+      136
+     ],
+     "to": [
+      2,
+      140
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     2,
+     1
+    ],
+    "to": [
+     2,
+     12
+    ]
+   }
+  },
+  {
+   "name": "major thumns: a quarter is two thumns",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 2
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      2,
+      136
+     ],
+     "to": [
+      2,
+      140
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     2,
+     1
+    ],
+    "to": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "name": "major thumns: a hizb is eight thumns",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 8
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      2,
+      136
+     ],
+     "to": [
+      2,
+      140
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     2,
+     1
+    ],
+    "to": [
+     2,
+     74
+    ]
+   }
+  },
+  {
+   "name": "major thumns: continues after the previous major review",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 2
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      2,
+      136
+     ],
+     "to": [
+      2,
+      140
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "m",
+     "type": "major_review",
+     "from": [
+      2,
+      1
+     ],
+     "to": [
+      2,
+      24
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:05:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     2,
+     25
+    ],
+    "to": [
+     2,
+     42
+    ]
+   }
+  },
+  {
+   "name": "major thumns: cut at the memorised end",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 2
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      2,
+      16
+     ],
+     "to": [
+      2,
+      20
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     2,
+     1
+    ],
+    "to": [
+     2,
+     20
+    ]
+   }
+  },
+  {
+   "name": "major thumns: wraps to the plan start after the memorised end",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 2
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      2,
+      136
+     ],
+     "to": [
+      2,
+      140
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "m",
+     "type": "major_review",
+     "from": [
+      2,
+      100
+     ],
+     "to": [
+      2,
+      140
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:05:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     2,
+     1
+    ],
+    "to": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "name": "major thumns: a start inside a thumn ends at that thumn's end",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     20
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      2,
+      136
+     ],
+     "to": [
+      2,
+      140
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     2,
+     20
+    ],
+    "to": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "name": "major thumns: take precedence over juz",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 1,
+    "major_review_thumns": 1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      2,
+      136
+     ],
+     "to": [
+      2,
+      140
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     2,
+     1
+    ],
+    "to": [
+     2,
+     12
+    ]
+   }
+  },
+  {
+   "name": "major thumns: zero falls back to juz",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0.5,
+    "major_review_thumns": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      2,
+      136
+     ],
+     "to": [
+      2,
+      140
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     2,
+     1
+    ],
+    "to": [
+     2,
+     75
+    ]
+   }
+  },
+  {
+   "name": "major thumns: nothing memorised yet gives nothing",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 2
+   },
+   "events": [],
+   "expect": null
+  },
+  {
+   "name": "major thumns: backward one thumn from the first memorised surah",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     100,
+     1
+    ],
+    "to": [
+     100,
+     8
+    ]
+   }
+  },
+  {
+   "name": "major thumns: backward two thumns",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 2
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     100,
+     1
+    ],
+    "to": [
+     104,
+     9
+    ]
+   }
+  },
+  {
+   "name": "major thumns: backward continues after the previous major review",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "m",
+     "type": "major_review",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      8
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:05:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     100,
+     9
+    ],
+    "to": [
+     104,
+     9
+    ]
+   }
+  },
+  {
+   "name": "major thumns: backward the last thumn runs to the end of the mushaf",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "m",
+     "type": "major_review",
+     "from": [
+      100,
+      9
+     ],
+     "to": [
+      104,
+      9
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:05:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     105,
+     1
+    ],
+    "to": [
+     114,
+     6
+    ]
+   }
+  },
+  {
+   "name": "major thumns: backward wraps to the first memorised surah",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "m",
+     "type": "major_review",
+     "from": [
+      105,
+      1
+     ],
+     "to": [
+      114,
+      6
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:05:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     100,
+     1
+    ],
+    "to": [
+     100,
+     8
+    ]
+   }
+  },
+  {
+   "name": "major thumns: counts without divisions give nothing",
+   "edition": "hafs-counts",
+   "type": "major_review",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     1
+    ],
+    "daily_new_ayahs": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0,
+    "major_review_thumns": 1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      2,
+      136
+     ],
+     "to": [
+      2,
+      140
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": null
   }
  ]
 }
