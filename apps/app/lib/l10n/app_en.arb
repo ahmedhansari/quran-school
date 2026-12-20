@@ -1,0 +1,14 @@
+{
+  "@@locale": "en",
+  "appTitle": "Quran School",
+  "hijriDateLabel": "Hijri Date",
+  "gregorianDateLabel": "Gregorian Date",
+  "hijriApproximateLabel": "Approximate (Umm al-Qura)",
+  "hijriOfficialLabel": "Official (Libyan Awqaf)",
+  "hijriMonthStartsAdminTitle": "Hijri Month Starts Administration",
+  "hijriYearLabel": "Hijri Year",
+  "hijriMonthLabel": "Hijri Month",
+  "gregorianStartDateLabel": "Gregorian Start Date",
+  "saveButton": "Save",
+  "addMonthStartButton": "Add Month Start"
+}

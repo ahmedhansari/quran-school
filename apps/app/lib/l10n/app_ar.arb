@@ -1,0 +1,14 @@
+{
+  "@@locale": "ar",
+  "appTitle": "المدرسة القرآنية",
+  "hijriDateLabel": "التاريخ الهجري",
+  "gregorianDateLabel": "التاريخ الميلادي",
+  "hijriApproximateLabel": "تقريبي (أم القرى)",
+  "hijriOfficialLabel": "معتمد (الأوقاف الليبية)",
+  "hijriMonthStartsAdminTitle": "إدارة بدايات الأشهر الهجرية",
+  "hijriYearLabel": "السنة الهجرية",
+  "hijriMonthLabel": "الشهر الهجري",
+  "gregorianStartDateLabel": "بداية الشهر ميلادياً",
+  "saveButton": "حفظ",
+  "addMonthStartButton": "إضافة بداية شهر"
+}
