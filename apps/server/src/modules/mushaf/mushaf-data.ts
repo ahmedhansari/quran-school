@@ -7,7 +7,10 @@ export const DATA_DIR = process.env.QURAN_DATA_DIR ?? join(import.meta.dirname, 
 export type SurahCount = { surah: number; ayah_count: number };
 export type PageRange = { page: number; first_surah: number; first_ayah: number; last_surah: number; last_ayah: number };
 export type JuzStart = { juz: number; page: number; surah: number; ayah: number };
-export type Edition = { surahs: SurahCount[]; pages: PageRange[]; juz: JuzStart[]; names: string[] };
+export type AyahLine = { surah: number; ayah: number; start_page: number; start_line: number; end_page: number; end_line: number };
+export type PageLine = { page: number; line: number; type: string };
+export type Division = { thumn: number; surah: number; ayah: number; page: number; line: number };
+export type Edition = { surahs: SurahCount[]; pages: PageRange[]; juz: JuzStart[]; names: string[]; ayahLines: AyahLine[]; pageLines: PageLine[]; divisions: Division[] };
 /** `page` is where the ayah starts; `last_page` where it ends (different only for an ayah split across two pages). */
 export type AyahRow = { surah: number; ayah: number; page: number; last_page: number; juz: number };
 export type Ref = { surah: number; ayah: number };
@@ -28,6 +31,11 @@ export function loadEdition(code: string, dir = DATA_DIR): Edition {
     })),
     juz: parseCsv(join(ed, 'juz_starts.csv')).map((r) => ({ juz: int(r.juz), page: int(r.page), surah: int(r.surah), ayah: int(r.ayah) })),
     names: parseCsv(join(dir, 'surah_names.csv')).map((r) => r.name_ar),
+    ayahLines: parseCsv(join(ed, 'ayah_lines.csv')).map((r) => ({
+      surah: int(r.surah), ayah: int(r.ayah), start_page: int(r.start_page), start_line: int(r.start_line), end_page: int(r.end_page), end_line: int(r.end_line),
+    })),
+    pageLines: parseCsv(join(ed, 'page_lines.csv')).map((r) => ({ page: int(r.page), line: int(r.line), type: r.type })),
+    divisions: parseCsv(join(ed, 'divisions.csv')).map((r) => ({ thumn: int(r.thumn), surah: int(r.surah), ayah: int(r.ayah), page: int(r.page), line: int(r.line) })),
   };
 }
 
@@ -84,4 +92,10 @@ export class AyahPageIndex {
     const last = this.lastPageOf(to.surah, to.ayah);
     return Array.from({ length: last - first + 1 }, (_, i) => first + i);
   }
+}
+
+/** Quarter, half-hizb, hizb and juz that a thumn (1..480) belongs to: 2 thumns per quarter, 4 per half-hizb, 8 per hizb, 16 per juz. */
+export function divisionLevels(thumn: number) {
+  const i = thumn - 1;
+  return { quarter: Math.floor(i / 2) + 1, half_hizb: Math.floor(i / 4) + 1, hizb: Math.floor(i / 8) + 1, juz: Math.floor(i / 16) + 1 };
 }

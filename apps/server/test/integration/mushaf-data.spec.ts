@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AyahPageIndex, buildAyahPages, loadEdition } from '../../src/modules/mushaf/mushaf-data.js';
+import { AyahPageIndex, buildAyahPages, divisionLevels, loadEdition } from '../../src/modules/mushaf/mushaf-data.js';
 
 // T051: the numbers come from the reviewed extraction of the printed Libyan Awqaf mushaf (Qalun, 602 pages).
 const edition = loadEdition('qalun-libya');
@@ -80,5 +80,45 @@ describe('Qalun mushaf data', () => {
     expect(() => index.pageOf(2, 286)).toThrow(/2:286/);
     expect(() => index.pageOf(115, 1)).toThrow();
     expect(() => index.pagesBetween({ surah: 3, ayah: 1 }, { surah: 2, ayah: 1 })).toThrow(/range/i);
+  });
+});
+
+describe('Qalun lines and thumn divisions (phase 2)', () => {
+  it('has a line position for every ayah, 337 non-text lines and 480 thumns', () => {
+    expect(edition.ayahLines).toHaveLength(6214);
+    expect(edition.pageLines).toHaveLength(337);
+    expect(edition.divisions).toHaveLength(480);
+  });
+
+  it('agrees with the page table: every ayah starts and ends on its pages', () => {
+    const byKey = new Map(edition.ayahLines.map((l) => [`${l.surah}:${l.ayah}`, l]));
+    for (const r of rows) {
+      const l = byKey.get(`${r.surah}:${r.ayah}`)!;
+      expect(l.start_page).toBe(r.page);
+      expect(l.end_page).toBe(r.last_page);
+    }
+  });
+
+  it('reads known positions', () => {
+    const at = (s: number, a: number) => edition.ayahLines.find((l) => l.surah === s && l.ayah === a)!;
+    expect(at(1, 1)).toMatchObject({ start_page: 1, start_line: 2, end_line: 2 });
+    expect(at(2, 218)).toMatchObject({ start_page: 34, start_line: 14, end_page: 35, end_line: 3 });
+    expect(edition.pageLines).toContainEqual({ page: 1, line: 1, type: 'basmalah' });
+    expect(edition.pageLines).toContainEqual({ page: 50, line: 1, type: 'surah_header' });
+  });
+
+  it('starts every juz at its verified ayah (thumn 1 + 16k)', () => {
+    for (const j of edition.juz) {
+      const d = edition.divisions[(j.juz - 1) * 16];
+      expect([d.surah, d.ayah]).toEqual([j.surah, j.ayah]);
+    }
+    expect(edition.divisions[240]).toMatchObject({ thumn: 241, surah: 18, ayah: 75, page: 302, line: 1 });
+  });
+
+  it('derives quarter, half-hizb, hizb and juz from the thumn number', () => {
+    expect(divisionLevels(1)).toEqual({ quarter: 1, half_hizb: 1, hizb: 1, juz: 1 });
+    expect(divisionLevels(9)).toEqual({ quarter: 5, half_hizb: 3, hizb: 2, juz: 1 });
+    expect(divisionLevels(17)).toEqual({ quarter: 9, half_hizb: 5, hizb: 3, juz: 2 });
+    expect(divisionLevels(480)).toEqual({ quarter: 240, half_hizb: 120, hizb: 60, juz: 30 });
   });
 });

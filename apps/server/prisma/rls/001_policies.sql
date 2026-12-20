@@ -114,6 +114,6 @@ CREATE POLICY school_isolation ON audit_log
 GRANT USAGE ON SCHEMA public TO app_user;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_user;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO app_user;
-REVOKE INSERT, UPDATE, DELETE ON mushaf_editions, surahs, ayah_pages, edition_surahs, edition_juz_starts FROM app_user;
+REVOKE INSERT, UPDATE, DELETE ON mushaf_editions, surahs, ayah_pages, edition_surahs, edition_juz_starts, ayah_lines, page_lines, edition_divisions FROM app_user;
 REVOKE UPDATE, DELETE ON audit_log FROM app_user;
 GRANT EXECUTE ON FUNCTION app_school_id() TO app_user;
