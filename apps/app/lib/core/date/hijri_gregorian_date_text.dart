@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_school_app/core/date/libyan_hijri_calendar.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
