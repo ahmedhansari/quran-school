@@ -53,7 +53,7 @@
 | start_surah, start_ayah | smallint | |
 | daily_new_ayahs | smallint NULL | |
 | daily_new_lines | smallint NULL | بديل بالأسطر |
-| daily_new_thumns | smallint NULL | بديل بالأثمان (1 ثمن، 2 ربع، 4 نصف حزب، 8 حزب)، يُستعمل إن غابت الآيات والأسطر لا يتقدمان عليه: الترتيب آيات ثم أثمان ثم أسطر |
+| daily_new_thumns | smallint NULL | بديل بالأثمان (1 ثمن، 2 ربع، 4 نصف حزب، 8 حزب)، الأولوية: آيات ثم أثمان ثم أسطر |
 | minor_review_pages | smallint | |
 | major_review_juz | numeric(3,1) | |
 | major_review_thumns | smallint NULL | مقدار المراجعة الكبرى بالأثمان (1 ثمن، 2 ربع، 4 نصف حزب، 8 حزب، 16 جزء)، وإن وُجد حلّ محل `major_review_juz` |
