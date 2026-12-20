@@ -1875,38 +1875,6 @@
    "expect": null
   },
   {
-   "name": "minor: backward plans give nothing [NEEDS CLARIFICATION: backward review]",
-   "edition": "qalun-libya",
-   "type": "minor_review",
-   "plan": {
-    "direction": "backward",
-    "start": [
-     114,
-     1
-    ],
-    "daily_new_ayahs": 3,
-    "minor_review_pages": 2,
-    "major_review_juz": 0
-   },
-   "events": [
-    {
-     "id": "a",
-     "type": "new",
-     "from": [
-      114,
-      1
-     ],
-     "to": [
-      114,
-      3
-     ],
-     "grade": 4,
-     "recorded_at": "2026-12-01T08:00:00Z"
-    }
-   ],
-   "expect": null
-  },
-  {
    "name": "major: starts at the plan start, limited by what is memorised",
    "edition": "qalun-libya",
    "type": "major_review",
@@ -2396,9 +2364,9 @@
    "expect": null
   },
   {
-   "name": "major: backward plans give nothing [NEEDS CLARIFICATION: backward review]",
+   "name": "minor: backward, the surah being learned is not memorised yet",
    "edition": "qalun-libya",
-   "type": "major_review",
+   "type": "minor_review",
    "plan": {
     "direction": "backward",
     "start": [
@@ -2406,8 +2374,8 @@
      1
     ],
     "daily_new_ayahs": 3,
-    "minor_review_pages": 0,
-    "major_review_juz": 1
+    "minor_review_pages": 2,
+    "major_review_juz": 0
    },
    "events": [
     {
@@ -2426,6 +2394,848 @@
     }
    ],
    "expect": null
+  },
+  {
+   "name": "minor: backward, a finished surah is reviewed",
+   "edition": "qalun-libya",
+   "type": "minor_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 2,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      114,
+      1
+     ],
+     "to": [
+      114,
+      6
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     114,
+     1
+    ],
+    "to": [
+     114,
+     6
+    ]
+   }
+  },
+  {
+   "name": "minor: backward, two pages reach the end of the mushaf",
+   "edition": "qalun-libya",
+   "type": "minor_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 2,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      114,
+      1
+     ],
+     "to": [
+      114,
+      6
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "b",
+     "type": "new",
+     "from": [
+      113,
+      1
+     ],
+     "to": [
+      113,
+      5
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:01:00Z"
+    },
+    {
+     "id": "c",
+     "type": "new",
+     "from": [
+      112,
+      1
+     ],
+     "to": [
+      112,
+      4
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:02:00Z"
+    },
+    {
+     "id": "d",
+     "type": "new",
+     "from": [
+      111,
+      1
+     ],
+     "to": [
+      111,
+      5
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:03:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     111,
+     1
+    ],
+    "to": [
+     114,
+     6
+    ]
+   }
+  },
+  {
+   "name": "minor: backward, one page stops where the page ends",
+   "edition": "qalun-libya",
+   "type": "minor_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 1,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      114,
+      1
+     ],
+     "to": [
+      114,
+      6
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "d",
+     "type": "new",
+     "from": [
+      111,
+      1
+     ],
+     "to": [
+      111,
+      5
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:03:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     111,
+     1
+    ],
+    "to": [
+     111,
+     5
+    ]
+   }
+  },
+  {
+   "name": "minor: backward, the unfinished surah is left out",
+   "edition": "qalun-libya",
+   "type": "minor_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 1,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      111,
+      1
+     ],
+     "to": [
+      111,
+      5
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "b",
+     "type": "new",
+     "from": [
+      110,
+      1
+     ],
+     "to": [
+      110,
+      2
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:01:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     111,
+     1
+    ],
+    "to": [
+     111,
+     5
+    ]
+   }
+  },
+  {
+   "name": "minor: backward, the window never passes the end of the area",
+   "edition": "qalun-libya",
+   "type": "minor_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     113,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 5,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      113,
+      1
+     ],
+     "to": [
+      113,
+      5
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     113,
+     1
+    ],
+    "to": [
+     113,
+     5
+    ]
+   }
+  },
+  {
+   "name": "minor: backward, zero pages gives nothing",
+   "edition": "qalun-libya",
+   "type": "minor_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      114,
+      1
+     ],
+     "to": [
+      114,
+      6
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": null
+  },
+  {
+   "name": "minor: backward, nothing memorised yet gives nothing",
+   "edition": "qalun-libya",
+   "type": "minor_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 2,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": null
+  },
+  {
+   "name": "minor: backward, the corrected range sets the area",
+   "edition": "qalun-libya",
+   "type": "minor_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 1,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      111,
+      1
+     ],
+     "to": [
+      111,
+      5
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "c",
+     "type": "correction",
+     "from": [
+      112,
+      1
+     ],
+     "to": [
+      112,
+      4
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:03:00Z",
+     "corrects_event_id": "a"
+    }
+   ],
+   "expect": {
+    "from": [
+     112,
+     1
+    ],
+    "to": [
+     114,
+     6
+    ]
+   }
+  },
+  {
+   "name": "major: backward starts at the first memorised surah",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 0.1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     100,
+     1
+    ],
+    "to": [
+     102,
+     8
+    ]
+   }
+  },
+  {
+   "name": "major: backward continues after the previous major review",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 0.1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "m",
+     "type": "major_review",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      102,
+      8
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:05:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     103,
+     1
+    ],
+    "to": [
+     108,
+     3
+    ]
+   }
+  },
+  {
+   "name": "major: backward window is cut at the end of the area",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 0.1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "m",
+     "type": "major_review",
+     "from": [
+      109,
+      1
+     ],
+     "to": [
+      111,
+      5
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:05:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     112,
+     1
+    ],
+    "to": [
+     114,
+     6
+    ]
+   }
+  },
+  {
+   "name": "major: backward wraps to the first memorised surah",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 0.1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "m",
+     "type": "major_review",
+     "from": [
+      112,
+      1
+     ],
+     "to": [
+      114,
+      6
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:05:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     100,
+     1
+    ],
+    "to": [
+     102,
+     8
+    ]
+   }
+  },
+  {
+   "name": "major: backward area grew since the previous major review",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 0.1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "m",
+     "type": "major_review",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      102,
+      8
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:05:00Z"
+    },
+    {
+     "id": "b",
+     "type": "new",
+     "from": [
+      99,
+      1
+     ],
+     "to": [
+      99,
+      8
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:06:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     103,
+     1
+    ],
+    "to": [
+     108,
+     3
+    ]
+   }
+  },
+  {
+   "name": "major: backward one juz covers the whole area",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     100,
+     1
+    ],
+    "to": [
+     114,
+     6
+    ]
+   }
+  },
+  {
+   "name": "major: backward the surah being learned is not memorised yet",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      110,
+      1
+     ],
+     "to": [
+      110,
+      2
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     111,
+     1
+    ],
+    "to": [
+     114,
+     6
+    ]
+   }
+  },
+  {
+   "name": "major: backward zero juz gives nothing",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": null
+  },
+  {
+   "name": "major: backward nothing memorised yet gives nothing",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 1
+   },
+   "events": [],
+   "expect": null
+  },
+  {
+   "name": "major: backward the corrected range sets the area",
+   "edition": "qalun-libya",
+   "type": "major_review",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 1
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      11
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "id": "c",
+     "type": "correction",
+     "from": [
+      102,
+      1
+     ],
+     "to": [
+      102,
+      8
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:03:00Z",
+     "corrects_event_id": "a"
+    }
+   ],
+   "expect": {
+    "from": [
+     102,
+     1
+    ],
+    "to": [
+     114,
+     6
+    ]
+   }
   }
  ]
 }

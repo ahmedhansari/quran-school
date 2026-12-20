@@ -33,7 +33,16 @@ const SURAHS = 114;
 const REPEAT_UP_TO_GRADE = 2;
 const key = (p: Pair) => `${p[0]}:${p[1]}`;
 
-const byTime = (a: RangeEvent, b: RangeEvent) => (a.recorded_at < b.recorded_at ? -1 : a.recorded_at > b.recorded_at ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const byTime = (a: RangeEvent, b: RangeEvent) =>
+  a.recorded_at < b.recorded_at
+    ? -1
+    : a.recorded_at > b.recorded_at
+      ? 1
+      : a.id < b.id
+        ? -1
+        : a.id > b.id
+          ? 1
+          : 0;
 
 /**
  * Events with corrections applied: a correction replaces the range and grade of the event it points to
@@ -56,16 +65,23 @@ export function effectiveEvents(events: RangeEvent[]): RangeEvent[] {
     const r = root(e);
     if (r) latest.set(r.id, e);
   }
-  return sorted.filter((e) => e.type !== 'correction').map((e) => {
-    const c = latest.get(e.id);
-    return c ? { ...e, from: c.from, to: c.to, grade: c.grade } : e;
-  });
+  return sorted
+    .filter((e) => e.type !== 'correction')
+    .map((e) => {
+      const c = latest.get(e.id);
+      return c ? { ...e, from: c.from, to: c.to, grade: c.grade } : e;
+    });
 }
 
-const lastOf = (events: RangeEvent[], type: EventType) => [...events].reverse().find((e) => e.type === type);
+const lastOf = (events: RangeEvent[], type: EventType) =>
+  [...events].reverse().find((e) => e.type === type);
 
 /** The ayah after `p` in the plan's direction (surahs ascend for forward and descend for backward; ayahs always ascend). */
-function successor(m: Mushaf, p: Pair, direction: Plan['direction']): Pair | null {
+function successor(
+  m: Mushaf,
+  p: Pair,
+  direction: Plan['direction'],
+): Pair | null {
   const [s, a] = p;
   if (a < (m.counts[s] ?? 0)) return [s, a + 1];
   if (direction === 'forward') return s < SURAHS ? [s + 1, 1] : null;
@@ -76,7 +92,8 @@ function nextNew(m: Mushaf, plan: Plan, events: RangeEvent[]): Range | null {
   const n = plan.daily_new_ayahs;
   if (!n || n < 1) return null; // a plan given in lines needs a lines table: see spec [NEEDS CLARIFICATION]
   const last = lastOf(events, 'new');
-  if (last && last.grade <= REPEAT_UP_TO_GRADE) return { from: last.from, to: last.to };
+  if (last && last.grade <= REPEAT_UP_TO_GRADE)
+    return { from: last.from, to: last.to };
   const from = last ? successor(m, last.to, plan.direction) : plan.start;
   if (!from) return null;
   let to = from;
@@ -100,34 +117,81 @@ function index(m: Mushaf) {
 }
 const pair = (r: AyahRow): Pair => [r.surah, r.ayah];
 
-/** The last `minor_review_pages` pages memorised, ending at the ayah last learned (forward plans). */
-function nextMinor(m: Mushaf, plan: Plan, events: RangeEvent[]): Range | null {
+/**
+ * The memorised area as ayah indexes into `m.ayahs`, first to last, or null when nothing is memorised yet.
+ * Forward: from the plan start to the ayah last learned. Backward (Ahmed's rule): from the first surah after the one being
+ * learned (the surah just finished counts too) up to the end of the start surah, which is An-Nas for a normal plan.
+ */
+function memorisedArea(
+  m: Mushaf,
+  plan: Plan,
+  events: RangeEvent[],
+): { startAt: number; endAt: number } | null {
   const last = lastOf(events, 'new');
-  if (!last || plan.direction !== 'forward' || plan.minor_review_pages < 1) return null;
+  if (!last) return null;
   const { rows, at } = index(m);
-  const startAt = at(plan.start);
-  const endAt = at(last.to);
-  if (startAt === undefined || endAt === undefined || endAt < startAt) return null;
-  const firstPage = Math.max(rows[startAt].page, rows[endAt].last_page - plan.minor_review_pages + 1);
-  let fromAt = rows.findIndex((r) => r.last_page >= firstPage);
-  fromAt = Math.max(fromAt, startAt);
-  return { from: pair(rows[fromAt]), to: last.to };
+  if (plan.direction === 'forward') {
+    const startAt = at(plan.start);
+    const endAt = at(last.to);
+    return startAt === undefined || endAt === undefined || endAt < startAt
+      ? null
+      : { startAt, endAt };
+  }
+  const [surah, ayah] = last.to;
+  const finished = ayah >= (m.counts[surah] ?? Number.POSITIVE_INFINITY);
+  const first = finished ? surah : surah + 1;
+  const endSurah = plan.start[0];
+  if (first > endSurah) return null;
+  const startAt = at([first, 1]);
+  const endAt = at([endSurah, m.counts[endSurah] ?? 0]);
+  return startAt === undefined || endAt === undefined || endAt < startAt
+    ? null
+    : { startAt, endAt: Math.min(endAt, rows.length - 1) };
 }
 
-/** `major_review_juz` juz (20 pages each) after where the last major review ended, wrapping at the memorised end (forward plans). */
+/**
+ * The last `minor_review_pages` pages memorised. Forward: ending at the ayah last learned. Backward: the pages nearest the
+ * surah being learned, since the newest memorisation sits at the front of the area.
+ */
+function nextMinor(m: Mushaf, plan: Plan, events: RangeEvent[]): Range | null {
+  const area =
+    plan.minor_review_pages >= 1 ? memorisedArea(m, plan, events) : null;
+  if (!area) return null;
+  const { rows } = index(m);
+  const { startAt, endAt } = area;
+  if (plan.direction === 'backward') {
+    const lastPage = rows[startAt].page + plan.minor_review_pages - 1;
+    let toAt = startAt;
+    while (toAt + 1 <= endAt && rows[toAt + 1].last_page <= lastPage) toAt++;
+    return { from: pair(rows[startAt]), to: pair(rows[toAt]) };
+  }
+  const firstPage = Math.max(
+    rows[startAt].page,
+    rows[endAt].last_page - plan.minor_review_pages + 1,
+  );
+  const fromAt = Math.max(
+    rows.findIndex((r) => r.last_page >= firstPage),
+    startAt,
+  );
+  return { from: pair(rows[fromAt]), to: pair(rows[endAt]) };
+}
+
+/**
+ * `major_review_juz` juz (20 pages each) after where the last major review ended, wrapping at the end of the memorised area.
+ * The same cycle serves both directions: it only differs in where the area lies.
+ */
 function nextMajor(m: Mushaf, plan: Plan, events: RangeEvent[]): Range | null {
-  const last = lastOf(events, 'new');
   const juz = plan.major_review_juz;
-  if (!last || plan.direction !== 'forward' || !(juz > 0)) return null;
+  const area = juz > 0 ? memorisedArea(m, plan, events) : null;
+  if (!area) return null;
   const { rows, at } = index(m);
-  const startAt = at(plan.start);
-  const endAt = at(last.to);
-  if (startAt === undefined || endAt === undefined || endAt < startAt) return null;
+  const { startAt, endAt } = area;
   const prior = lastOf(events, 'major_review');
   let fromAt = startAt;
   if (prior) {
     const priorAt = at(prior.to);
-    if (priorAt !== undefined && priorAt + 1 <= endAt && priorAt + 1 > startAt) fromAt = priorAt + 1;
+    if (priorAt !== undefined && priorAt + 1 <= endAt && priorAt + 1 > startAt)
+      fromAt = priorAt + 1;
   }
   const pages = Math.ceil(Math.round(juz * PAGES_PER_JUZ * 1000) / 1000);
   const lastPage = rows[fromAt].page + pages - 1;
@@ -136,9 +200,16 @@ function nextMajor(m: Mushaf, plan: Plan, events: RangeEvent[]): Range | null {
   return { from: pair(rows[fromAt]), to: pair(rows[Math.min(toAt, endAt)]) };
 }
 
-export function suggestNextRange(m: Mushaf, plan: Plan, events: RangeEvent[], type: SuggestType): Range | null {
+export function suggestNextRange(
+  m: Mushaf,
+  plan: Plan,
+  events: RangeEvent[],
+  type: SuggestType,
+): Range | null {
   const effective = effectiveEvents(events);
   if (type === 'new') return nextNew(m, plan, effective);
   if (!m.ayahs) return null;
-  return type === 'minor_review' ? nextMinor(m, plan, effective) : nextMajor(m, plan, effective);
+  return type === 'minor_review'
+    ? nextMinor(m, plan, effective)
+    : nextMajor(m, plan, effective);
 }
