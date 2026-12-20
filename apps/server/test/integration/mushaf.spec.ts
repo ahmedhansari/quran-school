@@ -41,6 +41,28 @@ describe('mushaf reference data (T052)', () => {
     expect(rows).toEqual([{ page: 34, last_page: 35, juz: 2 }]);
   });
 
+  it('stores the lines of every ayah, the non-text lines and the 480 thumns', async () => {
+    const q = async (t: string) => (await admin.query(`SELECT count(*)::int AS n FROM ${t} x JOIN mushaf_editions e ON e.id = x.edition_id WHERE e.code = 'qalun-libya'`)).rows[0].n;
+    expect(await q('ayah_lines')).toBe(6214);
+    expect(await q('page_lines')).toBe(337);
+    expect(await q('edition_divisions')).toBe(480);
+    const { rows } = await admin.query(
+      `SELECT d.surah, d.ayah, d.page, d.line FROM edition_divisions d JOIN mushaf_editions e ON e.id = d.edition_id WHERE e.code = 'qalun-libya' AND d.thumn = 241`,
+    );
+    expect(rows).toEqual([{ surah: 18, ayah: 75, page: 302, line: 1 }]);
+    const l = await admin.query(
+      `SELECT start_page, start_line, end_page, end_line FROM ayah_lines x JOIN mushaf_editions e ON e.id = x.edition_id WHERE e.code = 'qalun-libya' AND surah = 2 AND ayah = 218`,
+    );
+    expect(l.rows).toEqual([{ start_page: 34, start_line: 14, end_page: 35, end_line: 3 }]);
+  });
+
+  it('rejects a thumn outside 1..480 and a second ayah row', async () => {
+    await expect(admin.query(`UPDATE edition_divisions SET thumn = 481 WHERE thumn = 480`)).rejects.toThrow(/check|violates/i);
+    await expect(
+      admin.query(`INSERT INTO ayah_lines SELECT * FROM ayah_lines WHERE surah = 1 AND ayah = 1`),
+    ).rejects.toThrow(/duplicate key/);
+  });
+
   it('lists the editions that have data', async () => {
     const res = await http().get('/mushaf/editions').set({ Authorization: `Bearer ${token}` }).expect(200);
     const q = res.body.find((e: { code: string }) => e.code === 'qalun-libya');
@@ -79,6 +101,10 @@ describe('mushaf reference data (T052)', () => {
     const app_ = new Pool({ connectionString: process.env.DATABASE_URL ?? 'postgresql://app_user:app_user@localhost:5432/quran_school' });
     await expect(app_.query(`UPDATE ayah_pages SET page = 1`)).rejects.toThrow(/permission denied/);
     await expect(app_.query(`DELETE FROM edition_surahs`)).rejects.toThrow(/permission denied/);
+    for (const t of ['ayah_lines', 'page_lines', 'edition_divisions']) {
+      await expect(app_.query(`DELETE FROM ${t}`)).rejects.toThrow(/permission denied/);
+      expect((await app_.query(`SELECT count(*)::int AS n FROM ${t}`)).rows[0].n).toBeGreaterThan(0);
+    }
     await app_.end();
   });
 });

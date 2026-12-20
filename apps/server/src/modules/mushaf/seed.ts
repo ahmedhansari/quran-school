@@ -43,6 +43,25 @@ async function seedEdition(pool: pg.Pool, e: (typeof EDITIONS)[number], data: Ed
        SELECT $1, s, a, p, lp, j FROM unnest($2::int[], $3::int[], $4::int[], $5::int[], $6::int[]) AS t(s, a, p, lp, j)`,
       [id, rows.map((r) => r.surah), rows.map((r) => r.ayah), rows.map((r) => r.page), rows.map((r) => r.last_page), rows.map((r) => r.juz)],
     );
+    const L = data.ayahLines;
+    await c.query('DELETE FROM ayah_lines WHERE edition_id = $1', [id]);
+    await c.query(
+      `INSERT INTO ayah_lines (edition_id, surah, ayah, start_page, start_line, end_page, end_line)
+       SELECT $1, s, a, sp, sl, ep, el FROM unnest($2::int[], $3::int[], $4::int[], $5::int[], $6::int[], $7::int[]) AS t(s, a, sp, sl, ep, el)`,
+      [id, L.map((r) => r.surah), L.map((r) => r.ayah), L.map((r) => r.start_page), L.map((r) => r.start_line), L.map((r) => r.end_page), L.map((r) => r.end_line)],
+    );
+    await c.query('DELETE FROM page_lines WHERE edition_id = $1', [id]);
+    await c.query(
+      `INSERT INTO page_lines (edition_id, page, line, type) SELECT $1, p, l, ty FROM unnest($2::int[], $3::int[], $4::text[]) AS t(p, l, ty)`,
+      [id, data.pageLines.map((r) => r.page), data.pageLines.map((r) => r.line), data.pageLines.map((r) => r.type)],
+    );
+    const D = data.divisions;
+    await c.query('DELETE FROM edition_divisions WHERE edition_id = $1', [id]);
+    await c.query(
+      `INSERT INTO edition_divisions (edition_id, thumn, surah, ayah, page, line)
+       SELECT $1, n, s, a, p, l FROM unnest($2::int[], $3::int[], $4::int[], $5::int[], $6::int[]) AS t(n, s, a, p, l)`,
+      [id, D.map((r) => r.thumn), D.map((r) => r.surah), D.map((r) => r.ayah), D.map((r) => r.page), D.map((r) => r.line)],
+    );
     await c.query('COMMIT');
   } catch (err) {
     await c.query('ROLLBACK');

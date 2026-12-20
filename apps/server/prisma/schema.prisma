@@ -166,6 +166,9 @@ model MushafEdition {
   ayah_pages AyahPage[]
   surah_counts EditionSurah[]
   juz_starts   EditionJuzStart[]
+  ayah_lines   AyahLine[]
+  page_lines   PageLine[]
+  divisions    EditionDivision[]
   recitation_events RecitationEvent[]
   @@map("mushaf_editions")
 }
@@ -195,6 +198,43 @@ model EditionJuzStart {
   edition    MushafEdition @relation(fields: [edition_id], references: [id])
   @@id([edition_id, juz])
   @@map("edition_juz_starts")
+}
+
+model AyahLine {
+  edition_id String        @db.Uuid
+  surah      Int           @db.SmallInt
+  ayah       Int           @db.SmallInt
+  start_page Int           @db.SmallInt
+  start_line Int           @db.SmallInt
+  end_page   Int           @db.SmallInt
+  end_line   Int           @db.SmallInt
+  edition    MushafEdition @relation(fields: [edition_id], references: [id])
+  @@id([edition_id, surah, ayah])
+  @@map("ayah_lines")
+}
+
+/// Non-text lines of a page (surah header, basmalah). Every other line is ayah text.
+model PageLine {
+  edition_id String        @db.Uuid
+  page       Int           @db.SmallInt
+  line       Int           @db.SmallInt
+  type       String
+  edition    MushafEdition @relation(fields: [edition_id], references: [id])
+  @@id([edition_id, page, line])
+  @@map("page_lines")
+}
+
+/// Where each of the 480 thumns starts. Quarter, half-hizb, hizb and juz are derived from `thumn`.
+model EditionDivision {
+  edition_id String        @db.Uuid
+  thumn      Int           @db.SmallInt
+  surah      Int           @db.SmallInt
+  ayah       Int           @db.SmallInt
+  page       Int           @db.SmallInt
+  line       Int           @db.SmallInt
+  edition    MushafEdition @relation(fields: [edition_id], references: [id])
+  @@id([edition_id, thumn])
+  @@map("edition_divisions")
 }
 
 model AyahPage {
