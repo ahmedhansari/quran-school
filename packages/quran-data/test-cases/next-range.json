@@ -3945,6 +3945,534 @@
     }
    ],
    "expect": null
+  },
+  {
+   "name": "new lines: two lines from the start take every ayah that begins inside them",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 2,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     1,
+     1
+    ],
+    "to": [
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "name": "new lines: one line",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     1,
+     1
+    ],
+    "to": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "name": "new lines: continues after the last range",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 2,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      1,
+      1
+     ],
+     "to": [
+      1,
+      2
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     1,
+     3
+    ],
+    "to": [
+     1,
+     5
+    ]
+   }
+  },
+  {
+   "name": "new lines: crosses into the next surah only if it begins inside the window",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 2,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      1,
+      1
+     ],
+     "to": [
+      1,
+      5
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     1,
+     6
+    ],
+    "to": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "name": "new lines: an ayah that begins in the window is taken whole",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     5
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 3,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     2,
+     5
+    ],
+    "to": [
+     2,
+     7
+    ]
+   }
+  },
+  {
+   "name": "new lines: a window ending on a line no ayah begins at",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     5
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 4,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     2,
+     5
+    ],
+    "to": [
+     2,
+     7
+    ]
+   }
+  },
+  {
+   "name": "new lines: five lines",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     5
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 5,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     2,
+     5
+    ],
+    "to": [
+     2,
+     8
+    ]
+   }
+  },
+  {
+   "name": "new lines: seven lines stop at the end of the page",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     12
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 7,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     2,
+     12
+    ],
+    "to": [
+     2,
+     15
+    ]
+   }
+  },
+  {
+   "name": "new lines: the eighth line is the first of the next page",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     12
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 8,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     2,
+     12
+    ],
+    "to": [
+     2,
+     16
+    ]
+   }
+  },
+  {
+   "name": "new lines: surah header and basmalah lines are not counted",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     285
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 6,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     2,
+     285
+    ],
+    "to": [
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "name": "new lines: ayahs given as well take precedence",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "daily_new_lines": 2,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     1,
+     1
+    ],
+    "to": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "name": "new lines: zero lines gives nothing",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 0,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": null
+  },
+  {
+   "name": "new lines: counts without line data give nothing",
+   "edition": "hafs-counts",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 2,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": null
+  },
+  {
+   "name": "new lines: grade 2 repeats the range",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 2,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      1,
+      1
+     ],
+     "to": [
+      1,
+      4
+     ],
+     "grade": 2,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     1,
+     1
+    ],
+    "to": [
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "name": "new lines: backward from the end of the mushaf",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 2,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     114,
+     1
+    ],
+    "to": [
+     114,
+     5
+    ]
+   }
+  },
+  {
+   "name": "new lines: backward one line",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     114,
+     1
+    ],
+    "to": [
+     114,
+     3
+    ]
+   }
+  },
+  {
+   "name": "new lines: backward stops at the end of the surah",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 10,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     114,
+     1
+    ],
+    "to": [
+     114,
+     6
+    ]
+   }
+  },
+  {
+   "name": "new lines: backward moves to the previous surah",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      114,
+      1
+     ],
+     "to": [
+      114,
+      6
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     113,
+     1
+    ],
+    "to": [
+     113,
+     3
+    ]
+   }
   }
  ]
 }

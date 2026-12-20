@@ -20,7 +20,7 @@ function mushaf(code: string): Mushaf {
   const def = doc.editions[code];
   if (def.data) {
     const ed = loadEdition(def.data);
-    return { counts: [0, ...ed.surahs.map((s) => s.ayah_count)], ayahs: buildAyahPages(ed), divisions: ed.divisions };
+    return { counts: [0, ...ed.surahs.map((s) => s.ayah_count)], ayahs: buildAyahPages(ed), divisions: ed.divisions, ayahLines: ed.ayahLines, pageLines: ed.pageLines };
   }
   return { counts: [0, ...(def.surah_counts ?? [])] };
 }

@@ -1,4 +1,9 @@
-import type { AyahRow, Division } from '../mushaf/mushaf-data.js';
+import type {
+  AyahLine,
+  AyahRow,
+  Division,
+  PageLine,
+} from '../mushaf/mushaf-data.js';
 
 /**
  * Suggests the next recitation range (FR-031). Pure and free of I/O: the Dart twin in
@@ -12,6 +17,8 @@ export type Plan = {
   direction: 'forward' | 'backward';
   start: Pair;
   daily_new_ayahs: number | null;
+  /** Used only when `daily_new_ayahs` is empty: text lines of the mushaf page (half a face is about 7 or 8). */
+  daily_new_lines?: number | null;
   minor_review_pages: number;
   major_review_juz: number;
   /** Major review amount in thumns (1 thumn, 2 quarter, 4 half hizb, 8 hizb, 16 juz). When above 0 it replaces `major_review_juz`. */
@@ -31,10 +38,13 @@ export type Mushaf = {
   counts: number[];
   ayahs?: AyahRow[];
   divisions?: Division[];
+  ayahLines?: AyahLine[];
+  pageLines?: PageLine[];
 };
 export type Range = { from: Pair; to: Pair };
 
 const PAGES_PER_JUZ = 20;
+const LINES_PER_PAGE = 15;
 const SURAHS = 114;
 const REPEAT_UP_TO_GRADE = 2;
 const key = (p: Pair) => `${p[0]}:${p[1]}`;
@@ -96,22 +106,71 @@ function successor(
 
 function nextNew(m: Mushaf, plan: Plan, events: RangeEvent[]): Range | null {
   const n = plan.daily_new_ayahs;
-  if (!n || n < 1) return null; // a plan given in lines needs a lines table: see spec [NEEDS CLARIFICATION]
+  const lines = plan.daily_new_lines;
+  const byAyahs = !!n && n >= 1;
+  if (!byAyahs && !(lines && lines >= 1)) return null;
   const last = lastOf(events, 'new');
   if (last && last.grade <= REPEAT_UP_TO_GRADE)
     return { from: last.from, to: last.to };
   const from = last ? successor(m, last.to, plan.direction) : plan.start;
   if (!from) return null;
+  if (!byAyahs) return newByLines(m, plan, from, lines as number);
   let to = from;
   if (plan.direction === 'backward') {
     // a range never runs from a higher surah to a lower one, so a backward day stops at the end of its surah
-    to = [from[0], Math.min(from[1] + n - 1, m.counts[from[0]])];
+    to = [from[0], Math.min(from[1] + (n as number) - 1, m.counts[from[0]])];
   } else {
-    for (let i = 1; i < n; i++) {
+    for (let i = 1; i < (n as number); i++) {
       const next = successor(m, to, 'forward');
       if (!next) break;
       to = next;
     }
+  }
+  return { from, to };
+}
+
+/**
+ * A day measured in text lines: the window is `lines` text lines long, counted from the line the first ayah begins on
+ * (surah headers and basmalah lines are not text lines), and takes every ayah that begins inside it, whole.
+ * Backward days also stop at the end of their surah. Null when the edition has no line data.
+ */
+function newByLines(
+  m: Mushaf,
+  plan: Plan,
+  from: Pair,
+  lines: number,
+): Range | null {
+  if (!m.ayahLines || !m.pageLines) return null;
+  const nonText = m.pageLines
+    .map((l) => (l.page - 1) * LINES_PER_PAGE + l.line)
+    .sort((x, y) => x - y);
+  const ordinal = (page: number, line: number) => {
+    const abs = (page - 1) * LINES_PER_PAGE + line;
+    let lo = 0;
+    let hi = nonText.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (nonText[mid] < abs) lo = mid + 1;
+      else hi = mid;
+    }
+    return abs - lo;
+  };
+  const start = new Map(
+    m.ayahLines.map((l) => [
+      key([l.surah, l.ayah]),
+      ordinal(l.start_page, l.start_line),
+    ]),
+  );
+  const first = start.get(key(from));
+  if (first === undefined) return null;
+  const lastLine = first + lines - 1;
+  let to = from;
+  for (;;) {
+    const next = successor(m, to, plan.direction);
+    if (!next || (plan.direction === 'backward' && next[0] !== to[0])) break;
+    const at = start.get(key(next));
+    if (at === undefined || at > lastLine) break;
+    to = next;
   }
   return { from, to };
 }
