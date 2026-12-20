@@ -521,6 +521,7 @@ model MemorizationPlan {
   start_ayah         Int           @db.SmallInt
   daily_new_ayahs    Int?          @db.SmallInt
   daily_new_lines    Int?          @db.SmallInt
+  daily_new_thumns   Int?          @db.SmallInt
   minor_review_pages Int           @default(0) @db.SmallInt
   major_review_juz   Decimal       @default(0) @db.Decimal(3, 1)
   major_review_thumns Int?         @db.SmallInt

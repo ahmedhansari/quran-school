@@ -19,6 +19,8 @@ export type Plan = {
   daily_new_ayahs: number | null;
   /** Used only when `daily_new_ayahs` is empty: text lines of the mushaf page (half a face is about 7 or 8). */
   daily_new_lines?: number | null;
+  /** Used only when both of the above are empty: the new amount in thumns (1 thumn, 2 quarter, 4 half hizb, 8 hizb). */
+  daily_new_thumns?: number | null;
   minor_review_pages: number;
   major_review_juz: number;
   /** Major review amount in thumns (1 thumn, 2 quarter, 4 half hizb, 8 hizb, 16 juz). When above 0 it replaces `major_review_juz`. */
@@ -107,13 +109,16 @@ function successor(
 function nextNew(m: Mushaf, plan: Plan, events: RangeEvent[]): Range | null {
   const n = plan.daily_new_ayahs;
   const lines = plan.daily_new_lines;
+  const thumns = plan.daily_new_thumns;
   const byAyahs = !!n && n >= 1;
-  if (!byAyahs && !(lines && lines >= 1)) return null;
+  const byThumns = !byAyahs && !!thumns && thumns >= 1;
+  if (!byAyahs && !byThumns && !(lines && lines >= 1)) return null;
   const last = lastOf(events, 'new');
   if (last && last.grade <= REPEAT_UP_TO_GRADE)
     return { from: last.from, to: last.to };
   const from = last ? successor(m, last.to, plan.direction) : plan.start;
   if (!from) return null;
+  if (byThumns) return newByThumns(m, plan, from, thumns as number);
   if (!byAyahs) return newByLines(m, plan, from, lines as number);
   let to = from;
   if (plan.direction === 'backward') {
@@ -126,6 +131,27 @@ function nextNew(m: Mushaf, plan: Plan, events: RangeEvent[]): Range | null {
       to = next;
     }
   }
+  return { from, to };
+}
+
+/**
+ * A day measured in thumns: it ends where thumn (holder + n) begins, as for major reviews, and a backward day also stops at
+ * the end of its surah. Null when the edition has no divisions or ayah pages.
+ */
+function newByThumns(
+  m: Mushaf,
+  plan: Plan,
+  from: Pair,
+  thumns: number,
+): Range | null {
+  const { rows, at } = index(m);
+  const fromAt = at(from);
+  if (fromAt === undefined) return null;
+  const endAt = thumnWindowEnd(m, at, fromAt, thumns);
+  if (endAt === null) return null;
+  let to = pair(rows[Math.max(endAt, fromAt)]);
+  if (plan.direction === 'backward' && to[0] !== from[0])
+    to = [from[0], m.counts[from[0]]];
   return { from, to };
 }
 
