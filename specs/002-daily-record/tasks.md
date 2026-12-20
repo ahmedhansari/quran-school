@@ -30,7 +30,7 @@
 
 - [ ] T220 [P] [US1] اختبارات Dart: `next_range_test.dart` يقرأ ملف الحالات المشترك
 - [x] T221 [P] [US1] اختبارات TS: `next-range.spec.ts` يقرأ نفس الملف
-- [ ] T222 [US1] `core/progress/next_range.dart` + `modules/progress/next-range.ts` حتى تنجح الحالات في اللغتين (TS منجز في 1.4؛ Dart معلّق: لا Flutter SDK)
+- [ ] T222 [US1] `core/progress/next_range.dart` + `modules/progress/next-range.ts` حتى تنجح الحالات في اللغتين (TS منجز في 1.4 والمراجعة العكسية في 1.5؛ Dart معلّق: لا Flutter SDK)
 - [ ] T223 [US1] اختبارات: الحفظ الثابت وتطبيق التصحيحات على الإسقاط
 - [ ] T224 [US1] `modules/progress`: إعادة حساب `student_progress` بعد المزامنة (BullMQ) وكاملاً كل ليلة
 - [ ] T225 [US1] `modules/plans`: CRUD الخطة للمدير والمعلم
