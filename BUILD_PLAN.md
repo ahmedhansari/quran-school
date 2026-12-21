@@ -224,7 +224,7 @@
 | --- | --- | --- | --- |
 | أ التجهيز | أ1–أ5 | 2/5 (أ1، أ2) | 🟨 جارية |
 | 0.1 الهيكل | T001–T009 | 9/9 (T006 جزئية: Schemathesis وعزل كل endpoint لاحقاً) | 🟨 PR #34 مفتوح |
-| 0.2 العزل والبنية المشتركة | T010–T020 | 8/11 (T010–T017؛ بقيت T018 وT019 وT020) | 🟨 PR #2 وPR #3 مدموجان |
+| 0.2 العزل والبنية المشتركة | T010–T020 | 11/11 (T010–T020؛ T018 كانت منجزة) | ✅ اكتملت |
 | 0.3 الدخول والأدوار | T030–T039 | 6/10 (T030–T034، T039) | 🟨 جارية (T035–T038 تنتظر Flutter) |
 | 0.4 المدارس والجهات | T040–T043 | 3/4 (T043 تنتظر Flutter) | 🟨 PR مفتوح |
 | 0.5 المصحف | T050–T053 | 0/4 | ⬜ (T050 محجوبة: Q1) |
@@ -247,6 +247,18 @@
 ---
 
 ## 7. سجل التقدم (الأحدث في الأعلى)
+
+### 2026-12-21 · Antigravity · المرحلة 0.2
+- **الفرع:** 001-foundation-batch-0-2 · **آخر commit:** 0745672 (T019: 4b1f738)
+- **اكتمل:** T019, T020 (وتصحيح لوحة الحالة لتعكس إنجاز T018 المطابق لـ `tasks.md`) — `flutter analyze`: No issues found، `flutter test`: 26/26
+- **بدأ ولم يكتمل:** لا يوجد
+- **لم يبدأ:** T035–T038 (تطبيق الدخول والأدوار)، T043 (واجهات المدارس)، وما بعدها في `tasks.md`
+- **اختبارات فاشلة حالياً:** لا يوجد
+- **قرارات اتُّخذت:**
+  - `T019`: تفعيل `hooks.user_defines.sqlite3.source: sqlcipher` (لأن `sqlite3` 3.x يستخدم build hooks و`sqlcipher_flutter_libs 0.7.0+eol` فارغة)، مع التحقق من `PRAGMA cipher_version;` قبل فتح القاعدة، وحفظ مفتاح 256-bit في `flutter_secure_storage`، وتعطيل التخزين المحلي على الويب (`kIsWeb`). استُخدم `dart run build_runner build --force-jit` لتجاوز خطأ AOT مع المسار العربي على ويندوز.
+  - `T020`: عميل `dio` يضيف `Authorization` و`X-App-Version` و`X-Device-Id` و`X-School-Id`، مع `QueuedInterceptor` لتجديد الرمز مرة واحدة عند تزامن أخطاء `401`، ومخزن رموز بالذاكرة على الويب (`kIsWeb`)، وشاشة `UpdateRequiredScreen` بـ `material_ui` ونصوص `l10n`. تمت استعادة ربط `GlobalMaterialLocalizations.delegates` من `material_ui` في `app_localizations.dart` بعد أن أعاد `flutter gen-l10n` استبداله بـ `flutter_localizations`.
+- **عوائق تحتاج صاحب المشروع:** فتح PR لدمج `001-foundation-batch-0-2` في `main`.
+- **الخطوة التالية بالضبط:** تنفيذ T035–T038 (شاشات الدخول والأدوار في التطبيق) على فرع جديد من أحدث `main`.
 
 ### 2026-12-21 · Antigravity · المرحلة 0.1
 - **الفرع:** 001-foundation  · **آخر commit:** 60515e3
