@@ -52,5 +52,40 @@ jobs:
       - run: pnpm db:seed
       - run: pnpm test
       - run: pnpm test:isolation
-      # contract tests (Schemathesis) and the per-endpoint isolation generator (T018) are added later
       - run: pnpm audit --prod --audit-level=high
+
+  app:
+    name: Flutter Analyze & Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: dart pub outdated
+
+  contracts:
+    name: OpenAPI Contract Tests (Schemathesis)
+    runs-on: ubuntu-latest
+    needs: [server]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install schemathesis
+      # apps/server/openapi.json is not generated yet; the job becomes effective once it exists
+      - name: Run Schemathesis against OpenAPI schema
+        run: |
+          if [ ! -f apps/server/openapi.json ]; then
+            echo "openapi.json not generated yet; skipping contract run"
+            exit 0
+          fi
+          schemathesis run apps/server/openapi.json --checks all --stateful=links
