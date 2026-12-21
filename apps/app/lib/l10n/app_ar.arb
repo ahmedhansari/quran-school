@@ -10,5 +10,8 @@
   "hijriMonthLabel": "الشهر الهجري",
   "gregorianStartDateLabel": "بداية الشهر ميلادياً",
   "saveButton": "حفظ",
-  "addMonthStartButton": "إضافة بداية شهر"
+  "addMonthStartButton": "إضافة بداية شهر",
+  "updateRequiredTitle": "حدّث التطبيق",
+  "updateRequiredMessage": "هذا الإصدار من التطبيق لم يعد مدعوماً. يرجى التحديث إلى أحدث إصدار للمتابعة.",
+  "updateRequiredRetryButton": "إعادة المحاولة"
 }

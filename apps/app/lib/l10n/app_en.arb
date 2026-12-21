@@ -10,5 +10,8 @@
   "hijriMonthLabel": "Hijri Month",
   "gregorianStartDateLabel": "Gregorian Start Date",
   "saveButton": "Save",
-  "addMonthStartButton": "Add Month Start"
+  "addMonthStartButton": "Add Month Start",
+  "updateRequiredTitle": "Update the app",
+  "updateRequiredMessage": "This version of the app is no longer supported. Please update to the latest version to continue.",
+  "updateRequiredRetryButton": "Try again"
 }

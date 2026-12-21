@@ -41,4 +41,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addMonthStartButton => 'إضافة بداية شهر';
+
+  @override
+  String get updateRequiredTitle => 'حدّث التطبيق';
+
+  @override
+  String get updateRequiredMessage =>
+      'هذا الإصدار من التطبيق لم يعد مدعوماً. يرجى التحديث إلى أحدث إصدار للمتابعة.';
+
+  @override
+  String get updateRequiredRetryButton => 'إعادة المحاولة';
 }
