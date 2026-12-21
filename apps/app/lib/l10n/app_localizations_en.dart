@@ -41,4 +41,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addMonthStartButton => 'Add Month Start';
+
+  @override
+  String get updateRequiredTitle => 'Update the app';
+
+  @override
+  String get updateRequiredMessage =>
+      'This version of the app is no longer supported. Please update to the latest version to continue.';
+
+  @override
+  String get updateRequiredRetryButton => 'Try again';
 }

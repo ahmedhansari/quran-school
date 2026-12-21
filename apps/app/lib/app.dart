@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:quran_school_app/core/api/update_required_screen.dart';
+import 'package:quran_school_app/core/api/update_required_state.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -28,6 +30,7 @@ class QuranSchoolApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
+    final updateRequired = ref.watch(appUpdateRequiredProvider);
     return MaterialApp.router(
       routerConfig: router,
       debugShowCheckedModeBanner: false,
@@ -40,6 +43,17 @@ class QuranSchoolApp extends ConsumerWidget {
         fontFamily: 'Cairo',
         fontFamilyFallback: const ['Noto Sans Arabic', 'Tahoma', 'Arial'],
       ),
+      builder: (context, child) {
+        if (updateRequired != null) {
+          return UpdateRequiredScreen(
+            state: updateRequired,
+            onRetry: () {
+              ref.read(appUpdateRequiredProvider.notifier).clear();
+            },
+          );
+        }
+        return child ?? const SizedBox.shrink();
+      },
     );
   }
 }
