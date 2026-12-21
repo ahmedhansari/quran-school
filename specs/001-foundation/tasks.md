@@ -33,7 +33,7 @@
 - [x] T016 [P] `common/audit`: interceptor + decorator `@Audited('student.read')` يكتب في `audit_log`
 - [x] T017 [P] rate limiting عبر `@nestjs/throttler` مع Redis
 - [x] T018 مولّد اختبارات العزل: `test/isolation/endpoints.spec.ts` يمر على كل route في OpenAPI ويحاول الوصول ببيانات مدرسة أخرى، ويتوقع 404 أو 403
-- [ ] T019 التطبيق: `core/db` بـ Drift + SQLCipher، والمفتاح في `flutter_secure_storage`، وتعطيل التخزين المحلي على الويب (`kIsWeb`)
+- [x] T019 التطبيق: `core/db` بـ Drift + SQLCipher، والمفتاح في `flutter_secure_storage`، وتعطيل التخزين المحلي على الويب (`kIsWeb`)
 - [ ] T020 [P] التطبيق: `core/api` عميل HTTP بـ dio يضيف الترويسات، ويجدد الرمز تلقائياً، ويعالج 426 بشاشة "حدّث التطبيق"
 
 ## Phase 3: User Story 2 - الدخول والأدوار (P1) 🎯
