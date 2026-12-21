@@ -4473,6 +4473,412 @@
      3
     ]
    }
+  },
+  {
+   "name": "new thumns: one thumn from the start of the mushaf",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": null,
+    "daily_new_thumns": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     1,
+     1
+    ],
+    "to": [
+     2,
+     12
+    ]
+   }
+  },
+  {
+   "name": "new thumns: continues with the next thumn",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": null,
+    "daily_new_thumns": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      1,
+      1
+     ],
+     "to": [
+      2,
+      12
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     2,
+     13
+    ],
+    "to": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "name": "new thumns: two thumns",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": null,
+    "daily_new_thumns": 2,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      1,
+      1
+     ],
+     "to": [
+      2,
+      12
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     2,
+     13
+    ],
+    "to": [
+     2,
+     32
+    ]
+   }
+  },
+  {
+   "name": "new thumns: a start inside a thumn ends at that thumn's end",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     2,
+     20
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": null,
+    "daily_new_thumns": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     2,
+     20
+    ],
+    "to": [
+     2,
+     24
+    ]
+   }
+  },
+  {
+   "name": "new thumns: the last thumn runs to the end of the mushaf",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     105,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": null,
+    "daily_new_thumns": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     105,
+     1
+    ],
+    "to": [
+     114,
+     6
+    ]
+   }
+  },
+  {
+   "name": "new thumns: grade 2 repeats the range",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": null,
+    "daily_new_thumns": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      1,
+      1
+     ],
+     "to": [
+      2,
+      12
+     ],
+     "grade": 2,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     1,
+     1
+    ],
+    "to": [
+     2,
+     12
+    ]
+   }
+  },
+  {
+   "name": "new thumns: ayahs given as well take precedence",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": 3,
+    "daily_new_lines": null,
+    "daily_new_thumns": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     1,
+     1
+    ],
+    "to": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "name": "new thumns: take precedence over lines",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": 2,
+    "daily_new_thumns": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     1,
+     1
+    ],
+    "to": [
+     2,
+     12
+    ]
+   }
+  },
+  {
+   "name": "new thumns: zero gives nothing",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": null,
+    "daily_new_thumns": 0,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": null
+  },
+  {
+   "name": "new thumns: counts without divisions give nothing",
+   "edition": "hafs-counts",
+   "type": "new",
+   "plan": {
+    "direction": "forward",
+    "start": [
+     1,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": null,
+    "daily_new_thumns": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": null
+  },
+  {
+   "name": "new thumns: backward is cut at the end of the surah",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     114,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": null,
+    "daily_new_thumns": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     114,
+     1
+    ],
+    "to": [
+     114,
+     6
+    ]
+   }
+  },
+  {
+   "name": "new thumns: backward ends at the thumn when it falls inside the surah",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     100,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": null,
+    "daily_new_thumns": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [],
+   "expect": {
+    "from": [
+     100,
+     1
+    ],
+    "to": [
+     100,
+     8
+    ]
+   }
+  },
+  {
+   "name": "new thumns: backward is cut at the end of the surah before the thumn ends",
+   "edition": "qalun-libya",
+   "type": "new",
+   "plan": {
+    "direction": "backward",
+    "start": [
+     100,
+     1
+    ],
+    "daily_new_ayahs": null,
+    "daily_new_lines": null,
+    "daily_new_thumns": 1,
+    "minor_review_pages": 0,
+    "major_review_juz": 0
+   },
+   "events": [
+    {
+     "id": "a",
+     "type": "new",
+     "from": [
+      100,
+      1
+     ],
+     "to": [
+      100,
+      8
+     ],
+     "grade": 4,
+     "recorded_at": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "expect": {
+    "from": [
+     100,
+     9
+    ],
+    "to": [
+     100,
+     11
+    ]
+   }
   }
  ]
 }
