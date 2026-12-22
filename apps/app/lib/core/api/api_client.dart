@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../db/database_providers.dart';
+
 import 'api_config.dart';
 import 'app_version_interceptor.dart';
 import 'auth_interceptor.dart';
@@ -68,7 +70,11 @@ final apiConfigProvider = Provider<ApiConfig>((ref) {
   return ApiConfig(
     baseUrl: _defaultApiBaseUrl,
     appVersion: _defaultAppVersion,
-    deviceIdProvider: () async => ref.read(_ephemeralDeviceIdProvider),
+    deviceIdProvider: () async {
+      // Persisted with the local database; web has none and stays per launch.
+      final db = await ref.read(localDatabaseProvider.future);
+      return await db?.deviceId() ?? ref.read(_ephemeralDeviceIdProvider);
+    },
     schoolIdProvider: () async => ref.read(activeSchoolIdProvider),
   );
 });

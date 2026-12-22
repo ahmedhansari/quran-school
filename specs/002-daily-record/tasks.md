@@ -13,7 +13,7 @@
 - [x] T200 Prisma: `recitation_events`، `attendance_events`، `memorization_plans`، `student_progress`، `daily_school_stats`، `sync_cursors`، `guardian_notification_prefs` + سياسات RLS + `REVOKE UPDATE, DELETE` على جداول الأحداث
 - [x] T201 اختبار: `test/isolation/events.spec.ts` — لا تعديل ولا حذف على جداول الأحداث، ولا رؤية لأحداث مدرسة أخرى
 - [x] T202 [P] ملف حالات مشترك `packages/quran-data/test-cases/next-range.json` (30 حالة على الأقل: أمامي، عكسي، عبور سورتين، تقدير منخفض، تصحيح، قالون مقابل حفص)
-- [ ] T203 [P] Drift: الجداول المحلية + `outbox` + `sync_state` في `apps/app/lib/core/db`
+- [x] T203 [P] Drift: الجداول المحلية + `outbox` + `sync_state` في `apps/app/lib/core/db`
 
 ## Phase 2: User Story 3 - المزامنة (P1) — تُبنى قبل الواجهات
 
@@ -21,9 +21,9 @@
 - [x] T211 [US3] `modules/sync`: `POST /sync/push` معالجة كل حدث مستقلاً و`ON CONFLICT (id) DO NOTHING`
 - [x] T212 [US3] اختبارات: `sync.pull.spec.ts` — المعلم يستلم حلقاته فقط، و`removed.halaqa_ids` عند النقل، وترقيم `has_more`
 - [x] T213 [US3] `GET /sync/pull` بالاعتماد على `received_at`
-- [ ] T214 [US3] اختبارات التطبيق: `outbox_test.dart` — حفظ، إرسال، حذف المؤكد فقط، بقاء المرفوض، الاستمرار بعد انقطاع في المنتصف
+- [x] T214 [US3] اختبارات التطبيق: `outbox_test.dart` — حفظ، إرسال، حذف المؤكد فقط، بقاء المرفوض، الاستمرار بعد انقطاع في المنتصف
 - [ ] T215 [US3] `core/sync`: محرك push/pull + جدولة (workmanager، connectivity_plus، مؤقت ويندوز) + زر "زامن الآن" + عداد الانتظار + تنبيه 24 ساعة
-- [ ] T216 [US3] اختبار فوضى (chaos): 10,000 حدث مع انقطاع عشوائي، والتحقق من صفر تكرار وصفر فقدان (SC-012)
+- [x] T216 [US3] اختبار فوضى (chaos): 10,000 حدث مع انقطاع عشوائي، والتحقق من صفر تكرار وصفر فقدان (SC-012)
 - [ ] T217 [US3] حذف بيانات الحلقة المنقولة من الجهاز، والمسح الكامل عند سحب الجهاز أو تسجيل الخروج
 
 ## Phase 3: User Story 1 - تسجيل التسميع (P1) 🎯 MVP

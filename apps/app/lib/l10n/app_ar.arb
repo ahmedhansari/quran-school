@@ -13,5 +13,29 @@
   "addMonthStartButton": "إضافة بداية شهر",
   "updateRequiredTitle": "حدّث التطبيق",
   "updateRequiredMessage": "هذا الإصدار من التطبيق لم يعد مدعوماً. يرجى التحديث إلى أحدث إصدار للمتابعة.",
-  "updateRequiredRetryButton": "إعادة المحاولة"
+  "updateRequiredRetryButton": "إعادة المحاولة",
+  "syncTitle": "المزامنة",
+  "syncPending": "{count, plural, =0{لا سجلات بانتظار الإرسال} =1{سجل واحد غير مرسل} =2{سجلان غير مرسلين} few{{count} سجلات غير مرسلة} many{{count} سجلاً غير مرسل} other{{count} سجل غير مرسل}}",
+  "@syncPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncPendingHint": "تُرسل تلقائياً عند توفر الاتصال",
+  "syncLastTitle": "آخر مزامنة",
+  "syncNever": "لم تتم مزامنة بعد",
+  "syncConnectionTitle": "الاتصال",
+  "syncOnline": "متصل",
+  "syncOffline": "غير متصل",
+  "syncNowButton": "مزامنة الآن",
+  "syncStaleWarning": "سجلات لم تُرسل منذ أكثر من 24 ساعة",
+  "syncStaleHint": "اتصل بالإنترنت لإرسالها.",
+  "syncDone": "تمت المزامنة.",
+  "syncRejected": "تمت المزامنة، لكن رفض الخادم بعض السجلات. بقيت محفوظة على الجهاز.",
+  "syncErrorOffline": "لا يوجد اتصال. سجلاتك محفوظة وستُرسل لاحقاً.",
+  "syncErrorServer": "تعذرت المزامنة. سجلاتك محفوظة وسنحاول لاحقاً.",
+  "syncErrorOtherSchool": "على هذا الجهاز سجلات غير مرسلة لمدرسة أخرى. أرسلها أولاً.",
+  "syncWebNotice": "على الويب تُحفظ السجلات على الخادم مباشرة."
 }

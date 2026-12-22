@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -179,6 +178,108 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إعادة المحاولة'**
   String get updateRequiredRetryButton;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزامنة'**
+  String get syncTitle;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا سجلات بانتظار الإرسال} =1{سجل واحد غير مرسل} =2{سجلان غير مرسلين} few{{count} سجلات غير مرسلة} many{{count} سجلاً غير مرسل} other{{count} سجل غير مرسل}}'**
+  String syncPending(int count);
+
+  /// No description provided for @syncPendingHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُرسل تلقائياً عند توفر الاتصال'**
+  String get syncPendingHint;
+
+  /// No description provided for @syncLastTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مزامنة'**
+  String get syncLastTitle;
+
+  /// No description provided for @syncNever.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تتم مزامنة بعد'**
+  String get syncNever;
+
+  /// No description provided for @syncConnectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتصال'**
+  String get syncConnectionTitle;
+
+  /// No description provided for @syncOnline.
+  ///
+  /// In ar, this message translates to:
+  /// **'متصل'**
+  String get syncOnline;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير متصل'**
+  String get syncOffline;
+
+  /// No description provided for @syncNowButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزامنة الآن'**
+  String get syncNowButton;
+
+  /// No description provided for @syncStaleWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات لم تُرسل منذ أكثر من 24 ساعة'**
+  String get syncStaleWarning;
+
+  /// No description provided for @syncStaleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصل بالإنترنت لإرسالها.'**
+  String get syncStaleHint;
+
+  /// No description provided for @syncDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت المزامنة.'**
+  String get syncDone;
+
+  /// No description provided for @syncRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت المزامنة، لكن رفض الخادم بعض السجلات. بقيت محفوظة على الجهاز.'**
+  String get syncRejected;
+
+  /// No description provided for @syncErrorOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال. سجلاتك محفوظة وستُرسل لاحقاً.'**
+  String get syncErrorOffline;
+
+  /// No description provided for @syncErrorServer.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذرت المزامنة. سجلاتك محفوظة وسنحاول لاحقاً.'**
+  String get syncErrorServer;
+
+  /// No description provided for @syncErrorOtherSchool.
+  ///
+  /// In ar, this message translates to:
+  /// **'على هذا الجهاز سجلات غير مرسلة لمدرسة أخرى. أرسلها أولاً.'**
+  String get syncErrorOtherSchool;
+
+  /// No description provided for @syncWebNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'على الويب تُحفظ السجلات على الخادم مباشرة.'**
+  String get syncWebNotice;
 }
 
 class _AppLocalizationsDelegate
