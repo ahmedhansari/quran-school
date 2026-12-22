@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:quran_school_app/core/api/update_required_screen.dart';
 import 'package:quran_school_app/core/api/update_required_state.dart';
+import 'package:quran_school_app/core/theme/app_theme.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -15,7 +16,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final l10n = AppLocalizations.of(context)!;
           return Scaffold(
             body: Center(
-              child: Text(l10n.appTitle),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset('assets/images/logo_app_mark.png', width: 144, height: 144),
+                  const SizedBox(height: 16),
+                  Text(l10n.appTitle, style: Theme.of(context).textTheme.headlineSmall),
+                ],
+              ),
             ),
           );
         },
@@ -38,11 +46,7 @@ class QuranSchoolApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
-      theme: ThemeData(
-        useMaterial3: true,
-        fontFamily: 'Cairo',
-        fontFamilyFallback: const ['Noto Sans Arabic', 'Tahoma', 'Arial'],
-      ),
+      theme: buildAppTheme(),
       builder: (context, child) {
         if (updateRequired != null) {
           return UpdateRequiredScreen(
