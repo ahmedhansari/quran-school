@@ -11,3 +11,5 @@ overrides:
   effect: "3.22.5"
   "exceljs>uuid": "11.1.1"
   "exceljs>unzipper": "0.12.5"
+  # GHSA-f763-mv98-7rv9: pulled in by the prisma CLI only; drop when prisma requires >=3.25.0
+  mysql2: "^3.25.0"
