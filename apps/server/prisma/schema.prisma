@@ -154,6 +154,15 @@ model RevokedDevice {
   @@map("revoked_devices")
 }
 
+model PushToken {
+  token      String   @id
+  user_id    String   @db.Uuid
+  device_id  String
+  updated_at DateTime @default(now()) @db.Timestamptz
+  @@unique([user_id, device_id])
+  @@map("push_tokens")
+}
+
 model RefreshToken {
   id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   user_id    String    @db.Uuid

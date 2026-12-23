@@ -30,6 +30,7 @@ export class DevicesService {
       create: { user_id: userId, device_id: deviceId, revoked_by: adminId },
       update: { revoked_at: new Date(), revoked_by: adminId },
     });
+    await this.prisma.client.pushToken.deleteMany({ where: { user_id: userId, device_id: deviceId } });
     return { device_id: deviceId, revoked: true };
   }
 }

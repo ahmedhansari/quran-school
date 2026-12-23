@@ -1,6 +1,7 @@
-import { Controller, Get, Req } from '@nestjs/common';
+import { Body, Controller, Get, Put, Req } from '@nestjs/common';
 import { PrismaService } from '../../common/prisma/prisma.service.js';
 import { AuthService, publicUser } from './auth.service.js';
+import { PushTokenDto } from './dto.js';
 
 @Controller('me')
 export class MeController {
@@ -12,6 +13,13 @@ export class MeController {
   @Get()
   async me(@Req() req: { user: { id: string }; userRecord: Parameters<typeof publicUser>[0] }) {
     return { user: publicUser(req.userRecord), memberships: await this.auth.memberships(req.user.id) };
+  }
+
+  /** Where to reach this device with a notification. */
+  @Put('push-token')
+  async pushToken(@Body() dto: PushTokenDto, @Req() req: { user: { id: string } }) {
+    await this.auth.setPushToken(req.user.id, dto.device_id, dto.token);
+    return { registered: true };
   }
 
   /** { school_id: { feature: boolean } } for every school the user belongs to. */

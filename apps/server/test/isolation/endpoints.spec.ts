@@ -27,6 +27,7 @@ const AUTH_ONLY: Record<string, 'self' | 'by-id' | 'reference'> = {
   'GET /mushaf/editions/:code/bundle': 'reference',
   'GET /me': 'self',
   'GET /me/features': 'self',
+  'PUT /me/push-token': 'self',
   'GET /schools/:id': 'by-id',
   'PATCH /schools/:id': 'by-id',
   'GET /organizations/:id/summary': 'by-id',

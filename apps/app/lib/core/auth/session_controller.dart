@@ -8,6 +8,7 @@ import '../db/database_providers.dart';
 import 'auth_api.dart';
 import 'pin_lock.dart';
 import 'secure_values.dart';
+import '../push/push_service.dart';
 
 export 'auth_api.dart' show Membership, Profile, AuthSession;
 
@@ -163,6 +164,7 @@ class SessionController extends Notifier<SessionState> {
 
   /// The school withdrew this device: everything local goes, unsent records included.
   Future<void> deviceRevoked() async {
+    _forgetPush();
     await (await ref.read(localDatabaseProvider.future))?.wipeAll();
     await expire();
   }
@@ -183,12 +185,20 @@ class SessionController extends Notifier<SessionState> {
         // Offline sign-out still clears the device; the token expires on its own.
       }
     }
+    _forgetPush();
     await db?.wipeForSignOut(discardPending: discardPending);
     await ref.read(tokenStoreProvider).clear();
     await _values.delete(_profileKey);
     await _pin.clear();
     state = const SignedOut();
     return 0;
+  }
+
+  /// Whoever uses the phone next must not receive this person's notifications, connection or not.
+  /// Not awaited: signing out never waits on the phone service.
+  void _forgetPush() {
+    // Fails only without Firebase or a platform (tests), where there is nothing to forget.
+    unawaited(ref.read(pushPlatformProvider).forget().catchError((Object _) {}));
   }
 
   Future<void> _save(Profile profile, Membership? chosen) async {

@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release builds get no INTERNET from the debug manifests. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Android 13 asks the person before notifications are shown. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
         android:label="المدرسة القرآنية"
         android:name="${applicationName}"
