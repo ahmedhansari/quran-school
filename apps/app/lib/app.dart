@@ -6,6 +6,7 @@ import 'package:quran_school_app/core/api/update_required_state.dart';
 import 'package:quran_school_app/core/auth/session_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:quran_school_app/core/db/database_providers.dart';
+import 'package:quran_school_app/core/push/push_service.dart';
 import 'package:quran_school_app/features/auth/auth_gate.dart';
 import 'package:quran_school_app/features/auth/idle_sign_out.dart';
 import 'package:quran_school_app/features/teacher/halaqa_today_screen.dart';
@@ -39,6 +40,7 @@ class QuranSchoolApp extends ConsumerWidget {
     final router = ref.watch(appRouterProvider);
     // Keeps automatic sync running once a school is signed in.
     ref.watch(syncSchedulerProvider);
+    ref.watch(pushRegistrationProvider);
     final updateRequired = ref.watch(appUpdateRequiredProvider);
     return MaterialApp.router(
       routerConfig: router,

@@ -56,6 +56,7 @@ export class NotificationsService {
       }
       return this.deliver(tx, schoolId, rows);
     });
-    await this.push.send(created.map((c) => ({ user_id: c.user_id, kind: c.kind, data: c.data as Record<string, unknown> })));
+    // Not awaited: a slow phone service must not hold up the teacher's sync.
+    void this.push.send(created.map((c) => ({ user_id: c.user_id, kind: c.kind, data: c.data as Record<string, unknown> })));
   }
 }

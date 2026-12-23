@@ -17,6 +17,10 @@ export class CreateLinkCodeDto {
   @IsString() @MaxLength(32) guardian_phone!: string;
   @IsArray() @ArrayMinSize(1) @ArrayMaxSize(20) @IsUUID('all', { each: true }) student_ids!: string[];
 }
+export class PushTokenDto {
+  @IsString() @MinLength(1) @MaxLength(4096) token!: string;
+  @IsString() @MinLength(1) @MaxLength(200) device_id!: string;
+}
 export class SetupCodeRedeemDto {
   @IsString() @MaxLength(20) code!: string;
   @IsString() @MaxLength(32) phone!: string;

@@ -80,7 +80,18 @@ export class AuthService {
     return { ...(await this.tokens.issue(row.user_id, deviceId, row.family_id)) };
   }
 
+  async setPushToken(userId: string, deviceId: string, token: string) {
+    await this.assertDeviceActive(userId, deviceId);
+    await this.prisma.client.$transaction([
+      // One address per device, and a phone handed to someone else stops receiving the previous person's messages.
+      this.prisma.client.pushToken.deleteMany({ where: { OR: [{ token }, { user_id: userId, device_id: deviceId }] } }),
+      this.prisma.client.pushToken.create({ data: { token, user_id: userId, device_id: deviceId } }),
+    ]);
+  }
+
   async logout(token: string) {
+    const session = await this.prisma.client.refreshToken.findFirst({ where: { token_hash: sha256(token) } });
+    if (session) await this.prisma.client.pushToken.deleteMany({ where: { user_id: session.user_id, device_id: session.device_id } });
     await this.prisma.client.refreshToken.updateMany({
       where: { token_hash: sha256(token), revoked_at: null },
       data: { revoked_at: new Date() },
@@ -95,7 +106,8 @@ export class AuthService {
     }
   }
 
-  revokeAll(userId: string) {
+  async revokeAll(userId: string) {
+    await this.prisma.client.pushToken.deleteMany({ where: { user_id: userId } });
     return this.prisma.client.refreshToken.updateMany({ where: { user_id: userId, revoked_at: null }, data: { revoked_at: new Date() } });
   }
 
