@@ -3,11 +3,45 @@ import { AppError } from '../../common/errors/app-error.js';
 import { PrismaService } from '../../common/prisma/prisma.service.js';
 import type { AuthUser } from '../../common/school-scope/school-scope.guard.js';
 import { isAdmin, teachingHalaqaIds } from '../halaqat/halaqat.service.js';
+import type { Tx } from '../../common/prisma/prisma.service.js';
 import type { PutPlanDto } from './dto.js';
 
 @Injectable()
 export class PlansService {
   constructor(private readonly prisma: PrismaService) {}
+
+  /** The student must be visible to the caller: RLS hides other schools, and a teacher only sees their own halaqat. */
+  private async assertVisible(tx: Tx, schoolId: string, user: AuthUser, studentId: string) {
+    const notFound = () => new AppError(404, 'NOT_FOUND', 'Student not found');
+    if (!(await tx.student.findFirst({ where: { id: studentId }, select: { id: true } }))) throw notFound();
+    if (!isAdmin(user, schoolId) && !(await this.isSupervisor(tx, user, schoolId))) {
+      const mine = await teachingHalaqaIds(tx, user, schoolId);
+      const enrolled = await tx.enrollment.findFirst({ where: { student_id: studentId, halaqa_id: { in: mine }, to_date: null } });
+      if (!enrolled) throw notFound();
+    }
+  }
+
+  private async isSupervisor(tx: Tx, user: AuthUser, schoolId: string) {
+    return !!(await tx.membership.findFirst({ where: { user_id: user.id, school_id: schoolId, role: 'supervisor' }, select: { id: true } }));
+  }
+
+  async get(schoolId: string, user: AuthUser, studentId: string) {
+    return this.prisma.withSchool(schoolId, async (tx) => {
+      await this.assertVisible(tx, schoolId, user, studentId);
+      const plan = await tx.memorizationPlan.findFirst({ where: { student_id: studentId } });
+      if (!plan) throw new AppError(404, 'NOT_FOUND', 'Plan not found');
+      return { ...plan, major_review_juz: Number(plan.major_review_juz) };
+    });
+  }
+
+  async remove(schoolId: string, user: AuthUser, studentId: string) {
+    return this.prisma.withSchool(schoolId, async (tx) => {
+      await this.assertVisible(tx, schoolId, user, studentId);
+      const { count } = await tx.memorizationPlan.deleteMany({ where: { student_id: studentId } });
+      if (!count) throw new AppError(404, 'NOT_FOUND', 'Plan not found');
+      return { deleted: true };
+    });
+  }
 
   async put(schoolId: string, user: AuthUser, studentId: string, dto: PutPlanDto) {
     const notFound = () => new AppError(404, 'NOT_FOUND', 'Student not found');
