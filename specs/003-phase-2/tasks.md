@@ -15,8 +15,8 @@
 - [ ] T312 [Flutter] زر الطباعة
 
 ## وحدة 3: staff_attendance
-- [ ] T320 اختبارات
-- [ ] T321 جدول الأحداث + `modules/staff-attendance`
+- [x] T320 اختبارات
+- [x] T321 جدول الأحداث + `modules/staff-attendance`
 - [ ] T322 [Flutter] الشاشة
 
 ## وحدة 4: notes
