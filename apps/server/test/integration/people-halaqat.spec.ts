@@ -48,6 +48,17 @@ describe('people, sections and halaqat (T070, T071, T076)', () => {
     await admin.end();
   });
 
+  it('a halaqa keeps its weekly sessions, and nonsense times are refused', async () => {
+    const id = await newHalaqa('Scheduled');
+    const schedule = [{ day: 1, slot: 1, start_time: '05:30' }, { day: 1, slot: 2, start_time: '16:00' }];
+    const r = await http().patch(`/halaqat/${id}`).set(as(adminA, A.id)).send({ schedule }).expect(200);
+    expect(r.body.schedule).toEqual(schedule);
+    for (const bad of [[{ day: 8, slot: 1, start_time: '05:30' }], [{ day: 1, slot: 3, start_time: '05:30' }], [{ day: 1, slot: 1, start_time: '25:00' }]]) {
+      await http().patch(`/halaqat/${id}`).set(as(adminA, A.id)).send({ schedule: bad }).expect(422);
+    }
+    await http().patch(`/halaqat/${id}`).set(as(adminA, A.id)).send({ schedule: [schedule[0], schedule[0]] }).expect(422);
+  });
+
   it('sections: admin creates and lists, others cannot', async () => {
     await http().post('/sections').set(as(teacherA.token, A.id)).send({ name: 'Girls', gender: 'f' }).expect(403);
     const s = await http().post('/sections').set(as(adminA, A.id)).send({ name: 'Girls', gender: 'f', location: 'Hall 2' }).expect(201);

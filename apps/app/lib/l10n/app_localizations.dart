@@ -1570,6 +1570,126 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{code, select, OFFLINE{لا يوجد اتصال. الإدارة تحتاج إلى الإنترنت.} VALIDATION_FAILED{تأكد من البيانات، خاصة رقم الهاتف} ALREADY_MEMBER{هذا الرقم مضاف بهذا الدور من قبل} ALREADY_ENROLLED{الطالب مسجل في هذه الحلقة} HALAQA_FULL{الحلقة ممتلئة} FORBIDDEN{ليست لديك صلاحية لهذا} NOT_FOUND{لم يعد هذا السجل موجودا} IMPORT_NOT_READY{هذا الملف حُفظ أو لم تكتمل قراءته} other{تعذر تنفيذ الطلب. أعد المحاولة.}}'**
   String adminError(String code);
+
+  /// No description provided for @platformTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة المنصة'**
+  String get platformTitle;
+
+  /// No description provided for @addSchool.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مدرسة'**
+  String get addSchool;
+
+  /// No description provided for @addOrganization.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة جهة مشرفة'**
+  String get addOrganization;
+
+  /// No description provided for @schoolNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المدرسة'**
+  String get schoolNameLabel;
+
+  /// No description provided for @adminNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم مدير المدرسة'**
+  String get adminNameLabel;
+
+  /// No description provided for @organizationLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجهة المشرفة (اختياري)'**
+  String get organizationLabel;
+
+  /// No description provided for @noOrganization.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا جهة'**
+  String get noOrganization;
+
+  /// No description provided for @featureDailyRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل اليومي'**
+  String get featureDailyRecord;
+
+  /// No description provided for @featureGuardianPortal.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة ولي الأمر'**
+  String get featureGuardianPortal;
+
+  /// No description provided for @scheduleAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد'**
+  String get scheduleAction;
+
+  /// No description provided for @addSession.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة موعد'**
+  String get addSession;
+
+  /// No description provided for @dayLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get dayLabel;
+
+  /// No description provided for @sessionLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة'**
+  String get sessionLabel;
+
+  /// No description provided for @startTimeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت البداية'**
+  String get startTimeLabel;
+
+  /// No description provided for @timeFormatError.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الوقت هكذا 16:30'**
+  String get timeFormatError;
+
+  /// No description provided for @noSessions.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مواعيد'**
+  String get noSessions;
+
+  /// No description provided for @weekday.
+  ///
+  /// In ar, this message translates to:
+  /// **'{day, select, d1{الاثنين} d2{الثلاثاء} d3{الأربعاء} d4{الخميس} d5{الجمعة} d6{السبت} d7{الأحد} other{}}'**
+  String weekday(String day);
+
+  /// No description provided for @schoolSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات المدرسة'**
+  String get schoolSettings;
+
+  /// No description provided for @studyDaysLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام الدراسة'**
+  String get studyDaysLabel;
+
+  /// No description provided for @weeklySummaryDayLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم الملخص الأسبوعي'**
+  String get weeklySummaryDayLabel;
 }
 
 class _AppLocalizationsDelegate

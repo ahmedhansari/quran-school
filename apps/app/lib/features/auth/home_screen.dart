@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../admin/admin_screen.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../guardian/guardian_home.dart';
+import '../platform_admin/platform_screen.dart';
 import '../sync/sync_providers.dart';
 import '../teacher/halaqa_repository.dart';
 import 'auth_widgets.dart';
@@ -59,6 +60,14 @@ class HomeScreen extends ConsumerWidget {
         ],
         const SizedBox(height: 24),
         if (role == 'guardian' && !appOnly) const GuardianHome(),
+        if (session.profile.isPlatformAdmin) ...[
+          FilledButton.icon(
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PlatformScreen())),
+            icon: const Icon(Icons.apartment_outlined),
+            label: Text(l10n.platformTitle),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (role == 'school_admin' || role == 'supervisor') ...[
           FilledButton.icon(
             onPressed: () => Navigator.push(
@@ -73,7 +82,7 @@ class HomeScreen extends ConsumerWidget {
         if (role == 'school_admin') ...[
           FilledButton.tonalIcon(
             key: const Key('open_admin'),
-            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const AdminScreen())),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => AdminScreen(schoolId: session.membership!.schoolId))),
             icon: const Icon(Icons.manage_accounts_outlined),
             label: Text(l10n.adminTitle),
           ),

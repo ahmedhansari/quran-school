@@ -25,22 +25,27 @@ class Membership {
 }
 
 class Profile {
-  const Profile({required this.userId, required this.displayName, required this.memberships});
+  const Profile({required this.userId, required this.displayName, required this.memberships, this.isPlatformAdmin = false});
 
   factory Profile.fromJson(Map<String, Object?> json) => Profile(
         userId: json['user_id'] as String,
         displayName: json['display_name'] as String,
         memberships: [for (final m in json['memberships'] as List) Membership.fromJson((m as Map).cast())],
+        isPlatformAdmin: json['is_platform_admin'] == true,
       );
 
   final String userId;
   final String displayName;
   final List<Membership> memberships;
 
+  /// Runs the platform itself (creates schools, switches services); the server checks it on every call.
+  final bool isPlatformAdmin;
+
   Map<String, Object?> toJson() => {
         'user_id': userId,
         'display_name': displayName,
         'memberships': [for (final m in memberships) m.toJson()],
+        'is_platform_admin': isPlatformAdmin,
       };
 }
 
@@ -96,6 +101,7 @@ class HttpAuthApi implements AuthApi {
             userId: user['id'] as String,
             displayName: user['display_name'] as String,
             memberships: [for (final m in data['memberships'] as List) Membership.fromJson((m as Map).cast())],
+            isPlatformAdmin: user['is_platform_admin'] == true,
           ),
         );
       });

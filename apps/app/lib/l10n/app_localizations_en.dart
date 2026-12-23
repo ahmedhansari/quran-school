@@ -856,4 +856,76 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get platformTitle => 'لوحة المنصة';
+
+  @override
+  String get addSchool => 'إضافة مدرسة';
+
+  @override
+  String get addOrganization => 'إضافة جهة مشرفة';
+
+  @override
+  String get schoolNameLabel => 'اسم المدرسة';
+
+  @override
+  String get adminNameLabel => 'اسم مدير المدرسة';
+
+  @override
+  String get organizationLabel => 'الجهة المشرفة (اختياري)';
+
+  @override
+  String get noOrganization => 'بلا جهة';
+
+  @override
+  String get featureDailyRecord => 'السجل اليومي';
+
+  @override
+  String get featureGuardianPortal => 'خدمة ولي الأمر';
+
+  @override
+  String get scheduleAction => 'المواعيد';
+
+  @override
+  String get addSession => 'إضافة موعد';
+
+  @override
+  String get dayLabel => 'اليوم';
+
+  @override
+  String get sessionLabel => 'الفترة';
+
+  @override
+  String get startTimeLabel => 'وقت البداية';
+
+  @override
+  String get timeFormatError => 'اكتب الوقت هكذا 16:30';
+
+  @override
+  String get noSessions => 'لا توجد مواعيد';
+
+  @override
+  String weekday(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'd1': 'الاثنين',
+      'd2': 'الثلاثاء',
+      'd3': 'الأربعاء',
+      'd4': 'الخميس',
+      'd5': 'الجمعة',
+      'd6': 'السبت',
+      'd7': 'الأحد',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get schoolSettings => 'إعدادات المدرسة';
+
+  @override
+  String get studyDaysLabel => 'أيام الدراسة';
+
+  @override
+  String get weeklySummaryDayLabel => 'يوم الملخص الأسبوعي';
 }

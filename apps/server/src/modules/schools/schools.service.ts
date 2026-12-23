@@ -25,6 +25,9 @@ const view = (s: {
   has_logo: !!s.logo_key,
 });
 
+/** The seeded Libyan Qalun mushaf (mushaf/seed.ts). */
+const DEFAULT_EDITION = 'qalun-libya';
+
 @Injectable()
 export class SchoolsService {
   constructor(private readonly prisma: PrismaService) {}
@@ -36,7 +39,7 @@ export class SchoolsService {
       const org = await this.prisma.client.organization.findUnique({ where: { id: dto.organization_id } });
       if (!org) throw new AppError(404, 'NOT_FOUND', 'Organization not found');
     }
-    const edition = await this.prisma.client.mushafEdition.findUnique({ where: { code: dto.mushaf_edition ?? 'qalun' } });
+    const edition = await this.prisma.client.mushafEdition.findUnique({ where: { code: dto.mushaf_edition ?? DEFAULT_EDITION } });
     if (!edition) throw new AppError(422, 'VALIDATION_FAILED', 'Unknown mushaf edition', [{ field: 'mushaf_edition', issue: 'unknown' }]);
 
     const schoolId = randomUUID();
