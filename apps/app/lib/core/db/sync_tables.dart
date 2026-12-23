@@ -1,6 +1,14 @@
 import 'package:drift/drift.dart';
 
 /// Local copy of the data a teacher needs without a connection (specs/002 data-model).
+class Halaqat extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 class Students extends Table {
   TextColumn get id => text()();
   TextColumn get globalStudentId => text()();

@@ -1,6 +1,7 @@
 // End-to-end check of the offline foundation against a running server.
 // Skipped unless E2E_API_URL is set. The school, its admin and its teacher must
 // already exist; see the E2E_* variables below.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -13,6 +14,7 @@ import 'package:quran_school_app/core/auth/secure_values.dart';
 import 'package:quran_school_app/core/auth/session_controller.dart';
 import 'package:quran_school_app/core/db/app_database.dart';
 import 'package:quran_school_app/core/db/database_providers.dart';
+import 'package:quran_school_app/core/progress/next_range.dart';
 import 'package:quran_school_app/core/sync/event_recorder.dart';
 import 'package:quran_school_app/core/sync/sync_api.dart';
 import 'package:quran_school_app/core/sync/sync_engine.dart';
@@ -184,5 +186,47 @@ void main() {
       await expectLater(session.signIn(phone, 'wrong-password'), fails(AuthError.invalidCredentials));
     }
     await expectLater(session.signIn(phone, password), fails(AuthError.throttled));
+  }, skip: base == null ? 'needs a running server (E2E_API_URL)' : null);
+
+  test('plan, mushaf download and suggestion work end to end', () async {
+    final school = env['E2E_SCHOOL']!;
+    final admin = await signedIn(base!, env['E2E_ADMIN_PHONE']!, school, 'e2e-admin-3');
+    Future<String> create(String path, Map<String, Object?> body) async =>
+        (await admin.post<Map<String, Object?>>(path, data: body)).data!['id'] as String;
+    final halaqa = await create('/halaqat', {'name': 'حلقة الخطة'});
+    await admin.post<Object?>('/halaqat/$halaqa/teachers', data: {'user_id': env['E2E_TEACHER_ID']});
+    final student = await create('/students', {'full_name': 'طالب الخطة', 'gender': 'm'});
+    await admin.post<Object?>('/halaqat/$halaqa/enrollments', data: {'student_id': student});
+
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    // The first test above changes the teacher's password, so sign in with whichever is current.
+    Dio teacher;
+    try {
+      teacher = await signedIn(base, env['E2E_TEACHER_PHONE']!, school, await db.deviceId());
+    } on DioException {
+      teacher = await signedIn(base, env['E2E_ADMIN_PHONE']!, school, await db.deviceId());
+    }
+    await teacher.put<Object?>('/students/$student/plan', data: {
+      'direction': 'backward', 'start_surah': 114, 'start_ayah': 1, 'daily_new_ayahs': 3, 'minor_review_pages': 2, 'major_review_juz': 0.5,
+    });
+    final engine = SyncEngine(db: db, api: HttpSyncApi(teacher), schoolId: school, appVersion: '1.0.0');
+    expect((await engine.sync()).error, isNull);
+    expect((await db.select(db.halaqat).get()).map((h) => h.name), contains('حلقة الخطة'));
+    final mushaf = MushafData.fromBundle((jsonDecode((await db.syncValue('mushaf_bundle'))!) as Map).cast());
+    expect(mushaf.ayahs.length, 6214);
+    final plan = await (db.select(db.plans)..where((p) => p.studentId.equals(student))).getSingle();
+    final next = suggestNextRange(
+      mushaf,
+      PlanRules(backward: plan.direction == 'backward', start: (plan.startSurah, plan.startAyah), dailyNewAyahs: plan.dailyNewAyahs!.toInt()),
+      const [],
+      'new',
+    )!;
+    expect(next, (from: (114, 1), to: (114, 3)));
+    await EventRecorder(db).recitation(
+      studentId: student, halaqaId: halaqa, type: 'new', from: next.from, to: next.to, grade: 5, editionId: (await db.syncValue('mushaf_edition_id'))!,
+    );
+    final sent = await engine.sync();
+    expect((sent.error, sent.sent, sent.rejected), (null, 1, 0));
   }, skip: base == null ? 'needs a running server (E2E_API_URL)' : null);
 }

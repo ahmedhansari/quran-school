@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -51,7 +52,7 @@ class Device {
   final api = FakeAuthApi();
   final tokens = MemoryTokenStore();
   final values = MemorySecureValues();
-  final db = AppDatabase(NativeDatabase.memory());
+  final db = AppDatabase(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
 
   ProviderContainer container({bool web = false}) => ProviderContainer(overrides: overrides(web: web));
 

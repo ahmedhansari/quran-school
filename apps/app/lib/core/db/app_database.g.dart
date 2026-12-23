@@ -263,6 +263,208 @@ class LocalMetaEntriesCompanion extends UpdateCompanion<LocalMetaEntry> {
   }
 }
 
+class $HalaqatTable extends Halaqat with TableInfo<$HalaqatTable, HalaqatData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HalaqatTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'halaqat';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HalaqatData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HalaqatData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HalaqatData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+    );
+  }
+
+  @override
+  $HalaqatTable createAlias(String alias) {
+    return $HalaqatTable(attachedDatabase, alias);
+  }
+}
+
+class HalaqatData extends DataClass implements Insertable<HalaqatData> {
+  final String id;
+  final String name;
+  const HalaqatData({required this.id, required this.name});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    return map;
+  }
+
+  HalaqatCompanion toCompanion(bool nullToAbsent) {
+    return HalaqatCompanion(id: Value(id), name: Value(name));
+  }
+
+  factory HalaqatData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HalaqatData(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+    };
+  }
+
+  HalaqatData copyWith({String? id, String? name}) =>
+      HalaqatData(id: id ?? this.id, name: name ?? this.name);
+  HalaqatData copyWithCompanion(HalaqatCompanion data) {
+    return HalaqatData(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HalaqatData(')
+          ..write('id: $id, ')
+          ..write('name: $name')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HalaqatData && other.id == this.id && other.name == this.name);
+}
+
+class HalaqatCompanion extends UpdateCompanion<HalaqatData> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> rowid;
+  const HalaqatCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HalaqatCompanion.insert({
+    required String id,
+    required String name,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name);
+  static Insertable<HalaqatData> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HalaqatCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? rowid,
+  }) {
+    return HalaqatCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HalaqatCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -4092,6 +4294,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $LocalMetaEntriesTable localMetaEntries = $LocalMetaEntriesTable(
     this,
   );
+  late final $HalaqatTable halaqat = $HalaqatTable(this);
   late final $StudentsTable students = $StudentsTable(this);
   late final $EnrollmentsTable enrollments = $EnrollmentsTable(this);
   late final $PlansTable plans = $PlansTable(this);
@@ -4112,6 +4315,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     localMetaEntries,
+    halaqat,
     students,
     enrollments,
     plans,
@@ -4298,6 +4502,143 @@ typedef $$LocalMetaEntriesTableProcessedTableManager =
         BaseReferences<_$AppDatabase, $LocalMetaEntriesTable, LocalMetaEntry>,
       ),
       LocalMetaEntry,
+      PrefetchHooks Function()
+    >;
+typedef $$HalaqatTableCreateCompanionBuilder = HalaqatCompanion Function({
+  required String id,
+  required String name,
+  Value<int> rowid,
+});
+typedef $$HalaqatTableUpdateCompanionBuilder = HalaqatCompanion Function({
+  Value<String> id,
+  Value<String> name,
+  Value<int> rowid,
+});
+
+class $$HalaqatTableFilterComposer
+    extends Composer<_$AppDatabase, $HalaqatTable> {
+  $$HalaqatTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$HalaqatTableOrderingComposer
+    extends Composer<_$AppDatabase, $HalaqatTable> {
+  $$HalaqatTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HalaqatTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HalaqatTable> {
+  $$HalaqatTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+}
+
+class $$HalaqatTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HalaqatTable,
+          HalaqatData,
+          $$HalaqatTableFilterComposer,
+          $$HalaqatTableOrderingComposer,
+          $$HalaqatTableAnnotationComposer,
+          $$HalaqatTableCreateCompanionBuilder,
+          $$HalaqatTableUpdateCompanionBuilder,
+          (
+            HalaqatData,
+            BaseReferences<_$AppDatabase, $HalaqatTable, HalaqatData>,
+          ),
+          HalaqatData,
+          PrefetchHooks Function()
+        > {
+  $$HalaqatTableTableManager(_$AppDatabase db, $HalaqatTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HalaqatTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HalaqatTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HalaqatTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> name = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => HalaqatCompanion(id: id, name: name, rowid: rowid),
+          createCompanionCallback: ({
+            required String id,
+            required String name,
+            Value<int> rowid = const Value.absent(),
+          }) => HalaqatCompanion.insert(id: id, name: name, rowid: rowid),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$HalaqatTable, HalaqatData>(table),
+                  BaseReferences<_$AppDatabase, $HalaqatTable, HalaqatData>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$HalaqatTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HalaqatTable,
+      HalaqatData,
+      $$HalaqatTableFilterComposer,
+      $$HalaqatTableOrderingComposer,
+      $$HalaqatTableAnnotationComposer,
+      $$HalaqatTableCreateCompanionBuilder,
+      $$HalaqatTableUpdateCompanionBuilder,
+      (HalaqatData, BaseReferences<_$AppDatabase, $HalaqatTable, HalaqatData>),
+      HalaqatData,
       PrefetchHooks Function()
     >;
 typedef $$StudentsTableCreateCompanionBuilder = StudentsCompanion Function({
@@ -6323,6 +6664,8 @@ class $AppDatabaseManager {
   $AppDatabaseManager(this._db);
   $$LocalMetaEntriesTableTableManager get localMetaEntries =>
       $$LocalMetaEntriesTableTableManager(_db, _db.localMetaEntries);
+  $$HalaqatTableTableManager get halaqat =>
+      $$HalaqatTableTableManager(_db, _db.halaqat);
   $$StudentsTableTableManager get students =>
       $$StudentsTableTableManager(_db, _db.students);
   $$EnrollmentsTableTableManager get enrollments =>

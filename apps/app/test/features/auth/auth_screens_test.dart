@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_school_app/app.dart';
 import 'package:quran_school_app/core/auth/auth_api.dart';
+import 'package:quran_school_app/core/db/app_database.dart';
 import 'package:quran_school_app/features/sync/sync_providers.dart';
 
 import 'fake_auth.dart';
@@ -135,5 +136,18 @@ void main() {
     expect(find.text('استعمل التطبيق'), findsOneWidget);
     await press(tester, 'تسجيل الخروج');
     expect(find.text('دخول'), findsOneWidget);
+  });
+
+  testWidgets('a teacher sees their halaqat and opens one', (tester) async {
+    await device.db.into(device.db.halaqat).insert(HalaqatCompanion.insert(id: 'h-1', name: 'حلقة الفجر'));
+    await open(tester);
+    await fill(tester, 'phone', '0912345678');
+    await fill(tester, 'password', 'password-1');
+    await press(tester, 'دخول');
+    await pin(tester, '1234');
+    await pin(tester, '1234');
+    expect(find.text('حلقاتي'), findsOneWidget);
+    await press(tester, 'حلقة الفجر');
+    expect(find.text('لا يوجد طلاب في هذه الحلقة.'), findsOneWidget);
   });
 }

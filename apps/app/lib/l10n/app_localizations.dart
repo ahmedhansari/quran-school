@@ -586,6 +586,282 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إلغاء'**
   String get cancelButton;
+
+  /// No description provided for @myHalaqatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلقاتي'**
+  String get myHalaqatTitle;
+
+  /// No description provided for @noHalaqat.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حلقات على هذا الجهاز بعد. اتصل بالإنترنت ثم زامن.'**
+  String get noHalaqat;
+
+  /// No description provided for @noStudents.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد طلاب في هذه الحلقة.'**
+  String get noStudents;
+
+  /// No description provided for @suggestedRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقترح: {range}'**
+  String suggestedRange(String range);
+
+  /// No description provided for @recitedRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُمّع: {range} · التقدير {grade}'**
+  String recitedRange(String range, int grade);
+
+  /// No description provided for @noPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خطة'**
+  String get noPlan;
+
+  /// No description provided for @noSuggestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدد النطاق'**
+  String get noSuggestion;
+
+  /// No description provided for @typeNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ جديد'**
+  String get typeNew;
+
+  /// No description provided for @typeMinor.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة صغرى'**
+  String get typeMinor;
+
+  /// No description provided for @typeMajor.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة كبرى'**
+  String get typeMajor;
+
+  /// No description provided for @editRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل النطاق'**
+  String get editRange;
+
+  /// No description provided for @fromLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'من'**
+  String get fromLabel;
+
+  /// No description provided for @toLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى'**
+  String get toLabel;
+
+  /// No description provided for @surahLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'السورة'**
+  String get surahLabel;
+
+  /// No description provided for @ayahLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية'**
+  String get ayahLabel;
+
+  /// No description provided for @invalidRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'النطاق غير صحيح'**
+  String get invalidRange;
+
+  /// No description provided for @confirmButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد'**
+  String get confirmButton;
+
+  /// No description provided for @pageNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة {page}'**
+  String pageNumber(int page);
+
+  /// No description provided for @pageSpan.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحات {first}–{last}'**
+  String pageSpan(int first, int last);
+
+  /// No description provided for @errorTagsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وسوم الأخطاء (اختياري)'**
+  String get errorTagsLabel;
+
+  /// No description provided for @tagHifz.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get tagHifz;
+
+  /// No description provided for @tagTajweed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجويد'**
+  String get tagTajweed;
+
+  /// No description provided for @tagTashkeel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشكيل'**
+  String get tagTashkeel;
+
+  /// No description provided for @tagHesitation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تردد'**
+  String get tagHesitation;
+
+  /// No description provided for @gradeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدير (اللمسة تحفظ)'**
+  String get gradeLabel;
+
+  /// No description provided for @todayRecitations.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسميع اليوم'**
+  String get todayRecitations;
+
+  /// No description provided for @correctionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصحيح تسميع'**
+  String get correctionTitle;
+
+  /// No description provided for @editButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get editButton;
+
+  /// No description provided for @recitationSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ تسميع {name}، بانتظار المزامنة'**
+  String recitationSaved(String name);
+
+  /// No description provided for @mushafMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات المصحف لم تُنزَّل بعد. اتصل بالإنترنت ثم زامن.'**
+  String get mushafMissing;
+
+  /// No description provided for @planButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة الحفظ'**
+  String get planButton;
+
+  /// No description provided for @planTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة الحفظ'**
+  String get planTitle;
+
+  /// No description provided for @planDirection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتجاه'**
+  String get planDirection;
+
+  /// No description provided for @planForward.
+  ///
+  /// In ar, this message translates to:
+  /// **'من البقرة'**
+  String get planForward;
+
+  /// No description provided for @planBackward.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الناس'**
+  String get planBackward;
+
+  /// No description provided for @planStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'موضع البداية'**
+  String get planStart;
+
+  /// No description provided for @planDailyNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدار الحفظ اليومي'**
+  String get planDailyNew;
+
+  /// No description provided for @planUnitAyahs.
+  ///
+  /// In ar, this message translates to:
+  /// **'آيات'**
+  String get planUnitAyahs;
+
+  /// No description provided for @planUnitLines.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسطر'**
+  String get planUnitLines;
+
+  /// No description provided for @planUnitThumns.
+  ///
+  /// In ar, this message translates to:
+  /// **'أثمان'**
+  String get planUnitThumns;
+
+  /// No description provided for @planMinor.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة الصغرى (صفحات)'**
+  String get planMinor;
+
+  /// No description provided for @planMajor.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة الكبرى (أجزاء)'**
+  String get planMajor;
+
+  /// No description provided for @planSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت الخطة.'**
+  String get planSaved;
+
+  /// No description provided for @planOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ الخطة يحتاج اتصالاً بالإنترنت.'**
+  String get planOffline;
+
+  /// No description provided for @planFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر حفظ الخطة.'**
+  String get planFailed;
+
+  /// No description provided for @invalidValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيمة غير صحيحة'**
+  String get invalidValue;
 }
 
 class _AppLocalizationsDelegate

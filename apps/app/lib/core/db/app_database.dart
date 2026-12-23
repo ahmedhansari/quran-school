@@ -51,6 +51,7 @@ class PendingEventsException implements Exception {
 
 @DriftDatabase(tables: [
   LocalMetaEntries,
+  Halaqat,
   Students,
   Enrollments,
   Plans,
@@ -66,9 +67,9 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
-  /// Additive only: version 2 adds the offline tables and keeps version 1 data.
+  /// Additive only: 2 added the offline tables, 3 added halaqa names.
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onUpgrade: (m, from, to) async {
@@ -76,11 +77,18 @@ class AppDatabase extends _$AppDatabase {
             for (final table in _offlineTables) {
               await m.createTable(table);
             }
+          } else if (from < 3) {
+            await m.createTable(halaqat);
+          }
+          if (from >= 2 && from < 3) {
+            // Start the next pull from the beginning so names arrive.
+            await (delete(syncStateEntries)..where((t) => t.key.equals('cursor'))).go();
           }
         },
       );
 
   List<TableInfo<Table, Object?>> get _offlineTables => [
+        halaqat,
         students,
         enrollments,
         plans,

@@ -205,4 +205,10 @@ describe('GET /sync/pull (T212, T213)', () => {
     await pull(teacher1, B).expect(404);
     await http().get('/sync/pull').set(as(teacher1, A, '0.9.0')).expect(426);
   });
+
+  it('carries the halaqa names and the school mushaf the app needs offline', async () => {
+    const res = await pull(teacher1, A).expect(200);
+    expect(res.body.changes.halaqat).toEqual([{ id: H1, name: 'Halaqa 1', schedule: [] }]);
+    expect(res.body.changes.school).toEqual({ mushaf_edition_id: edition, mushaf_edition_code: 'qalun-libya' });
+  });
 });
