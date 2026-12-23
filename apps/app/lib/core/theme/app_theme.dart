@@ -43,6 +43,15 @@ ThemeData buildAppTheme() {
       foregroundColor: Colors.white,
       centerTitle: false,
     ),
+    // Every tab bar sits in the dark green app bar.
+    tabBarTheme: const TabBarThemeData(
+      labelColor: Colors.white,
+      unselectedLabelColor: AppColors.primaryLight,
+      indicatorColor: AppColors.sand,
+      dividerColor: Colors.transparent,
+      labelStyle: TextStyle(fontFamily: 'Cairo', fontSize: 16, fontWeight: FontWeight.w700),
+      unselectedLabelStyle: TextStyle(fontFamily: 'Cairo', fontSize: 16),
+    ),
     cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 0,
