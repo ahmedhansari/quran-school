@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quran_school_app/app.dart';
 import 'package:quran_school_app/core/theme/app_theme.dart';
 
+import '../../features/auth/fake_auth.dart';
+
 void main() {
   test('uses the approved brand palette', () {
     final theme = buildAppTheme();
@@ -37,7 +39,7 @@ void main() {
   });
 
   testWidgets('home shows the logo and Arabic name, right to left', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: QuranSchoolApp()));
+    await tester.pumpWidget(ProviderScope(overrides: Device().overrides(), child: const QuranSchoolApp()));
     await tester.pumpAndSettle();
     final name = find.text('المدرسة القرآنية');
     expect(name, findsOneWidget);

@@ -3,39 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:quran_school_app/core/api/update_required_screen.dart';
 import 'package:quran_school_app/core/api/update_required_state.dart';
+import 'package:quran_school_app/core/auth/session_controller.dart';
+import 'package:quran_school_app/features/auth/auth_gate.dart';
 import 'package:quran_school_app/core/theme/app_theme.dart';
 import 'package:quran_school_app/features/sync/sync_providers.dart';
 import 'package:quran_school_app/features/sync/sync_status_screen.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
+  // Signing out or locking sends every page back to the gate.
+  final refresh = ValueNotifier(0);
+  ref.listen(sessionProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
   return GoRouter(
     initialLocation: '/',
+    refreshListenable: refresh,
+    redirect: (context, state) => state.matchedLocation != '/' && ref.read(sessionProvider) is! Ready ? '/' : null,
     routes: [
-      GoRoute(
-        path: '/',
-        builder: (context, state) {
-          final l10n = AppLocalizations.of(context)!;
-          return Scaffold(
-            body: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset('assets/images/logo_app_mark.png', width: 144, height: 144),
-                  const SizedBox(height: 16),
-                  Text(l10n.appTitle, style: Theme.of(context).textTheme.headlineSmall),
-                  const SizedBox(height: 24),
-                  OutlinedButton.icon(
-                    onPressed: () => context.push('/sync'),
-                    icon: const Icon(Icons.sync),
-                    label: Text(l10n.syncTitle),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
+      GoRoute(path: '/', builder: (context, state) => const AuthGate()),
       GoRoute(path: '/sync', builder: (context, state) => const SyncStatusScreen()),
     ],
   );

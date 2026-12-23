@@ -2,6 +2,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/auth/session_controller.dart';
 import '../../core/db/database_providers.dart';
 import '../../core/sync/sync_api.dart';
 import '../../core/sync/sync_engine.dart';
@@ -41,7 +42,10 @@ final onlineProvider = StreamProvider<bool>((ref) async* {
 /// `null` until a school is signed in, and on web.
 final syncEngineProvider = FutureProvider<SyncEngine?>((ref) async {
   final schoolId = ref.watch(activeSchoolIdProvider);
-  if (schoolId == null) return null;
+  final session = ref.watch(sessionProvider);
+  // Only those who record may push and pull.
+  final role = session is Ready ? session.membership?.role : null;
+  if (schoolId == null || (role != 'teacher' && role != 'school_admin')) return null;
   final db = await ref.watch(localDatabaseProvider.future);
   if (db == null) return null;
   return SyncEngine(

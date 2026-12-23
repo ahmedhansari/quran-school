@@ -1,0 +1,66 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/auth/session_controller.dart';
+import '../../core/db/database_providers.dart';
+import '../../l10n/app_localizations.dart';
+import 'auth_widgets.dart';
+
+/// Landing page after sign in, until the role's own screens are built.
+class HomeScreen extends ConsumerWidget {
+  const HomeScreen({super.key, required this.session});
+  final Ready session;
+
+  Future<void> _signOut(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = ref.read(sessionProvider.notifier);
+    final pending = await controller.signOut();
+    if (pending == 0 || !context.mounted) return;
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.signOutConfirmTitle),
+        content: Text(l10n.signOutConfirmMessage(pending)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancelButton)),
+          TextButton(onPressed: () => Navigator.pop(context, true), child: Text(l10n.signOutAndDiscardButton)),
+        ],
+      ),
+    );
+    if (discard == true) await controller.signOut(discardPending: true);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final text = Theme.of(context).textTheme;
+    final role = session.membership?.role;
+    final appOnly = ref.watch(isWebProvider) && (role == 'teacher' || role == 'guardian');
+    final syncs = !ref.watch(isWebProvider) && (role == 'teacher' || role == 'school_admin');
+
+    return AuthScaffold(
+      children: [
+        if (appOnly) ...[
+          Text(l10n.webRedirectTitle, textAlign: TextAlign.center, style: text.headlineSmall),
+          Text(l10n.webRedirectMessage, textAlign: TextAlign.center),
+        ] else ...[
+          Text(session.profile.displayName, textAlign: TextAlign.center, style: text.headlineSmall),
+          if (session.membership != null) ...[
+            Text(session.membership!.schoolName, textAlign: TextAlign.center, style: text.titleMedium),
+            Text(roleName(l10n, session.membership!.role), textAlign: TextAlign.center),
+          ] else
+            Text(l10n.noSchoolMessage, textAlign: TextAlign.center),
+        ],
+        const SizedBox(height: 24),
+        if (syncs)
+          OutlinedButton.icon(
+            onPressed: () => context.push('/sync'),
+            icon: const Icon(Icons.sync),
+            label: Text(l10n.syncTitle),
+          ),
+        TextButton(onPressed: () => _signOut(context, ref), child: Text(l10n.signOutButton)),
+      ],
+    );
+  }
+}
