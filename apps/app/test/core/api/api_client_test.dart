@@ -244,6 +244,64 @@ void main() {
       expect(refreshCalls, 1);
     });
 
+    test('T215: two processes sharing the token store never present the same refresh token twice', () async {
+      // The app and the background sync are separate clients over the same secure storage.
+      final tokenStore = MemoryTokenStore(
+        initialTokens: const TokenPair(
+          accessToken: 'expired-access',
+          refreshToken: 'refresh-0',
+        ),
+      );
+      final presented = <String>[];
+      var generation = 0;
+      Dio client() {
+        final refreshDio = Dio(
+          BaseOptions(baseUrl: 'https://api.example.test/api/v1'),
+        );
+        refreshDio.httpClientAdapter = _FakeHttpClientAdapter((options) async {
+          presented.add((options.data as Map)['refresh_token'] as String);
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+          generation++;
+          return _jsonResponse({
+            'access_token': 'access-$generation',
+            'refresh_token': 'refresh-$generation',
+          }, 200);
+        });
+        final dio = createApiDio(
+          config: ApiConfig(
+            baseUrl: 'https://api.example.test/api/v1',
+            appVersion: '1.0.0',
+            deviceIdProvider: () async => 'device-uuid-1',
+            schoolIdProvider: () async => 'school-uuid-1',
+          ),
+          tokenStore: tokenStore,
+          refreshDio: refreshDio,
+          onUpdateRequired: (_) {},
+          onSessionExpired: () async {},
+        );
+        dio.httpClientAdapter = _FakeHttpClientAdapter((options) async {
+          if (options.headers['Authorization'] == 'Bearer expired-access') {
+            return _jsonResponse({
+              'error': {'code': 'UNAUTHENTICATED', 'message': 'Expired'},
+            }, 401);
+          }
+          return _jsonResponse({'path': options.path}, 200);
+        });
+        return dio;
+      }
+
+      final results = await Future.wait([
+        client().get<Map<String, dynamic>>('/students'),
+        client().get<Map<String, dynamic>>('/halaqat'),
+      ]);
+
+      expect(results.map((r) => r.statusCode), [200, 200]);
+      expect(presented, [
+        'refresh-0',
+      ], reason: 'the second process reuses the pair the first one stored');
+      expect(await tokenStore.readRefreshToken(), 'refresh-1');
+    });
+
     test('clears tokens and calls onSessionExpired when refresh fails',
         () async {
       final tokenStore = MemoryTokenStore(
