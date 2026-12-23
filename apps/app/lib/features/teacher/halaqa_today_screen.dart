@@ -8,6 +8,7 @@ import '../../core/sync/event_recorder.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../sync/sync_providers.dart';
+import 'attendance_screen.dart';
 import 'halaqa_repository.dart';
 import 'plan_screen.dart';
 import 'recitation_sheet.dart';
@@ -73,7 +74,20 @@ class HalaqaTodayScreen extends ConsumerWidget {
     final value = halaqa.value;
 
     return Scaffold(
-      appBar: AppBar(title: Text(value?.name ?? '')),
+      appBar: AppBar(
+        title: Text(value?.name ?? ''),
+        actions: [
+          IconButton(
+            key: const Key('open-attendance'),
+            tooltip: l10n.attendanceTitle,
+            icon: const Icon(Icons.how_to_reg),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => AttendanceScreen(halaqaId: halaqaId)),
+            ),
+          ),
+        ],
+      ),
       body: value == null
           ? const Center(child: CircularProgressIndicator())
           : value.students.isEmpty
@@ -90,7 +104,9 @@ class HalaqaTodayScreen extends ConsumerWidget {
                         ? l10n.mushafMissing
                         : last != null
                             ? l10n.recitedRange(mushaf.describe(last.range), last.grade)
-                            : student.plan == null
+                            : student.attendance == 'absent'
+                                ? l10n.attendanceAbsent
+                                : student.plan == null
                                 ? l10n.noPlan
                                 : next == null
                                     ? l10n.noSuggestion

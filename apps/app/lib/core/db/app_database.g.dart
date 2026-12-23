@@ -286,8 +286,20 @@ class $HalaqatTable extends Halaqat with TableInfo<$HalaqatTable, HalaqatData> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _scheduleMeta = const VerificationMeta(
+    'schedule',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, name];
+  late final GeneratedColumn<String> schedule = GeneratedColumn<String>(
+    'schedule',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name, schedule];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -313,6 +325,12 @@ class $HalaqatTable extends Halaqat with TableInfo<$HalaqatTable, HalaqatData> {
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
+    if (data.containsKey('schedule')) {
+      context.handle(
+        _scheduleMeta,
+        schedule.isAcceptableOrUnknown(data['schedule']!, _scheduleMeta),
+      );
+    }
     return context;
   }
 
@@ -330,6 +348,10 @@ class $HalaqatTable extends Halaqat with TableInfo<$HalaqatTable, HalaqatData> {
         DriftSqlType.string,
         data['${effectivePrefix}name'],
       )!,
+      schedule: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule'],
+      )!,
     );
   }
 
@@ -342,17 +364,29 @@ class $HalaqatTable extends Halaqat with TableInfo<$HalaqatTable, HalaqatData> {
 class HalaqatData extends DataClass implements Insertable<HalaqatData> {
   final String id;
   final String name;
-  const HalaqatData({required this.id, required this.name});
+
+  /// JSON: `[{day, slot, start_time}]`, the sessions of the week.
+  final String schedule;
+  const HalaqatData({
+    required this.id,
+    required this.name,
+    required this.schedule,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
     map['name'] = Variable<String>(name);
+    map['schedule'] = Variable<String>(schedule);
     return map;
   }
 
   HalaqatCompanion toCompanion(bool nullToAbsent) {
-    return HalaqatCompanion(id: Value(id), name: Value(name));
+    return HalaqatCompanion(
+      id: Value(id),
+      name: Value(name),
+      schedule: Value(schedule),
+    );
   }
 
   factory HalaqatData.fromJson(
@@ -363,6 +397,7 @@ class HalaqatData extends DataClass implements Insertable<HalaqatData> {
     return HalaqatData(
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
+      schedule: serializer.fromJson<String>(json['schedule']),
     );
   }
   @override
@@ -371,15 +406,21 @@ class HalaqatData extends DataClass implements Insertable<HalaqatData> {
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
+      'schedule': serializer.toJson<String>(schedule),
     };
   }
 
-  HalaqatData copyWith({String? id, String? name}) =>
-      HalaqatData(id: id ?? this.id, name: name ?? this.name);
+  HalaqatData copyWith({String? id, String? name, String? schedule}) =>
+      HalaqatData(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        schedule: schedule ?? this.schedule,
+      );
   HalaqatData copyWithCompanion(HalaqatCompanion data) {
     return HalaqatData(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
+      schedule: data.schedule.present ? data.schedule.value : this.schedule,
     );
   }
 
@@ -387,42 +428,51 @@ class HalaqatData extends DataClass implements Insertable<HalaqatData> {
   String toString() {
     return (StringBuffer('HalaqatData(')
           ..write('id: $id, ')
-          ..write('name: $name')
+          ..write('name: $name, ')
+          ..write('schedule: $schedule')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name);
+  int get hashCode => Object.hash(id, name, schedule);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is HalaqatData && other.id == this.id && other.name == this.name);
+      (other is HalaqatData &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.schedule == this.schedule);
 }
 
 class HalaqatCompanion extends UpdateCompanion<HalaqatData> {
   final Value<String> id;
   final Value<String> name;
+  final Value<String> schedule;
   final Value<int> rowid;
   const HalaqatCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
+    this.schedule = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   HalaqatCompanion.insert({
     required String id,
     required String name,
+    this.schedule = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name);
   static Insertable<HalaqatData> custom({
     Expression<String>? id,
     Expression<String>? name,
+    Expression<String>? schedule,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (name != null) 'name': name,
+      if (schedule != null) 'schedule': schedule,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -430,11 +480,13 @@ class HalaqatCompanion extends UpdateCompanion<HalaqatData> {
   HalaqatCompanion copyWith({
     Value<String>? id,
     Value<String>? name,
+    Value<String>? schedule,
     Value<int>? rowid,
   }) {
     return HalaqatCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
+      schedule: schedule ?? this.schedule,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -448,6 +500,9 @@ class HalaqatCompanion extends UpdateCompanion<HalaqatData> {
     if (name.present) {
       map['name'] = Variable<String>(name.value);
     }
+    if (schedule.present) {
+      map['schedule'] = Variable<String>(schedule.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -459,6 +514,7 @@ class HalaqatCompanion extends UpdateCompanion<HalaqatData> {
     return (StringBuffer('HalaqatCompanion(')
           ..write('id: $id, ')
           ..write('name: $name, ')
+          ..write('schedule: $schedule, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4507,11 +4563,13 @@ typedef $$LocalMetaEntriesTableProcessedTableManager =
 typedef $$HalaqatTableCreateCompanionBuilder = HalaqatCompanion Function({
   required String id,
   required String name,
+  Value<String> schedule,
   Value<int> rowid,
 });
 typedef $$HalaqatTableUpdateCompanionBuilder = HalaqatCompanion Function({
   Value<String> id,
   Value<String> name,
+  Value<String> schedule,
   Value<int> rowid,
 });
 
@@ -4531,6 +4589,11 @@ class $$HalaqatTableFilterComposer
 
   ColumnFilters<String> get name => $composableBuilder(
     column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get schedule => $composableBuilder(
+    column: $table.schedule,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4553,6 +4616,11 @@ class $$HalaqatTableOrderingComposer
     column: $table.name,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get schedule => $composableBuilder(
+    column: $table.schedule,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$HalaqatTableAnnotationComposer
@@ -4569,6 +4637,9 @@ class $$HalaqatTableAnnotationComposer
 
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get schedule =>
+      $composableBuilder(column: $table.schedule, builder: (column) => column);
 }
 
 class $$HalaqatTableTableManager
@@ -4600,16 +4671,30 @@ class $$HalaqatTableTableManager
               $$HalaqatTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$HalaqatTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> id = const Value.absent(),
-            Value<String> name = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => HalaqatCompanion(id: id, name: name, rowid: rowid),
-          createCompanionCallback: ({
-            required String id,
-            required String name,
-            Value<int> rowid = const Value.absent(),
-          }) => HalaqatCompanion.insert(id: id, name: name, rowid: rowid),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> schedule = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HalaqatCompanion(
+                id: id,
+                name: name,
+                schedule: schedule,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<String> schedule = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HalaqatCompanion.insert(
+                id: id,
+                name: name,
+                schedule: schedule,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/db/app_database.dart';
 import '../../core/db/database_providers.dart';
 import '../../core/progress/next_range.dart';
+import 'attendance_repository.dart';
 
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
@@ -22,11 +23,14 @@ class TodayRecitation {
 }
 
 class StudentToday {
-  const StudentToday({required this.id, required this.name, required this.plan, required this.today, required this.suggestions});
+  const StudentToday({required this.id, required this.name, required this.plan, required this.today, required this.suggestions, this.attendance});
   final String id;
   final String name;
   final Plan? plan;
   final List<TodayRecitation> today;
+
+  /// Status in the current session, `null` before the roll call.
+  final String? attendance;
 
   /// Suggested range per type; `null` when there is nothing to suggest.
   final Map<String, Range?> suggestions;
@@ -49,6 +53,7 @@ Stream<T> _watch<T>(AppDatabase db, Future<T> Function() read) => db.customSelec
       db.enrollments,
       db.plans,
       db.recitationEvents,
+      db.attendanceEvents,
       db.syncStateEntries,
     }).watch().asyncMap((_) => read());
 
@@ -79,14 +84,12 @@ final halaqaTodayProvider = StreamProvider.family<HalaqaToday, String>((ref, hal
     final now = clock();
     final halaqa = await (db.select(db.halaqat)..where((t) => t.id.equals(halaqaId))).getSingleOrNull();
     final date = now.toIso8601String().substring(0, 10);
-    final enrolled = [
-      for (final e in await (db.select(db.enrollments)..where((t) => t.halaqaId.equals(halaqaId))).get())
-        if (e.toDate == null || e.toDate!.substring(0, 10).compareTo(date) > 0) e.studentId,
-    ];
-    final students = await (db.select(db.students)
-          ..where((t) => t.id.isIn(enrolled))
-          ..orderBy([(t) => OrderingTerm.asc(t.fullName)]))
-        .get();
+    final students = await enrolledStudents(db, halaqaId, date);
+    final enrolled = [for (final s in students) s.id];
+    final slot = currentSlot(halaqa?.schedule ?? '[]', now);
+    final attendance = latestAttendance(await (db.select(db.attendanceEvents)
+          ..where((t) => t.halaqaId.equals(halaqaId) & t.sessionDate.equals(date)))
+        .get());
     final plans = {for (final p in await db.select(db.plans).get()) p.studentId: p};
     final events = await (db.select(db.recitationEvents)..where((t) => t.studentId.isIn(enrolled))).get();
 
@@ -96,13 +99,26 @@ final halaqaTodayProvider = StreamProvider.family<HalaqaToday, String>((ref, hal
       editionId: await db.syncValue('mushaf_edition_id'),
       students: [
         for (final s in students)
-          _student(s, plans[s.id], [for (final e in events) if (e.studentId == s.id) e], mushaf, now),
+          _student(s, plans[s.id], [for (final e in events) if (e.studentId == s.id) e], mushaf, now, attendance[(s.id, slot)]),
       ],
     );
   });
 });
 
-StudentToday _student(Student student, Plan? plan, List<RecitationEvent> rows, MushafData? mushaf, DateTime now) {
+/// The halaqa's students on [date], by name.
+Future<List<Student>> enrolledStudents(AppDatabase db, String halaqaId, String date) async {
+  final ids = [
+    for (final e in await (db.select(db.enrollments)..where((t) => t.halaqaId.equals(halaqaId))).get())
+      if (e.toDate == null || e.toDate!.substring(0, 10).compareTo(date) > 0) e.studentId,
+  ];
+  return (db.select(db.students)
+        ..where((t) => t.id.isIn(ids))
+        ..orderBy([(t) => OrderingTerm.asc(t.fullName)]))
+      .get();
+}
+
+StudentToday _student(
+    Student student, Plan? plan, List<RecitationEvent> rows, MushafData? mushaf, DateTime now, String? attendance) {
   final events = [
     for (final e in rows)
       RangeEvent(
@@ -145,6 +161,7 @@ StudentToday _student(Student student, Plan? plan, List<RecitationEvent> rows, M
     id: student.id,
     name: student.fullName,
     plan: plan,
+    attendance: attendance,
     today: [
       for (final e in effectiveEvents(events))
         if (isToday(e.recordedAt))

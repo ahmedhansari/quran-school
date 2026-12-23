@@ -178,9 +178,28 @@
   "planUnitLines": "أسطر",
   "planUnitThumns": "أثمان",
   "planMinor": "المراجعة الصغرى (صفحات)",
-  "planMajor": "المراجعة الكبرى (أجزاء)",
+  "planMajor": "المراجعة الكبرى (أحزاب)",
+  "planMajorInvalid": "من نصف حزب فأكثر، أو 0 لإيقافها",
   "planSaved": "حُفظت الخطة.",
   "planOffline": "حفظ الخطة يحتاج اتصالاً بالإنترنت.",
   "planFailed": "تعذر حفظ الخطة.",
-  "invalidValue": "قيمة غير صحيحة"
+  "invalidValue": "قيمة غير صحيحة",
+  "attendanceTitle": "الحضور",
+  "attendancePresent": "حاضر",
+  "attendanceAbsent": "غائب",
+  "attendanceLate": "متأخر",
+  "attendanceExcused": "مستأذن",
+  "attendanceSummary": "حاضر {present} · غائب {absent} · متأخر {late} · مستأذن {excused}",
+  "@attendanceSummary": {
+    "placeholders": {
+      "present": {"type": "int"},
+      "absent": {"type": "int"},
+      "late": {"type": "int"},
+      "excused": {"type": "int"}
+    }
+  },
+  "allPresent": "الكل حاضر",
+  "sessionFirst": "الأولى",
+  "sessionSecond": "الثانية",
+  "attendanceSaved": "حُفظ الحضور."
 }

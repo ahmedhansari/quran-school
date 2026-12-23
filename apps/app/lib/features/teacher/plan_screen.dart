@@ -11,6 +11,9 @@ import '../../l10n/app_localizations.dart';
 import 'halaqa_repository.dart';
 import 'range_editor.dart';
 
+const _thumnsPerHizb = 8;
+const _maxHizbs = 60;
+
 /// A student's memorisation plan. Saving needs a connection: the server owns it.
 class PlanScreen extends ConsumerStatefulWidget {
   const PlanScreen({super.key, required this.student, required this.mushaf});
@@ -37,8 +40,16 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   late final _amount = TextEditingController(
       text: '${(_plan?.dailyNewAyahs ?? _plan?.dailyNewThumns ?? _plan?.dailyNewLines ?? 5).toInt()}');
   late final _minor = TextEditingController(text: '${_plan?.minorReviewPages?.toInt() ?? 0}');
-  late final _major = TextEditingController(text: _trim(_plan?.majorReviewJuz ?? 0));
+  late final _major = TextEditingController(text: _trim(_majorHizbs(_plan)));
   bool _busy = false;
+
+  /// The teacher chooses the major review in hizbs, half a hizb at least. A plan
+  /// still measured in juz (two hizbs each) is rounded up to the next half.
+  static double _majorHizbs(Plan? plan) {
+    final thumns = plan?.majorReviewThumns;
+    final hizbs = thumns != null ? thumns / _thumnsPerHizb : (plan?.majorReviewJuz ?? 0) * 2;
+    return (hizbs * 2).ceil() / 2;
+  }
 
   static String _trim(double v) => v == v.roundToDouble() ? '${v.toInt()}' : '$v';
 
@@ -57,9 +68,8 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final navigator = Navigator.of(context);
     setState(() => _busy = true);
     final amount = int.parse(_amount.text);
-    final major = double.parse(_major.text);
-    // Thumn-based major review is kept unless the juz amount was changed here.
-    final majorThumns = major == (_plan?.majorReviewJuz ?? 0) ? _plan?.majorReviewThumns?.toInt() : null;
+    final hizbs = double.parse(_major.text);
+    final majorThumns = hizbs == 0 ? null : (hizbs * _thumnsPerHizb).round();
     final body = {
       'direction': _backward ? 'backward' : 'forward',
       'start_surah': _surah,
@@ -68,7 +78,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       'daily_new_lines': _unit == 'lines' ? amount : null,
       'daily_new_thumns': _unit == 'thumns' ? amount : null,
       'minor_review_pages': int.parse(_minor.text),
-      'major_review_juz': major,
+      'major_review_juz': 0,
       'major_review_thumns': majorThumns,
     };
     try {
@@ -83,7 +93,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             dailyNewLines: Value(_unit == 'lines' ? amount.toDouble() : null),
             dailyNewThumns: Value(_unit == 'thumns' ? amount.toDouble() : null),
             minorReviewPages: Value(double.parse(_minor.text)),
-            majorReviewJuz: Value(major),
+            majorReviewJuz: const Value(0),
             majorReviewThumns: Value(majorThumns?.toDouble()),
           ));
       messenger.showSnackBar(SnackBar(content: Text(l10n.planSaved)));
@@ -98,15 +108,15 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    Widget number(String key, TextEditingController controller, String label, num min, num max, {bool decimal = false}) => Padding(
+    Widget number(String key, TextEditingController controller, String label, int min, int max) => Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: TextFormField(
             key: Key(key),
             controller: controller,
-            keyboardType: TextInputType.numberWithOptions(decimal: decimal),
+            keyboardType: TextInputType.number,
             decoration: InputDecoration(labelText: label),
             validator: (v) {
-              final n = decimal ? double.tryParse(v ?? '') : int.tryParse(v ?? '');
+              final n = int.tryParse(v ?? '');
               return n == null || n < min || n > max ? l10n.invalidValue : null;
             },
           ),
@@ -151,7 +161,20 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             const SizedBox(height: 8),
             number('plan-amount', _amount, l10n.planDailyNew, 1, maxAmount),
             number('plan-minor', _minor, l10n.planMinor, 0, 604),
-            number('plan-major', _major, l10n.planMajor, 0, 30, decimal: true),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: TextFormField(
+                key: const Key('plan-major'),
+                controller: _major,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(labelText: l10n.planMajor),
+                validator: (v) {
+                  final n = double.tryParse(v ?? '');
+                  final valid = n != null && n >= 0 && n <= _maxHizbs && n * 2 == (n * 2).roundToDouble();
+                  return valid ? null : l10n.planMajorInvalid;
+                },
+              ),
+            ),
             FilledButton(onPressed: _busy ? null : _save, child: Text(l10n.saveButton)),
           ],
         ),

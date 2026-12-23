@@ -143,13 +143,14 @@ void main() {
     PullPage withSchool() => PullPage(
           students: const [], enrollments: const [], plans: const [], recitationEvents: const [], attendanceEvents: const [],
           featureFlags: const {}, removedHalaqaIds: const [], nextSince: 'c', hasMore: false,
-          halaqat: const [{'id': 'h1', 'name': 'حلقة الفجر', 'schedule': <Object?>[]}],
+          halaqat: const [{'id': 'h1', 'name': 'حلقة الفجر', 'schedule': <Object?>[{'day': 3, 'slot': 1, 'start_time': '07:00'}]}],
           school: const {'mushaf_edition_id': 'ed-1', 'mushaf_edition_code': 'qalun-libya'},
         );
     server.pages.addAll([withSchool(), withSchool()]);
     await engine().sync();
     await engine().sync();
     expect((await db.select(db.halaqat).get()).single.name, 'حلقة الفجر');
+    expect((await db.select(db.halaqat).get()).single.schedule, '[{"day":3,"slot":1,"start_time":"07:00"}]');
     expect(await db.syncValue('mushaf_edition_id'), 'ed-1');
     expect(await db.syncValue('mushaf_bundle'), '{"code":"qalun-libya"}');
     expect(server.bundleRequests, ['qalun-libya']);

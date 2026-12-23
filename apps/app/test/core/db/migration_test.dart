@@ -45,4 +45,21 @@ void main() {
     expect(await upgraded.syncValue('cursor'), isNull, reason: 'pull again so halaqa names arrive');
     expect(await upgraded.select(upgraded.halaqat).get(), isEmpty);
   });
+
+  test('upgrading version 3 adds the halaqa schedule and keeps the cursor', () async {
+    final dir = await Directory.systemTemp.createTemp('qs_migration3');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/app.db');
+    final old = AppDatabase(NativeDatabase(file));
+    await old.into(old.halaqat).insert(HalaqatCompanion.insert(id: 'h-1', name: 'الفجر'));
+    await old.setSyncValue('cursor', 'kept');
+    await old.customStatement('ALTER TABLE halaqat DROP COLUMN schedule');
+    await old.customStatement('PRAGMA user_version = 3');
+    await old.close();
+
+    final upgraded = AppDatabase(NativeDatabase(file));
+    addTearDown(upgraded.close);
+    expect((await upgraded.select(upgraded.halaqat).get()).single.schedule, '[]');
+    expect(await upgraded.syncValue('cursor'), 'kept');
+  });
 }

@@ -836,8 +836,14 @@ abstract class AppLocalizations {
   /// No description provided for @planMajor.
   ///
   /// In ar, this message translates to:
-  /// **'المراجعة الكبرى (أجزاء)'**
+  /// **'المراجعة الكبرى (أحزاب)'**
   String get planMajor;
+
+  /// No description provided for @planMajorInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'من نصف حزب فأكثر، أو 0 لإيقافها'**
+  String get planMajorInvalid;
 
   /// No description provided for @planSaved.
   ///
@@ -862,6 +868,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'قيمة غير صحيحة'**
   String get invalidValue;
+
+  /// No description provided for @attendanceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحضور'**
+  String get attendanceTitle;
+
+  /// No description provided for @attendancePresent.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاضر'**
+  String get attendancePresent;
+
+  /// No description provided for @attendanceAbsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'غائب'**
+  String get attendanceAbsent;
+
+  /// No description provided for @attendanceLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'متأخر'**
+  String get attendanceLate;
+
+  /// No description provided for @attendanceExcused.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستأذن'**
+  String get attendanceExcused;
+
+  /// No description provided for @attendanceSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاضر {present} · غائب {absent} · متأخر {late} · مستأذن {excused}'**
+  String attendanceSummary(int present, int absent, int late, int excused);
+
+  /// No description provided for @allPresent.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل حاضر'**
+  String get allPresent;
+
+  /// No description provided for @sessionFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأولى'**
+  String get sessionFirst;
+
+  /// No description provided for @sessionSecond.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثانية'**
+  String get sessionSecond;
+
+  /// No description provided for @attendanceSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ الحضور.'**
+  String get attendanceSaved;
 }
 
 class _AppLocalizationsDelegate
