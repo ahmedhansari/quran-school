@@ -304,6 +304,8 @@ model School {
   weekly_summary_time DateTime    @default(dbgenerated("'18:00'::time")) @db.Time
   riwayah_locked_at DateTime?     @db.Timestamptz
   hijri_adjust_days Int           @default(0) @db.SmallInt
+  exam_unit_juz     Int           @default(1) @db.SmallInt
+  exam_pass_mark    Int           @default(70) @db.SmallInt
   organization      Organization? @relation(fields: [organization_id], references: [id])
   mushaf_edition    MushafEdition @relation(fields: [mushaf_edition_id], references: [id])
   @@map("schools")
@@ -622,3 +624,41 @@ model GuardianNotificationPref {
   @@map("guardian_notification_prefs")
 }
 
+
+// ───────────── exams (spec 003, module 1). exam_results is append-only like the other event tables. ─────────────
+model ExamAssignment {
+  id                     String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id              String   @db.Uuid
+  student_id             String   @db.Uuid
+  examiner_membership_id String   @db.Uuid
+  unit_juz               Int      @db.SmallInt
+  scheduled_for          DateTime? @db.Date
+  status                 String   @default("assigned")
+  created_by             String   @db.Uuid
+  created_at             DateTime @default(now()) @db.Timestamptz
+  @@index([school_id, student_id])
+  @@index([school_id, examiner_membership_id])
+  @@map("exam_assignments")
+}
+
+model ExamResult {
+  id                     String   @id @db.Uuid
+  school_id              String   @db.Uuid
+  student_id             String   @db.Uuid
+  assignment_id          String?  @db.Uuid
+  examiner_membership_id String   @db.Uuid
+  corrects_result_id     String?  @db.Uuid
+  from_surah             Int      @db.SmallInt
+  from_ayah              Int      @db.SmallInt
+  to_surah               Int      @db.SmallInt
+  to_ayah                Int      @db.SmallInt
+  score                  Int      @db.SmallInt
+  outcome                String
+  note                   String?
+  recorded_at            DateTime @db.Timestamptz
+  received_at            DateTime @default(now()) @db.Timestamptz
+  device_id              String
+  app_version            String
+  @@index([school_id, student_id, recorded_at])
+  @@map("exam_results")
+}

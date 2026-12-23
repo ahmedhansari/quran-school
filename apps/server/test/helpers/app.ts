@@ -23,6 +23,7 @@ import { PlatformModule } from '../../src/modules/platform/platform.module.js';
 import { GuardianModule } from '../../src/modules/guardian/guardian.module.js';
 import { NotificationsModule } from '../../src/modules/notifications/notifications.module.js';
 import { SyncModule } from '../../src/modules/sync/sync.module.js';
+import { ExamsModule } from '../../src/modules/exams/exams.module.js';
 import { configureApp } from '../../src/app.setup.js';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { CommonModule } from '../../src/common/common.module.js';
@@ -30,7 +31,7 @@ import { PrismaModule } from '../../src/common/prisma/prisma.module.js';
 
 export async function createApp(): Promise<INestApplication> {
   const mod = await Test.createTestingModule({
-    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, SyncModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, PlatformModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
+    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, SyncModule, ExamsModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, PlatformModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
   }).compile();
   const app = mod.createNestApplication<NestExpressApplication>();
   configureApp(app);
@@ -84,7 +85,7 @@ export async function cleanup(admin: pg.Pool, ids: { users?: string[]; schools?:
   await admin.query(`DELETE FROM refresh_tokens WHERE user_id = ANY($1)`, [users]);
   await admin.query(`DELETE FROM login_attempts WHERE phone IN (SELECT phone FROM users WHERE id = ANY($1))`, [users]);
   await admin.query(`DELETE FROM audit_log WHERE actor_user_id = ANY($1)`, [users]);
-  for (const t of ['recitation_events', 'attendance_events', 'memorization_plans', 'student_progress', 'daily_school_stats', 'sync_cursors', 'guardian_notification_prefs', 'imports', 'exports', 'access_grants', 'enrollments', 'halaqa_teachers', 'notifications', 'sync_daily_stats', 'sections', 'guardian_links', 'link_codes', 'setup_codes', 'feature_flags', 'memberships', 'students']) {
+  for (const t of ['exam_results', 'exam_assignments', 'recitation_events', 'attendance_events', 'memorization_plans', 'student_progress', 'daily_school_stats', 'sync_cursors', 'guardian_notification_prefs', 'imports', 'exports', 'access_grants', 'enrollments', 'halaqa_teachers', 'notifications', 'sync_daily_stats', 'sections', 'guardian_links', 'link_codes', 'setup_codes', 'feature_flags', 'memberships', 'students']) {
     await admin.query(`DELETE FROM ${t} WHERE school_id = ANY($1)`, [schools]);
   }
   await admin.query(`DELETE FROM audit_log WHERE school_id = ANY($1)`, [schools]);
