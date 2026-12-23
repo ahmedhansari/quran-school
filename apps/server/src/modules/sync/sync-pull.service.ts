@@ -66,6 +66,16 @@ export class SyncPullService {
         .map((p) => ({ ...p, major_review_juz: Number(p.major_review_juz) }));
       const flags = Object.fromEntries((await tx.featureFlag.findMany({ orderBy: { feature: 'asc' } })).map((f) => [f.feature, f.enabled]));
 
+      const halaqat = await tx.halaqa.findMany({
+        where: { id: { in: scope } },
+        select: { id: true, name: true, schedule: true },
+        orderBy: [{ name: 'asc' }, { id: 'asc' }],
+      });
+      const { mushaf_edition } = await tx.school.findFirstOrThrow({
+        where: { id: schoolId },
+        select: { mushaf_edition: { select: { id: true, code: true } } },
+      });
+
       const recitations = await tx.$queryRaw<(Ev & Record<string, unknown>)[]>`
         SELECT id::text, student_id::text, halaqa_id::text, teacher_membership_id::text, type::text, corrects_event_id::text,
                mushaf_edition_id::text, session_slot, from_surah, from_ayah, to_surah, to_ayah, grade, error_tags, note,
@@ -94,7 +104,8 @@ export class SyncPullService {
       }
       return {
         changes: {
-          students, enrollments, plans,
+          students, enrollments, plans, halaqat,
+          school: { mushaf_edition_id: mushaf_edition.id, mushaf_edition_code: mushaf_edition.code },
           recitation_events: page.filter((x) => x.t === 'r').map((x) => x.e),
           attendance_events: page.filter((x) => x.t === 'a').map((x) => x.e),
           feature_flags: flags,

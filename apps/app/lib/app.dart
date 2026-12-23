@@ -5,6 +5,7 @@ import 'package:quran_school_app/core/api/update_required_screen.dart';
 import 'package:quran_school_app/core/api/update_required_state.dart';
 import 'package:quran_school_app/core/auth/session_controller.dart';
 import 'package:quran_school_app/features/auth/auth_gate.dart';
+import 'package:quran_school_app/features/teacher/halaqa_today_screen.dart';
 import 'package:quran_school_app/core/theme/app_theme.dart';
 import 'package:quran_school_app/features/sync/sync_providers.dart';
 import 'package:quran_school_app/features/sync/sync_status_screen.dart';
@@ -22,6 +23,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/', builder: (context, state) => const AuthGate()),
       GoRoute(path: '/sync', builder: (context, state) => const SyncStatusScreen()),
+      GoRoute(path: '/halaqa/:id', builder: (context, state) => HalaqaTodayScreen(halaqaId: state.pathParameters['id']!)),
     ],
   );
 });

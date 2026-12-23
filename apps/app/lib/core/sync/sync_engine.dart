@@ -49,6 +49,7 @@ class SyncEngine {
       final deviceId = await db.deviceId();
       await _push(deviceId, report);
       await _pull(deviceId, report);
+      await _fetchMushaf();
       await db.setSyncValue('last_sync_at', _clock().toUtc().toIso8601String());
     } on SyncNetworkException {
       report.error = SyncError.offline;
@@ -114,6 +115,17 @@ class SyncEngine {
     }
   }
 
+  /// Public reference data, downloaded once per edition.
+  Future<void> _fetchMushaf() async {
+    final code = await db.syncValue('mushaf_code');
+    if (code == null || await db.syncValue('mushaf_bundle_code') == code) return;
+    final bundle = await api.mushafBundle(code);
+    await db.transaction(() async {
+      await db.setSyncValue('mushaf_bundle', bundle);
+      await db.setSyncValue('mushaf_bundle_code', code);
+    });
+  }
+
   Future<Set<String>> _heldHalaqaIds() async =>
       (jsonDecode(await db.syncValue('halaqa_ids') ?? '[]') as List).cast<String>().toSet();
 
@@ -125,6 +137,7 @@ class SyncEngine {
           ..removeAll(removed);
 
         // Roster, plans and flags arrive whole, so they replace what was there.
+        await db.delete(db.halaqat).go();
         await db.delete(db.students).go();
         await db.delete(db.enrollments).go();
         await db.delete(db.plans).go();
@@ -135,6 +148,10 @@ class SyncEngine {
         }
 
         await db.batch((batch) {
+          batch.insertAll(db.halaqat, [
+            for (final h in page.halaqat)
+              HalaqatCompanion.insert(id: h['id'] as String, name: h['name'] as String),
+          ]);
           batch.insertAll(db.students, [
             for (final s in page.students)
               StudentsCompanion.insert(
@@ -222,6 +239,10 @@ class SyncEngine {
           );
         });
 
+        if (page.school case final school?) {
+          await db.setSyncValue('mushaf_edition_id', school['mushaf_edition_id'] as String);
+          await db.setSyncValue('mushaf_code', school['mushaf_edition_code'] as String);
+        }
         await db.setSyncValue('halaqa_ids', jsonEncode([...held]..sort()));
         await db.setSyncValue('cursor', page.nextSince);
       });

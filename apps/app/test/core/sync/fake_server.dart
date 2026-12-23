@@ -40,6 +40,14 @@ class FakeServer implements SyncApi {
     return results;
   }
 
+  final List<String> bundleRequests = [];
+
+  @override
+  Future<String> mushafBundle(String code) async {
+    bundleRequests.add(code);
+    return '{"code":"$code"}';
+  }
+
   @override
   Future<PullPage> pull({String? since, required List<String> halaqaIds, required String deviceId}) async {
     pulls.add((since: since, halaqaIds: halaqaIds));

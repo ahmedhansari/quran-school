@@ -31,6 +31,8 @@ class PullPage {
     required this.removedHalaqaIds,
     required this.nextSince,
     required this.hasMore,
+    this.halaqat = const [],
+    this.school,
   });
 
   const PullPage.empty({required this.nextSince})
@@ -41,6 +43,8 @@ class PullPage {
         attendanceEvents = const [],
         featureFlags = const {},
         removedHalaqaIds = const [],
+        halaqat = const [],
+        school = null,
         hasMore = false;
 
   factory PullPage.fromJson(Map<String, Object?> json) {
@@ -49,6 +53,8 @@ class PullPage {
     return PullPage(
       students: rows('students'),
       enrollments: rows('enrollments'),
+      halaqat: rows('halaqat'),
+      school: (changes['school'] as Map?)?.cast<String, Object?>(),
       plans: rows('plans'),
       recitationEvents: rows('recitation_events'),
       attendanceEvents: rows('attendance_events'),
@@ -60,6 +66,8 @@ class PullPage {
   }
 
   final List<Row> students;
+  final List<Row> halaqat;
+  final Row? school;
   final List<Row> enrollments;
   final List<Row> plans;
   final List<Row> recitationEvents;
@@ -74,6 +82,9 @@ abstract interface class SyncApi {
   Future<List<PushResult>> push({required String deviceId, required String appVersion, required List<Row> events});
 
   Future<PullPage> pull({String? since, required List<String> halaqaIds, required String deviceId});
+
+  /// The mushaf page tables of [code], as JSON text.
+  Future<String> mushafBundle(String code);
 }
 
 /// `/sync/push` and `/sync/pull` over the app's configured [Dio] client.
@@ -109,6 +120,12 @@ class HttpSyncApi implements SyncApi {
           },
         );
         return PullPage.fromJson(response.data!);
+      });
+
+  @override
+  Future<String> mushafBundle(String code) => _call(() async {
+        final response = await dio.get<String>('/mushaf/editions/$code/bundle', options: Options(responseType: ResponseType.plain));
+        return response.data!;
       });
 
   Future<T> _call<T>(Future<T> Function() request) async {

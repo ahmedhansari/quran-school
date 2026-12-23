@@ -95,5 +95,92 @@
     }
   },
   "signOutAndDiscardButton": "امسح وسجّل الخروج",
-  "cancelButton": "إلغاء"
+  "cancelButton": "إلغاء",
+  "myHalaqatTitle": "حلقاتي",
+  "noHalaqat": "لا توجد حلقات على هذا الجهاز بعد. اتصل بالإنترنت ثم زامن.",
+  "noStudents": "لا يوجد طلاب في هذه الحلقة.",
+  "suggestedRange": "المقترح: {range}",
+  "@suggestedRange": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "recitedRange": "سُمّع: {range} · التقدير {grade}",
+  "@recitedRange": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "int"
+      }
+    }
+  },
+  "noPlan": "لا توجد خطة",
+  "noSuggestion": "حدد النطاق",
+  "typeNew": "حفظ جديد",
+  "typeMinor": "مراجعة صغرى",
+  "typeMajor": "مراجعة كبرى",
+  "editRange": "تعديل النطاق",
+  "fromLabel": "من",
+  "toLabel": "إلى",
+  "surahLabel": "السورة",
+  "ayahLabel": "الآية",
+  "invalidRange": "النطاق غير صحيح",
+  "confirmButton": "تأكيد",
+  "pageNumber": "صفحة {page}",
+  "@pageNumber": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "pageSpan": "الصفحات {first}–{last}",
+  "@pageSpan": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "errorTagsLabel": "وسوم الأخطاء (اختياري)",
+  "tagHifz": "حفظ",
+  "tagTajweed": "تجويد",
+  "tagTashkeel": "تشكيل",
+  "tagHesitation": "تردد",
+  "gradeLabel": "التقدير (اللمسة تحفظ)",
+  "todayRecitations": "تسميع اليوم",
+  "correctionTitle": "تصحيح تسميع",
+  "editButton": "تعديل",
+  "recitationSaved": "حُفظ تسميع {name}، بانتظار المزامنة",
+  "@recitationSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mushafMissing": "بيانات المصحف لم تُنزَّل بعد. اتصل بالإنترنت ثم زامن.",
+  "planButton": "خطة الحفظ",
+  "planTitle": "خطة الحفظ",
+  "planDirection": "الاتجاه",
+  "planForward": "من البقرة",
+  "planBackward": "من الناس",
+  "planStart": "موضع البداية",
+  "planDailyNew": "مقدار الحفظ اليومي",
+  "planUnitAyahs": "آيات",
+  "planUnitLines": "أسطر",
+  "planUnitThumns": "أثمان",
+  "planMinor": "المراجعة الصغرى (صفحات)",
+  "planMajor": "المراجعة الكبرى (أجزاء)",
+  "planSaved": "حُفظت الخطة.",
+  "planOffline": "حفظ الخطة يحتاج اتصالاً بالإنترنت.",
+  "planFailed": "تعذر حفظ الخطة.",
+  "invalidValue": "قيمة غير صحيحة"
 }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/auth/session_controller.dart';
 import '../../core/db/database_providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../teacher/halaqa_repository.dart';
 import 'auth_widgets.dart';
 
 /// Landing page after sign in, until the role's own screens are built.
@@ -53,6 +54,7 @@ class HomeScreen extends ConsumerWidget {
             Text(l10n.noSchoolMessage, textAlign: TextAlign.center),
         ],
         const SizedBox(height: 24),
+        if (syncs) const _Halaqat(),
         if (syncs)
           OutlinedButton.icon(
             onPressed: () => context.push('/sync'),
@@ -60,6 +62,33 @@ class HomeScreen extends ConsumerWidget {
             label: Text(l10n.syncTitle),
           ),
         TextButton(onPressed: () => _signOut(context, ref), child: Text(l10n.signOutButton)),
+      ],
+    );
+  }
+}
+
+class _Halaqat extends ConsumerWidget {
+  const _Halaqat();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final halaqat = ref.watch(halaqatProvider).value;
+    if (halaqat == null) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.myHalaqatTitle, style: Theme.of(context).textTheme.titleMedium),
+        if (halaqat.isEmpty) Text(l10n.noHalaqat),
+        for (final h in halaqat)
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.groups_outlined),
+              title: Text(h.name),
+              onTap: () => context.push('/halaqa/${h.id}'),
+            ),
+          ),
+        const SizedBox(height: 12),
       ],
     );
   }

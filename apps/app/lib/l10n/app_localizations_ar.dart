@@ -283,4 +283,154 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cancelButton => 'إلغاء';
+
+  @override
+  String get myHalaqatTitle => 'حلقاتي';
+
+  @override
+  String get noHalaqat =>
+      'لا توجد حلقات على هذا الجهاز بعد. اتصل بالإنترنت ثم زامن.';
+
+  @override
+  String get noStudents => 'لا يوجد طلاب في هذه الحلقة.';
+
+  @override
+  String suggestedRange(String range) {
+    return 'المقترح: $range';
+  }
+
+  @override
+  String recitedRange(String range, int grade) {
+    return 'سُمّع: $range · التقدير $grade';
+  }
+
+  @override
+  String get noPlan => 'لا توجد خطة';
+
+  @override
+  String get noSuggestion => 'حدد النطاق';
+
+  @override
+  String get typeNew => 'حفظ جديد';
+
+  @override
+  String get typeMinor => 'مراجعة صغرى';
+
+  @override
+  String get typeMajor => 'مراجعة كبرى';
+
+  @override
+  String get editRange => 'تعديل النطاق';
+
+  @override
+  String get fromLabel => 'من';
+
+  @override
+  String get toLabel => 'إلى';
+
+  @override
+  String get surahLabel => 'السورة';
+
+  @override
+  String get ayahLabel => 'الآية';
+
+  @override
+  String get invalidRange => 'النطاق غير صحيح';
+
+  @override
+  String get confirmButton => 'تأكيد';
+
+  @override
+  String pageNumber(int page) {
+    return 'صفحة $page';
+  }
+
+  @override
+  String pageSpan(int first, int last) {
+    return 'الصفحات $first–$last';
+  }
+
+  @override
+  String get errorTagsLabel => 'وسوم الأخطاء (اختياري)';
+
+  @override
+  String get tagHifz => 'حفظ';
+
+  @override
+  String get tagTajweed => 'تجويد';
+
+  @override
+  String get tagTashkeel => 'تشكيل';
+
+  @override
+  String get tagHesitation => 'تردد';
+
+  @override
+  String get gradeLabel => 'التقدير (اللمسة تحفظ)';
+
+  @override
+  String get todayRecitations => 'تسميع اليوم';
+
+  @override
+  String get correctionTitle => 'تصحيح تسميع';
+
+  @override
+  String get editButton => 'تعديل';
+
+  @override
+  String recitationSaved(String name) {
+    return 'حُفظ تسميع $name، بانتظار المزامنة';
+  }
+
+  @override
+  String get mushafMissing =>
+      'بيانات المصحف لم تُنزَّل بعد. اتصل بالإنترنت ثم زامن.';
+
+  @override
+  String get planButton => 'خطة الحفظ';
+
+  @override
+  String get planTitle => 'خطة الحفظ';
+
+  @override
+  String get planDirection => 'الاتجاه';
+
+  @override
+  String get planForward => 'من البقرة';
+
+  @override
+  String get planBackward => 'من الناس';
+
+  @override
+  String get planStart => 'موضع البداية';
+
+  @override
+  String get planDailyNew => 'مقدار الحفظ اليومي';
+
+  @override
+  String get planUnitAyahs => 'آيات';
+
+  @override
+  String get planUnitLines => 'أسطر';
+
+  @override
+  String get planUnitThumns => 'أثمان';
+
+  @override
+  String get planMinor => 'المراجعة الصغرى (صفحات)';
+
+  @override
+  String get planMajor => 'المراجعة الكبرى (أجزاء)';
+
+  @override
+  String get planSaved => 'حُفظت الخطة.';
+
+  @override
+  String get planOffline => 'حفظ الخطة يحتاج اتصالاً بالإنترنت.';
+
+  @override
+  String get planFailed => 'تعذر حفظ الخطة.';
+
+  @override
+  String get invalidValue => 'قيمة غير صحيحة';
 }
