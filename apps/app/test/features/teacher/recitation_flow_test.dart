@@ -22,21 +22,23 @@ void main() {
     tester.view.physicalSize = const Size(400, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        localDatabaseProvider.overrideWith((ref) => db),
-        syncNowProvider.overrideWithValue(null),
-        clockProvider.overrideWithValue(() => now),
-        if (api != null) apiClientProvider.overrideWithValue(api),
-      ],
-      child: MaterialApp(
-        theme: buildAppTheme(),
-        locale: const Locale('ar'),
-        supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        home: const HalaqaTodayScreen(halaqaId: 'h-1'),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          localDatabaseProvider.overrideWith((ref) => db),
+          syncNowProvider.overrideWithValue(null),
+          clockProvider.overrideWithValue(() => now),
+          if (api != null) apiClientProvider.overrideWithValue(api),
+        ],
+        child: MaterialApp(
+          theme: buildAppTheme(),
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: const HalaqaTodayScreen(halaqaId: 'h-1'),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
   }
 
@@ -47,8 +49,9 @@ void main() {
   }
 
   Future<List<Map<String, Object?>>> queued() async => [
-        for (final row in await db.select(db.outbox).get()) ((jsonDecode(row.payload) as Map)['data'] as Map).cast<String, Object?>(),
-      ];
+    for (final row in await db.select(db.outbox).get())
+      ((jsonDecode(row.payload) as Map)['data'] as Map).cast<String, Object?>(),
+  ];
 
   setUp(() async {
     now = DateTime(2026, 12, 23, 6);
@@ -62,10 +65,15 @@ void main() {
     expect(find.text('حلقة الفجر'), findsOneWidget);
     expect(find.text('المقترح: البقرة 1–5'), findsOneWidget);
     expect(find.text('لا توجد خطة'), findsOneWidget);
-    expect(Directionality.of(tester.element(find.text('أحمد'))), TextDirection.rtl);
+    expect(
+      Directionality.of(tester.element(find.text('أحمد'))),
+      TextDirection.rtl,
+    );
   });
 
-  testWidgets('T228: the default path records a recitation in at most 3 taps', (tester) async {
+  testWidgets('T228: the default path records a recitation in at most 3 taps', (
+    tester,
+  ) async {
     await open(tester);
     var taps = 0;
     await tap(tester, find.text('أحمد'));
@@ -78,8 +86,20 @@ void main() {
     expect(saved, containsPair('type', 'new'));
     expect(saved, containsPair('grade', 4));
     expect(saved, containsPair('mushaf_edition_id', 'ed-1'));
-    expect([saved['from_surah'], saved['from_ayah'], saved['to_surah'], saved['to_ayah']], [2, 1, 2, 5]);
-    expect(find.byKey(const Key('grade-4')), findsNothing, reason: 'the sheet closed');
+    expect(
+      [
+        saved['from_surah'],
+        saved['from_ayah'],
+        saved['to_surah'],
+        saved['to_ayah'],
+      ],
+      [2, 1, 2, 5],
+    );
+    expect(
+      find.byKey(const Key('grade-4')),
+      findsNothing,
+      reason: 'the sheet closed',
+    );
     expect(find.textContaining('حُفظ تسميع أحمد'), findsOneWidget);
     expect(find.text('سُمّع: البقرة 1–5 · التقدير 4'), findsOneWidget);
   });
@@ -92,18 +112,23 @@ void main() {
     expect((await queued()).single['error_tags'], ['tajweed']);
   });
 
-  testWidgets('a low grade repeats the same range the next day; a good one moves on', (tester) async {
-    await open(tester);
-    await tap(tester, find.text('أحمد'));
-    await tap(tester, find.byKey(const Key('grade-2')));
-    now = DateTime(2026, 12, 24, 6);
-    await open(tester);
-    await tester.pumpWidget(const SizedBox());
-    await open(tester);
-    expect(find.text('المقترح: البقرة 1–5'), findsOneWidget);
-  });
+  testWidgets(
+    'a low grade repeats the same range the next day; a good one moves on',
+    (tester) async {
+      await open(tester);
+      await tap(tester, find.text('أحمد'));
+      await tap(tester, find.byKey(const Key('grade-2')));
+      now = DateTime(2026, 12, 24, 6);
+      await open(tester);
+      await tester.pumpWidget(const SizedBox());
+      await open(tester);
+      expect(find.text('المقترح: البقرة 1–5'), findsOneWidget);
+    },
+  );
 
-  testWidgets('a mistake is fixed by a correction event; the original stays', (tester) async {
+  testWidgets('a mistake is fixed by a correction event; the original stays', (
+    tester,
+  ) async {
     await open(tester);
     await tap(tester, find.text('أحمد'));
     await tap(tester, find.byKey(const Key('grade-2')));
@@ -119,10 +144,15 @@ void main() {
     expect(find.text('سُمّع: البقرة 1–5 · التقدير 5'), findsOneWidget);
   });
 
-  testWidgets('without a plan the teacher picks the range before grading', (tester) async {
+  testWidgets('without a plan the teacher picks the range before grading', (
+    tester,
+  ) async {
     await open(tester);
     await tap(tester, find.text('سالم'));
-    expect(tester.widget<OutlinedButton>(find.byKey(const Key('grade-4'))).onPressed, isNull);
+    expect(
+      tester.widget<OutlinedButton>(find.byKey(const Key('grade-4'))).onPressed,
+      isNull,
+    );
     await tap(tester, find.text('حدد النطاق'));
     await tester.enterText(find.byKey(const Key('from-ayah')), '1');
     await tester.enterText(find.byKey(const Key('to-ayah')), '999');
@@ -132,16 +162,30 @@ void main() {
     await tap(tester, find.text('تأكيد'));
     await tap(tester, find.byKey(const Key('grade-4')));
     final saved = (await queued()).single;
-    expect([saved['from_surah'], saved['from_ayah'], saved['to_surah'], saved['to_ayah']], [1, 1, 1, 7]);
+    expect(
+      [
+        saved['from_surah'],
+        saved['from_ayah'],
+        saved['to_surah'],
+        saved['to_ayah'],
+      ],
+      [1, 1, 1, 7],
+    );
   });
 
-  testWidgets('the plan is saved on the server and the suggestion follows it', (tester) async {
+  testWidgets('the plan is saved on the server and the suggestion follows it', (
+    tester,
+  ) async {
     final sent = <(String, Object?)>[];
     final dio = Dio()
-      ..interceptors.add(InterceptorsWrapper(onRequest: (options, handler) {
-        sent.add(('${options.method} ${options.path}', options.data));
-        handler.resolve(Response(requestOptions: options, statusCode: 200));
-      }));
+      ..interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (options, handler) {
+            sent.add(('${options.method} ${options.path}', options.data));
+            handler.resolve(Response(requestOptions: options, statusCode: 200));
+          },
+        ),
+      );
     await open(tester, api: dio);
     await tap(tester, find.text('سالم'));
     await tap(tester, find.text('خطة الحفظ'));
@@ -153,22 +197,38 @@ void main() {
     expect(find.text('المقترح: الفاتحة 1–7'), findsOneWidget);
   });
 
-  testWidgets('the major review is set in hizbs, from half a hizb', (tester) async {
+  testWidgets('the major review is set in hizbs, from half a hizb', (
+    tester,
+  ) async {
     final sent = <Map<String, Object?>>[];
     final dio = Dio()
-      ..interceptors.add(InterceptorsWrapper(onRequest: (options, handler) {
-        sent.add((options.data as Map).cast());
-        handler.resolve(Response(requestOptions: options, statusCode: 200));
-      }));
+      ..interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (options, handler) {
+            sent.add((options.data as Map).cast());
+            handler.resolve(Response(requestOptions: options, statusCode: 200));
+          },
+        ),
+      );
     await open(tester, api: dio);
     await tap(tester, find.text('أحمد'));
     await tap(tester, find.text('خطة الحفظ'));
     // The seeded plan holds one juz, shown as two hizbs.
-    expect(tester.widget<TextFormField>(find.byKey(const Key('plan-major'))).controller!.text, '2');
+    expect(
+      tester
+          .widget<TextFormField>(find.byKey(const Key('plan-major')))
+          .controller!
+          .text,
+      '2',
+    );
     for (final bad in ['0.25', '1.2', '61']) {
       await tester.enterText(find.byKey(const Key('plan-major')), bad);
       await tap(tester, find.text('حفظ'));
-      expect(find.text('من نصف حزب فأكثر، أو 0 لإيقافها'), findsOneWidget, reason: bad);
+      expect(
+        find.text('من نصف حزب فأكثر، أو 0 لإيقافها'),
+        findsOneWidget,
+        reason: bad,
+      );
     }
     expect(sent, isEmpty);
     await tester.enterText(find.byKey(const Key('plan-major')), '0.5');
