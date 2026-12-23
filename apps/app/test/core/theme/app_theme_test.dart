@@ -28,6 +28,25 @@ void main() {
     }
   });
 
+  testWidgets('tab titles are readable on the dark green bar', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: buildAppTheme(),
+      home: DefaultTabController(
+        length: 2,
+        child: Scaffold(appBar: AppBar(bottom: const TabBar(tabs: [Tab(text: 'a'), Tab(text: 'b')]))),
+      ),
+    ));
+    double contrast(String title) {
+      final shown = DefaultTextStyle.of(tester.element(find.text(title))).style.color!;
+      final ink = Color.alphaBlend(shown, AppColors.primaryDark).computeLuminance();
+      return (ink + 0.05) / (AppColors.primaryDark.computeLuminance() + 0.05);
+    }
+
+    // WCAG AA for normal text.
+    expect(contrast('a'), greaterThanOrEqualTo(4.5));
+    expect(contrast('b'), greaterThanOrEqualTo(4.5));
+  });
+
   testWidgets('buttons are large enough for an older teacher', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
