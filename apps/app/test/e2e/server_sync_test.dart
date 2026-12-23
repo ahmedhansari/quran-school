@@ -1,6 +1,6 @@
 // End-to-end check of the offline foundation against a running server.
 // Skipped unless E2E_API_URL is set. The school, its admin and its teacher must
-// already exist; see the E2E_* variables below.
+// already exist, with the `daily_record_v1` feature switched on; see the E2E_* variables below.
 import 'dart:convert';
 import 'dart:io';
 

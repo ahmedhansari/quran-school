@@ -1199,6 +1199,12 @@ abstract class AppLocalizations {
   /// **'التقدير'**
   String get reportGrade;
 
+  /// No description provided for @syncErrorDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُفعَّل السجل اليومي لمدرستك بعد. سجلاتك محفوظة على الجهاز.'**
+  String get syncErrorDisabled;
+
   /// No description provided for @staleBanner.
   ///
   /// In ar, this message translates to:

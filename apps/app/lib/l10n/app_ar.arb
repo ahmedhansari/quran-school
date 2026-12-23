@@ -258,6 +258,7 @@
   "reportType": "النوع",
   "reportRange": "المقطع",
   "reportGrade": "التقدير",
+  "syncErrorDisabled": "لم يُفعَّل السجل اليومي لمدرستك بعد. سجلاتك محفوظة على الجهاز.",
   "staleBanner": "سجلات غير مرسلة منذ أكثر من 24 ساعة: {count}. اضغط للمزامنة.",
   "@staleBanner": {"placeholders": {"count": {"type": "int"}}}
 }

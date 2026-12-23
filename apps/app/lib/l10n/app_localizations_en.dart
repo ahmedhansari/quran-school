@@ -627,6 +627,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportGrade => 'التقدير';
 
   @override
+  String get syncErrorDisabled =>
+      'لم يُفعَّل السجل اليومي لمدرستك بعد. سجلاتك محفوظة على الجهاز.';
+
+  @override
   String staleBanner(int count) {
     return 'سجلات غير مرسلة منذ أكثر من 24 ساعة: $count. اضغط للمزامنة.';
   }

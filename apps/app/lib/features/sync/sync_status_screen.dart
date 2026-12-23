@@ -25,6 +25,7 @@ class _SyncStatusScreenState extends ConsumerState<SyncStatusScreen> {
     setState(() => _busy = false);
     final message = switch (report.error) {
       SyncError.offline => l10n.syncErrorOffline,
+      SyncError.disabled => l10n.syncErrorDisabled,
       SyncError.server => l10n.syncErrorServer,
       SyncError.pendingForOtherSchool => l10n.syncErrorOtherSchool,
       null => report.rejected > 0 ? l10n.syncRejected : l10n.syncDone,
