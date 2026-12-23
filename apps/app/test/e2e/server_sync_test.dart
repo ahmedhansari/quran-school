@@ -228,5 +228,17 @@ void main() {
     );
     final sent = await engine.sync();
     expect((sent.error, sent.sent, sent.rejected), (null, 1, 0));
+
+    // The roll call, and the teacher's major review of one hizb and a half.
+    await EventRecorder(db).attendance(studentId: student, halaqaId: halaqa, sessionDate: '2026-12-23', status: 'absent');
+    expect((await engine.sync()).sent, 1);
+    final day = (await admin.get<Map<String, Object?>>('/halaqat/$halaqa/attendance', queryParameters: {'date': '2026-12-23'})).data!;
+    expect((day['records'] as List).single, containsPair('status', 'absent'));
+    expect(day['rate'], 0);
+    await teacher.put<Object?>('/students/$student/plan', data: {
+      'direction': 'backward', 'start_surah': 114, 'start_ayah': 1, 'daily_new_ayahs': 3, 'minor_review_pages': 2, 'major_review_juz': 0, 'major_review_thumns': 12,
+    });
+    expect((await engine.sync()).error, isNull);
+    expect((await (db.select(db.plans)..where((p) => p.studentId.equals(student))).getSingle()).majorReviewThumns, 12);
   }, skip: base == null ? 'needs a running server (E2E_API_URL)' : null);
 }

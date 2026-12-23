@@ -150,7 +150,11 @@ class SyncEngine {
         await db.batch((batch) {
           batch.insertAll(db.halaqat, [
             for (final h in page.halaqat)
-              HalaqatCompanion.insert(id: h['id'] as String, name: h['name'] as String),
+              HalaqatCompanion.insert(
+                id: h['id'] as String,
+                name: h['name'] as String,
+                schedule: Value(jsonEncode(h['schedule'] ?? const <Object?>[])),
+              ),
           ]);
           batch.insertAll(db.students, [
             for (final s in page.students)

@@ -67,9 +67,10 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
-  /// Additive only: 2 added the offline tables, 3 added halaqa names.
+  /// Additive only: 2 added the offline tables, 3 added halaqa names,
+  /// 4 their schedules.
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onUpgrade: (m, from, to) async {
@@ -79,6 +80,8 @@ class AppDatabase extends _$AppDatabase {
             }
           } else if (from < 3) {
             await m.createTable(halaqat);
+          } else if (from < 4) {
+            await m.addColumn(halaqat, halaqat.schedule);
           }
           if (from >= 2 && from < 3) {
             // Start the next pull from the beginning so names arrive.

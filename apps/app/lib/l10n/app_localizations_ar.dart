@@ -436,4 +436,36 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get invalidValue => 'قيمة غير صحيحة';
+
+  @override
+  String get attendanceTitle => 'الحضور';
+
+  @override
+  String get attendancePresent => 'حاضر';
+
+  @override
+  String get attendanceAbsent => 'غائب';
+
+  @override
+  String get attendanceLate => 'متأخر';
+
+  @override
+  String get attendanceExcused => 'مستأذن';
+
+  @override
+  String attendanceSummary(int present, int absent, int late, int excused) {
+    return 'حاضر $present · غائب $absent · متأخر $late · مستأذن $excused';
+  }
+
+  @override
+  String get allPresent => 'الكل حاضر';
+
+  @override
+  String get sessionFirst => 'الأولى';
+
+  @override
+  String get sessionSecond => 'الثانية';
+
+  @override
+  String get attendanceSaved => 'حُفظ الحضور.';
 }

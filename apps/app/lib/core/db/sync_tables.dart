@@ -5,6 +5,9 @@ class Halaqat extends Table {
   TextColumn get id => text()();
   TextColumn get name => text()();
 
+  /// JSON: `[{day, slot, start_time}]`, the sessions of the week.
+  TextColumn get schedule => text().withDefault(const Constant('[]'))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
