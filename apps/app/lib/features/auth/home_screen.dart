@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/auth/session_controller.dart';
 import '../../core/db/database_providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../guardian/guardian_home.dart';
 import '../teacher/halaqa_repository.dart';
 import 'auth_widgets.dart';
 
@@ -54,6 +55,7 @@ class HomeScreen extends ConsumerWidget {
             Text(l10n.noSchoolMessage, textAlign: TextAlign.center),
         ],
         const SizedBox(height: 24),
+        if (role == 'guardian' && !appOnly) const GuardianHome(),
         if (syncs) const _Halaqat(),
         if (syncs)
           OutlinedButton.icon(

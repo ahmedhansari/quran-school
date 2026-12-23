@@ -468,4 +468,87 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get attendanceSaved => 'حُفظ الحضور.';
+
+  @override
+  String get myChildrenTitle => 'أبنائي';
+
+  @override
+  String get noChildren => 'لا يوجد طلاب مرتبطون بحسابك.';
+
+  @override
+  String get guardianDisabled => 'خدمة ولي الأمر غير مفعلة في مدرستك بعد.';
+
+  @override
+  String get loadFailed => 'تعذر تحميل البيانات.';
+
+  @override
+  String get retryButton => 'إعادة المحاولة';
+
+  @override
+  String get timelineTab => 'السجل';
+
+  @override
+  String get progressTab => 'التقدم';
+
+  @override
+  String get noRecords => 'لا توجد سجلات بعد.';
+
+  @override
+  String recitationLine(String type, String range) {
+    return '$type: $range';
+  }
+
+  @override
+  String gradeValue(int grade) {
+    return 'التقدير $grade';
+  }
+
+  @override
+  String memorizedPages(String pages) {
+    return 'المحفوظ: $pages صفحة';
+  }
+
+  @override
+  String solidPages(String pages) {
+    return 'الثابت: $pages صفحة';
+  }
+
+  @override
+  String juzApprox(String juz) {
+    return 'نحو $juz جزء';
+  }
+
+  @override
+  String get solidExplain => 'الثابت هو ما نالت آخر مراجعة له 4 أو 5.';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get noNotifications => 'لا توجد إشعارات.';
+
+  @override
+  String absenceNotice(String name, String date) {
+    return 'غاب $name يوم $date';
+  }
+
+  @override
+  String summaryNotice(String name, int present, int absent, int recitations) {
+    return 'ملخص $name: حضر $present، غاب $absent، وعدد التسميعات $recitations';
+  }
+
+  @override
+  String get frequencyTitle => 'ملخص الأبناء';
+
+  @override
+  String get frequencyDaily => 'يومي';
+
+  @override
+  String get frequencyWeekly => 'أسبوعي';
+
+  @override
+  String get frequencyOff => 'إيقاف';
+
+  @override
+  String get saveFailed => 'تعذر الحفظ. تحقق من الإنترنت.';
 }

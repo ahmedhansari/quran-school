@@ -928,6 +928,144 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حُفظ الحضور.'**
   String get attendanceSaved;
+
+  /// No description provided for @myChildrenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أبنائي'**
+  String get myChildrenTitle;
+
+  /// No description provided for @noChildren.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد طلاب مرتبطون بحسابك.'**
+  String get noChildren;
+
+  /// No description provided for @guardianDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة ولي الأمر غير مفعلة في مدرستك بعد.'**
+  String get guardianDisabled;
+
+  /// No description provided for @loadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحميل البيانات.'**
+  String get loadFailed;
+
+  /// No description provided for @retryButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get retryButton;
+
+  /// No description provided for @timelineTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل'**
+  String get timelineTab;
+
+  /// No description provided for @progressTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدم'**
+  String get progressTab;
+
+  /// No description provided for @noRecords.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد سجلات بعد.'**
+  String get noRecords;
+
+  /// No description provided for @recitationLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{type}: {range}'**
+  String recitationLine(String type, String range);
+
+  /// No description provided for @gradeValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدير {grade}'**
+  String gradeValue(int grade);
+
+  /// No description provided for @memorizedPages.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفوظ: {pages} صفحة'**
+  String memorizedPages(String pages);
+
+  /// No description provided for @solidPages.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثابت: {pages} صفحة'**
+  String solidPages(String pages);
+
+  /// No description provided for @juzApprox.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحو {juz} جزء'**
+  String juzApprox(String juz);
+
+  /// No description provided for @solidExplain.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثابت هو ما نالت آخر مراجعة له 4 أو 5.'**
+  String get solidExplain;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notificationsTitle;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشعارات.'**
+  String get noNotifications;
+
+  /// No description provided for @absenceNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'غاب {name} يوم {date}'**
+  String absenceNotice(String name, String date);
+
+  /// No description provided for @summaryNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص {name}: حضر {present}، غاب {absent}، وعدد التسميعات {recitations}'**
+  String summaryNotice(String name, int present, int absent, int recitations);
+
+  /// No description provided for @frequencyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص الأبناء'**
+  String get frequencyTitle;
+
+  /// No description provided for @frequencyDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومي'**
+  String get frequencyDaily;
+
+  /// No description provided for @frequencyWeekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعي'**
+  String get frequencyWeekly;
+
+  /// No description provided for @frequencyOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف'**
+  String get frequencyOff;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الحفظ. تحقق من الإنترنت.'**
+  String get saveFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,55 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/app_localizations.dart';
+import 'child_screen.dart';
+import 'guardian_repository.dart';
+import 'notifications_screen.dart';
+import 'remote_view.dart';
+
+/// The guardian's part of the home page: their children and their notifications.
+class GuardianHome extends ConsumerWidget {
+  const GuardianHome({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.myChildrenTitle, style: Theme.of(context).textTheme.titleMedium),
+        RemoteView(
+          value: ref.watch(childrenProvider),
+          onRetry: () => ref.invalidate(childrenProvider),
+          builder: (children) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (children.isEmpty) Text(l10n.noChildren),
+              for (final child in children)
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.person_outline),
+                    title: Text(child['full_name'] as String),
+                    subtitle: child['halaqa_name'] == null ? null : Text(child['halaqa_name'] as String),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => ChildScreen(studentId: child['id'] as String, name: child['full_name'] as String),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        OutlinedButton.icon(
+          key: const Key('open-notifications'),
+          onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const NotificationsScreen())),
+          icon: const Icon(Icons.notifications_outlined),
+          label: Text(l10n.notificationsTitle),
+        ),
+        const SizedBox(height: 12),
+      ],
+    );
+  }
+}
