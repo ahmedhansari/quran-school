@@ -280,6 +280,312 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'على الويب تُحفظ السجلات على الخادم مباشرة.'**
   String get syncWebNotice;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدخول للمعلم والمدير والإدارة'**
+  String get loginSubtitle;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get phoneLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get passwordLabel;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الجديدة'**
+  String get newPasswordLabel;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد كلمة المرور'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول'**
+  String get loginButton;
+
+  /// No description provided for @guardianEntryButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنا ولي أمر ولدي كود ربط'**
+  String get guardianEntryButton;
+
+  /// No description provided for @teacherSetupButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلم جديد أو نسيت كلمة المرور؟'**
+  String get teacherSetupButton;
+
+  /// No description provided for @guardianLinkTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط ولي الأمر'**
+  String get guardianLinkTitle;
+
+  /// No description provided for @guardianLinkHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كود الربط الذي استلمته من المدرسة'**
+  String get guardianLinkHint;
+
+  /// No description provided for @setupCodeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل حساب المعلم'**
+  String get setupCodeTitle;
+
+  /// No description provided for @setupCodeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كود التفعيل الذي أعطاك إياه مدير المدرسة'**
+  String get setupCodeHint;
+
+  /// No description provided for @linkCodeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الربط'**
+  String get linkCodeLabel;
+
+  /// No description provided for @setupCodeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود التفعيل'**
+  String get setupCodeLabel;
+
+  /// No description provided for @fullNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الكامل'**
+  String get fullNameLabel;
+
+  /// No description provided for @linkButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط الحساب'**
+  String get linkButton;
+
+  /// No description provided for @activateButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل الحساب'**
+  String get activateButton;
+
+  /// No description provided for @backToLoginButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى تسجيل الدخول'**
+  String get backToLoginButton;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get fieldRequired;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'8 أحرف على الأقل'**
+  String get passwordTooShort;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمتا المرور غير متطابقتين'**
+  String get passwordMismatch;
+
+  /// No description provided for @authInvalidCredentials.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف أو كلمة المرور غير صحيحة.'**
+  String get authInvalidCredentials;
+
+  /// No description provided for @authThrottled.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كثيرة. حاول مرة أخرى بعد 15 دقيقة.'**
+  String get authThrottled;
+
+  /// No description provided for @authInvalidCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكود غير صحيح أو منتهي، أو لا يطابق رقم الهاتف.'**
+  String get authInvalidCode;
+
+  /// No description provided for @authOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الاتصال بالخادم. تحقق من الإنترنت.'**
+  String get authOffline;
+
+  /// No description provided for @authUpdateRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّث التطبيق للمتابعة.'**
+  String get authUpdateRequired;
+
+  /// No description provided for @authServerError.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ. حاول مرة أخرى.'**
+  String get authServerError;
+
+  /// No description provided for @authOtherUserPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'على هذا الجهاز سجلات غير مرسلة لمستخدم آخر. سجّل الدخول بحسابه أولاً لإرسالها.'**
+  String get authOtherUserPending;
+
+  /// No description provided for @sessionExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت الجلسة. سجّل الدخول من جديد، وسجلاتك محفوظة.'**
+  String get sessionExpired;
+
+  /// No description provided for @rolePickerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بأي صفة تدخل؟'**
+  String get rolePickerTitle;
+
+  /// No description provided for @roleTeacher.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلم'**
+  String get roleTeacher;
+
+  /// No description provided for @roleGuardian.
+  ///
+  /// In ar, this message translates to:
+  /// **'ولي أمر'**
+  String get roleGuardian;
+
+  /// No description provided for @roleSchoolAdmin.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدير مدرسة'**
+  String get roleSchoolAdmin;
+
+  /// No description provided for @roleSupervisor.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشرف'**
+  String get roleSupervisor;
+
+  /// No description provided for @roleStudent.
+  ///
+  /// In ar, this message translates to:
+  /// **'طالب'**
+  String get roleStudent;
+
+  /// No description provided for @pinSetupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ رمز قفل من 4 أرقام'**
+  String get pinSetupTitle;
+
+  /// No description provided for @pinSetupHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحمي بيانات الطلاب على هذا الجهاز'**
+  String get pinSetupHint;
+
+  /// No description provided for @pinConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد إدخال الرمز للتأكيد'**
+  String get pinConfirmTitle;
+
+  /// No description provided for @pinMismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمزان غير متطابقين. حاول من جديد.'**
+  String get pinMismatch;
+
+  /// No description provided for @pinLockTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رمز القفل'**
+  String get pinLockTitle;
+
+  /// No description provided for @pinWrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز غير صحيح.'**
+  String get pinWrong;
+
+  /// No description provided for @pinDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح'**
+  String get pinDelete;
+
+  /// No description provided for @usePasswordButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدخول بكلمة المرور'**
+  String get usePasswordButton;
+
+  /// No description provided for @webRedirectTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعمل التطبيق'**
+  String get webRedirectTitle;
+
+  /// No description provided for @webRedirectMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب المعلم وولي الأمر يعمل من تطبيق الجوال.'**
+  String get webRedirectMessage;
+
+  /// No description provided for @noSchoolMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مدرسة مرتبطة بحسابك بعد.'**
+  String get noSchoolMessage;
+
+  /// No description provided for @signOutButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get signOutButton;
+
+  /// No description provided for @signOutConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات لم تُرسل'**
+  String get signOutConfirmTitle;
+
+  /// No description provided for @signOutConfirmMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك {count, plural, =1{سجل واحد لم يُرسل} =2{سجلان لم يُرسلا} few{{count} سجلات لم تُرسل} other{{count} سجلاً لم يُرسل}}. تسجيل الخروج الآن يمسحها نهائياً.'**
+  String signOutConfirmMessage(int count);
+
+  /// No description provided for @signOutAndDiscardButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسح وسجّل الخروج'**
+  String get signOutAndDiscardButton;
+
+  /// No description provided for @cancelButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancelButton;
 }
 
 class _AppLocalizationsDelegate

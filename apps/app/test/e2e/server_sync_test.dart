@@ -5,11 +5,18 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quran_school_app/core/api/api_client.dart';
+import 'package:quran_school_app/core/auth/auth_api.dart';
+import 'package:quran_school_app/core/auth/secure_values.dart';
+import 'package:quran_school_app/core/auth/session_controller.dart';
 import 'package:quran_school_app/core/db/app_database.dart';
+import 'package:quran_school_app/core/db/database_providers.dart';
 import 'package:quran_school_app/core/sync/event_recorder.dart';
 import 'package:quran_school_app/core/sync/sync_api.dart';
 import 'package:quran_school_app/core/sync/sync_engine.dart';
+import 'package:quran_school_app/features/sync/sync_providers.dart';
 
 final env = Platform.environment;
 
@@ -118,4 +125,64 @@ void main() {
     expect(await db.select(db.recitationEvents).get(), isEmpty);
     expect(await db.pendingCount(), 1);
   }, skip: base == null ? 'needs a running server (E2E_API_URL)' : null, timeout: const Timeout(Duration(minutes: 5)));
+
+  test('setup code, sign in, sync, guardian link and sign out through the app itself', () async {
+    final school = env['E2E_SCHOOL']!;
+    final admin = await signedIn(base!, env['E2E_ADMIN_PHONE']!, school, 'e2e-admin-2');
+    final phone = env['E2E_TEACHER_PHONE']!;
+    const password = 'new-teacher-password-7';
+    final code = (await admin.post<Map<String, Object?>>('/members/${env['E2E_TEACHER_ID']}/setup-code')).data!['code'] as String;
+
+    ProviderContainer install() {
+      final db = AppDatabase(NativeDatabase.memory());
+      final container = ProviderContainer(overrides: [
+        localDatabaseProvider.overrideWith((ref) => db),
+        secureValuesProvider.overrideWithValue(MemorySecureValues()),
+        tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
+        apiConfigProvider.overrideWith((ref) => ApiConfig(
+              baseUrl: base,
+              appVersion: '1.0.0',
+              deviceIdProvider: db.deviceId,
+              schoolIdProvider: () async => ref.read(activeSchoolIdProvider),
+            )),
+      ]);
+      addTearDown(() async {
+        container.dispose();
+        await db.close();
+      });
+      return container;
+    }
+
+    final device = install();
+    final session = device.read(sessionProvider.notifier);
+    await session.restored;
+    await session.activate(code: code, phone: phone, password: password);
+    await session.setPin('1234');
+    expect(device.read(sessionProvider), isA<Ready>());
+    expect(device.read(activeSchoolIdProvider), school);
+    final engine = await device.read(syncEngineProvider.future);
+    expect((await engine!.sync()).error, isNull);
+    expect(await session.signOut(), 0);
+    expect(device.read(sessionProvider), isA<SignedOut>());
+
+    Matcher fails(AuthError error) => throwsA(isA<AuthFailure>().having((f) => f.error, 'error', error));
+    await expectLater(session.activate(code: code, phone: phone, password: password), fails(AuthError.invalidCode));
+    await session.signIn(phone, password);
+    await session.signOut();
+
+    // A guardian redeems the school's link code.
+    final student = (await admin.post<Map<String, Object?>>('/students', data: {'full_name': 'ابن التجربة', 'gender': 'm'})).data!['id'];
+    final guardianPhone = '09${DateTime.now().millisecondsSinceEpoch % 100000000}';
+    final link = (await admin.post<Map<String, Object?>>('/link-codes', data: {'guardian_phone': guardianPhone, 'student_ids': [student]})).data!['code'] as String;
+    await session.linkGuardian(code: link, phone: guardianPhone, password: password, displayName: 'ولي التجربة');
+    final guardian = device.read(sessionProvider) as NeedsPin;
+    expect(guardian.membership!.role, 'guardian');
+    expect(await device.read(syncEngineProvider.future), isNull);
+    await session.signOut();
+
+    for (var i = 0; i < 5; i++) {
+      await expectLater(session.signIn(phone, 'wrong-password'), fails(AuthError.invalidCredentials));
+    }
+    await expectLater(session.signIn(phone, password), fails(AuthError.throttled));
+  }, skip: base == null ? 'needs a running server (E2E_API_URL)' : null);
 }

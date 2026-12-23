@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../auth/session_controller.dart';
 import '../db/database_providers.dart';
 
 import 'api_config.dart';
@@ -64,7 +65,11 @@ final tokenStoreProvider = Provider<TokenStore>(
   (ref) => createDefaultTokenStore(),
 );
 
-final activeSchoolIdProvider = Provider<String?>((ref) => null);
+/// The school of the signed-in, unlocked session.
+final activeSchoolIdProvider = Provider<String?>((ref) {
+  final session = ref.watch(sessionProvider);
+  return session is Ready ? session.membership?.schoolId : null;
+});
 
 final apiConfigProvider = Provider<ApiConfig>((ref) {
   return ApiConfig(
@@ -88,6 +93,6 @@ final apiClientProvider = Provider<Dio>((ref) {
     onUpdateRequired: (state) {
       ref.read(appUpdateRequiredProvider.notifier).requireUpdate(state);
     },
-    onSessionExpired: () async {},
+    onSessionExpired: () => ref.read(sessionProvider.notifier).expire(),
   );
 });

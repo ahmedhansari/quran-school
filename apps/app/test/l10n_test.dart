@@ -4,13 +4,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quran_school_app/app.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
 
+import 'features/auth/fake_auth.dart';
+
 void main() {
   testWidgets('Defaults to Arabic RTL with AppLocalizations and Arabic font', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
-      const ProviderScope(
-        child: QuranSchoolApp(),
+      // A signed-out device that does not touch the real secure storage.
+      ProviderScope(
+        overrides: Device().overrides(),
+        child: const QuranSchoolApp(),
       ),
     );
     await tester.pumpAndSettle();
