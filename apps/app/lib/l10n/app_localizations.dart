@@ -326,7 +326,7 @@ abstract class AppLocalizations {
   /// No description provided for @teacherSetupButton.
   ///
   /// In ar, this message translates to:
-  /// **'معلم جديد أو نسيت كلمة المرور؟'**
+  /// **'لدي كود تفعيل، أو نسيت كلمة المرور'**
   String get teacherSetupButton;
 
   /// No description provided for @guardianLinkTitle.
@@ -1556,7 +1556,7 @@ abstract class AppLocalizations {
   /// No description provided for @codesPdfHint.
   ///
   /// In ar, this message translates to:
-  /// **'في التطبيق اختر تفعيل الحساب، ثم أدخل رقم هاتفك والكود. الكود صالح لمدة 7 أيام.'**
+  /// **'في شاشة الدخول اختر «لدي كود تفعيل»، ثم أدخل رقم هاتفك والكود. الكود صالح لمدة 7 أيام.'**
   String get codesPdfHint;
 
   /// No description provided for @importErrorMessage.

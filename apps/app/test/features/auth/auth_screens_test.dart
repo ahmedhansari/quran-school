@@ -103,7 +103,7 @@ void main() {
 
   testWidgets('a new teacher activates the account with a setup code', (tester) async {
     await open(tester);
-    await press(tester, 'معلم جديد أو نسيت كلمة المرور؟');
+    await press(tester, 'لدي كود تفعيل، أو نسيت كلمة المرور');
     await fill(tester, 'code', 'ABCD-EFGH');
     await fill(tester, 'phone', '0912345678');
     await fill(tester, 'password', 'short');

@@ -139,7 +139,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianEntryButton => 'أنا ولي أمر ولدي كود ربط';
 
   @override
-  String get teacherSetupButton => 'معلم جديد أو نسيت كلمة المرور؟';
+  String get teacherSetupButton => 'لدي كود تفعيل، أو نسيت كلمة المرور';
 
   @override
   String get guardianLinkTitle => 'ربط ولي الأمر';
@@ -817,7 +817,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get codesPdfHint =>
-      'في التطبيق اختر تفعيل الحساب، ثم أدخل رقم هاتفك والكود. الكود صالح لمدة 7 أيام.';
+      'في شاشة الدخول اختر «لدي كود تفعيل»، ثم أدخل رقم هاتفك والكود. الكود صالح لمدة 7 أيام.';
 
   @override
   String importErrorMessage(String code) {
