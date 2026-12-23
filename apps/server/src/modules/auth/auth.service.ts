@@ -38,6 +38,8 @@ export class AuthService {
       throw invalid();
     }
     await this.prisma.client.loginAttempt.deleteMany({ where: { phone, success: false } });
+    // Only the owner knows the password, so this is the person taking the device back.
+    await this.prisma.client.revokedDevice.deleteMany({ where: { user_id: user.id, device_id: deviceId } });
     return this.session(user.id, deviceId);
   }
 
@@ -65,6 +67,8 @@ export class AuthService {
       throw invalid();
     }
     if (row.expires_at < new Date()) throw invalid();
+    // Both where the session started and where it is being renewed from.
+    await this.assertDeviceActive(row.user_id, row.device_id, deviceId);
     const claimed = await this.prisma.client.refreshToken.updateMany({
       where: { id: row.id, revoked_at: null },
       data: { revoked_at: new Date() },
@@ -81,6 +85,14 @@ export class AuthService {
       where: { token_hash: sha256(token), revoked_at: null },
       data: { revoked_at: new Date() },
     });
+  }
+
+  /** NFR-013: a withdrawn device is told so, and wipes its local data. */
+  async assertDeviceActive(userId: string, ...deviceIds: (string | undefined)[]) {
+    const ids = deviceIds.filter((d): d is string => typeof d === 'string' && d !== '');
+    if (ids.length && (await this.prisma.client.revokedDevice.findFirst({ where: { user_id: userId, device_id: { in: ids } } }))) {
+      throw new AppError(401, 'DEVICE_REVOKED', 'This device was withdrawn');
+    }
   }
 
   revokeAll(userId: string) {

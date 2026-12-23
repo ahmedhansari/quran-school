@@ -134,6 +134,16 @@ model User {
   @@map("users")
 }
 
+/// A withdrawn device: it may not sync or renew its session until its user signs in again with the password.
+model RevokedDevice {
+  user_id    String   @db.Uuid
+  device_id  String
+  revoked_at DateTime @default(now()) @db.Timestamptz
+  revoked_by String   @db.Uuid
+  @@id([user_id, device_id])
+  @@map("revoked_devices")
+}
+
 model RefreshToken {
   id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   user_id    String    @db.Uuid
