@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quran_school_app/core/flags/feature_flags.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_school_app/app.dart';
 import 'package:quran_school_app/core/auth/auth_api.dart';
@@ -23,6 +24,8 @@ void main() {
         ...device.overrides(web: web),
         // Background sync and the database stream have their own tests.
         syncSchedulerProvider.overrideWithValue(null),
+        // Both modules are switched on for these tests; the flags have their own tests.
+        featureFlagsProvider.overrideWith((ref) async => {'daily_record_v1': true, 'guardian_portal': true}),
       ],
       child: const QuranSchoolApp(),
     ));

@@ -87,7 +87,7 @@
 
 - [x] T080 [US4] اختبارات: وحدة مطفأة ترد 403 `FEATURE_DISABLED`، ومدرسة أخرى غير متأثرة
 - [x] T081 [US4] `modules/feature-flags` + decorator `@RequireFeature()`
-- [ ] T082 [US4] التطبيق: `core/flags` يقرأ `/me/features` ويخفي الشاشات المطفأة
+- [x] T082 [US4] التطبيق: `core/flags` يقرأ `/me/features` ويخفي الشاشات المطفأة (الافتراضي مطفأ، ويُحفظ آخر رد للعمل دون اتصال؛ تُخفى حلقات المعلم والمزامنة بـ `daily_record_v1` وبوابة ولي الأمر بـ `guardian_portal`)
 
 ## Phase 9: User Story 6 - التصدير (P2)
 
