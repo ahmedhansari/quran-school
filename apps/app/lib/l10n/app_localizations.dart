@@ -1066,6 +1066,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذر الحفظ. تحقق من الإنترنت.'**
   String get saveFailed;
+
+  /// No description provided for @dashboardTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة المدرسة'**
+  String get dashboardTitle;
+
+  /// No description provided for @range7.
+  ///
+  /// In ar, this message translates to:
+  /// **'7 أيام'**
+  String get range7;
+
+  /// No description provided for @range30.
+  ///
+  /// In ar, this message translates to:
+  /// **'30 يوماً'**
+  String get range30;
+
+  /// No description provided for @solidTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ الثابت (صفحات)'**
+  String get solidTotal;
+
+  /// No description provided for @newPagesTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ الجديد (صفحات)'**
+  String get newPagesTotal;
+
+  /// No description provided for @attendanceRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة الحضور'**
+  String get attendanceRate;
+
+  /// No description provided for @reviewSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة الناجحة'**
+  String get reviewSuccess;
+
+  /// No description provided for @strugglingCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتعثرون'**
+  String get strugglingCount;
+
+  /// No description provided for @strugglingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلاب يحتاجون متابعة'**
+  String get strugglingTitle;
+
+  /// No description provided for @halaqatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحلقات'**
+  String get halaqatTitle;
+
+  /// No description provided for @halaqaLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضور {attendance} · جديد {newPages} · ثابت {solid}'**
+  String halaqaLine(String attendance, String newPages, String solid);
+
+  /// No description provided for @attendanceCurve.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحضور يوماً بيوم'**
+  String get attendanceCurve;
+
+  /// No description provided for @reasonLowGrades.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقديرات ضعيفة متتالية'**
+  String get reasonLowGrades;
+
+  /// No description provided for @reasonAbsence.
+  ///
+  /// In ar, this message translates to:
+  /// **'غياب متكرر'**
+  String get reasonAbsence;
+
+  /// No description provided for @cachedNumbers.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال. أرقام محفوظة بتاريخ {date}'**
+  String cachedNumbers(String date);
+
+  /// No description provided for @studentReport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير الطالب'**
+  String get studentReport;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير الطالب: {name}'**
+  String reportTitle(String name);
+
+  /// No description provided for @reportPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة من {from} إلى {to}'**
+  String reportPeriod(String from, String to);
+
+  /// No description provided for @reportDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get reportDate;
+
+  /// No description provided for @reportType.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get reportType;
+
+  /// No description provided for @reportRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقطع'**
+  String get reportRange;
+
+  /// No description provided for @reportGrade.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدير'**
+  String get reportGrade;
 }
 
 class _AppLocalizationsDelegate

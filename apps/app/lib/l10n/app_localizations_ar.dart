@@ -551,4 +551,78 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saveFailed => 'تعذر الحفظ. تحقق من الإنترنت.';
+
+  @override
+  String get dashboardTitle => 'لوحة المدرسة';
+
+  @override
+  String get range7 => '7 أيام';
+
+  @override
+  String get range30 => '30 يوماً';
+
+  @override
+  String get solidTotal => 'الحفظ الثابت (صفحات)';
+
+  @override
+  String get newPagesTotal => 'الحفظ الجديد (صفحات)';
+
+  @override
+  String get attendanceRate => 'نسبة الحضور';
+
+  @override
+  String get reviewSuccess => 'المراجعة الناجحة';
+
+  @override
+  String get strugglingCount => 'المتعثرون';
+
+  @override
+  String get strugglingTitle => 'طلاب يحتاجون متابعة';
+
+  @override
+  String get halaqatTitle => 'الحلقات';
+
+  @override
+  String halaqaLine(String attendance, String newPages, String solid) {
+    return 'حضور $attendance · جديد $newPages · ثابت $solid';
+  }
+
+  @override
+  String get attendanceCurve => 'الحضور يوماً بيوم';
+
+  @override
+  String get reasonLowGrades => 'تقديرات ضعيفة متتالية';
+
+  @override
+  String get reasonAbsence => 'غياب متكرر';
+
+  @override
+  String cachedNumbers(String date) {
+    return 'لا يوجد اتصال. أرقام محفوظة بتاريخ $date';
+  }
+
+  @override
+  String get studentReport => 'تقرير الطالب';
+
+  @override
+  String reportTitle(String name) {
+    return 'تقرير الطالب: $name';
+  }
+
+  @override
+  String reportPeriod(String from, String to) {
+    return 'الفترة من $from إلى $to';
+  }
+
+  @override
+  String get reportDate => 'التاريخ';
+
+  @override
+  String get reportType => 'النوع';
+
+  @override
+  String get reportRange => 'المقطع';
+
+  @override
+  String get reportGrade => 'التقدير';
 }

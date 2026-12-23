@@ -4,6 +4,8 @@ import { PrismaService, type Tx } from '../../common/prisma/prisma.service.js';
 import type { AuthUser } from '../../common/school-scope/school-scope.guard.js';
 import { visibleHalaqaIds } from '../halaqat/halaqat.service.js';
 import { addDays, localTime } from '../notifications/local-time.js';
+import { effectiveEvents } from '../progress/next-range.js';
+import { computeProgress } from '../progress/progress.js';
 import { ProgressService } from '../progress/progress.service.js';
 import { effectiveIn, indicators, type IndicatorAttendance, type IndicatorEvent, pageWeights } from './indicators.js';
 
@@ -118,6 +120,52 @@ export class DashboardService {
       },
       { timeout: 30_000 },
     );
+  }
+
+  /** The last 30 days of one student, for the printed report (FR-071). */
+  async report(schoolId: string, user: AuthUser, studentId: string) {
+    const notFound = () => new AppError(404, 'NOT_FOUND', 'Student not found');
+    return this.prisma.withSchool(schoolId, async (tx) => {
+      const visible = await visibleHalaqaIds(tx, user, schoolId);
+      const student = await tx.student.findFirst({ where: { id: studentId }, select: { full_name: true } });
+      const enrolled = await tx.enrollment.findFirst({
+        where: { student_id: studentId, to_date: null, ...(visible ? { halaqa_id: { in: visible } } : {}) },
+        select: { halaqa_id: true },
+      });
+      // A student between halaqat is only visible to someone who sees the whole school.
+      if (!student || (visible && !enrolled)) throw notFound();
+      const school = await tx.school.findUniqueOrThrow({ where: { id: schoolId } });
+      const halaqa = enrolled ? await tx.halaqa.findUnique({ where: { id: enrolled.halaqa_id }, select: { name: true } }) : null;
+      const to = localTime(new Date(), school.timezone).date;
+      const from = addDays(to, -29);
+      const events = (await this.progress.eventsOf(tx, [studentId])).get(studentId)!;
+      const progress = computeProgress(await this.progress.ayahsOf(tx, schoolId), events.recitations, events.attendance);
+      const names = new Map((await tx.surah.findMany({ select: { number: true, name_ar: true } })).map((s) => [s.number, s.name_ar]));
+      const attendance = { present: 0, absent: 0, late: 0, excused: 0 };
+      for (const a of events.attendance) if (a.date >= from && a.date <= to) attendance[a.status]++;
+      const recitations = effectiveEvents(events.recitations)
+        .map((e) => ({
+          date: localTime(new Date(e.recorded_at), school.timezone).date,
+          type: e.type,
+          from_surah_name: names.get(e.from[0]) ?? String(e.from[0]),
+          from_ayah: e.from[1],
+          to_surah_name: names.get(e.to[0]) ?? String(e.to[0]),
+          to_ayah: e.to[1],
+          grade: e.grade,
+        }))
+        .filter((e) => e.date >= from && e.date <= to);
+      return {
+        school_name: school.name,
+        student_name: student.full_name,
+        halaqa_name: halaqa?.name ?? null,
+        from,
+        to,
+        total_pages: progress.total_pages,
+        solid_pages: progress.solid_pages,
+        attendance,
+        recitations,
+      };
+    });
   }
 
   /** T261: stores one day's indicators for every halaqa and for the school. Does nothing if already stored. */

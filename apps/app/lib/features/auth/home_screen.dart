@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/auth/session_controller.dart';
 import '../../core/db/database_providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../dashboard/dashboard_screen.dart';
 import '../guardian/guardian_home.dart';
 import '../teacher/halaqa_repository.dart';
 import 'auth_widgets.dart';
@@ -56,6 +57,17 @@ class HomeScreen extends ConsumerWidget {
         ],
         const SizedBox(height: 24),
         if (role == 'guardian' && !appOnly) const GuardianHome(),
+        if (role == 'school_admin' || role == 'supervisor') ...[
+          FilledButton.icon(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => DashboardScreen(schoolId: session.membership!.schoolId)),
+            ),
+            icon: const Icon(Icons.insights_outlined),
+            label: Text(l10n.dashboardTitle),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (syncs) const _Halaqat(),
         if (syncs)
           OutlinedButton.icon(

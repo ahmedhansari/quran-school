@@ -74,7 +74,7 @@ describe('school dashboard (T260, T261, T262)', () => {
         // One new page (al-Fatiha) by S1; a weak new passage does not count. Older than 7 days: only in 30d.
         recitation(S1, H1, 'new', 5, 1), recitation(S2, H1, 'new', 1, 1), recitation(S3, H2, 'new', 4, 10),
         // Reviews: 1 of 2 successful.
-        recitation(S1, H1, 'minor_review', 5, 1), recitation(S2, H1, 'minor_review', 2, 1),
+        { ...recitation(S1, H1, 'minor_review', 5, 1), data: { ...recitation(S1, H1, 'minor_review', 5, 1).data, recorded_at: `${day(1)}T10:00:00Z` } }, recitation(S2, H1, 'minor_review', 2, 1),
         // Three weak recitations in a row make S2 struggle.
         recitation(S2, H1, 'new', 2, 0),
       ],
@@ -108,6 +108,18 @@ describe('school dashboard (T260, T261, T262)', () => {
     await http().get(`/schools/${A}/dashboard`).set(as(guardian)).expect(403);
     await http().get(`/schools/${uuidv7()}/dashboard`).set(as(adminA)).expect(404);
     await http().get(`/schools/${A}/dashboard?range=1y`).set(as(adminA)).expect(422);
+  });
+
+  it('gives the data of a student report (T264)', async () => {
+    const { body } = await http().get(`/students/${S1}/report`).set(as(adminA)).expect(200);
+    expect(body).toMatchObject({
+      school_name: expect.any(String), student_name: 'One', halaqa_name: 'Halaqa 1', from: day(29), to: today,
+      total_pages: 1, solid_pages: 1, attendance: { present: 1, absent: 0, late: 0, excused: 1 },
+    });
+    expect(body.recitations.map((r: { type: string; from_surah_name: string }) => [r.type, r.from_surah_name])).toEqual([['new', 'الفاتحة'], ['minor_review', 'الفاتحة']]);
+    await http().get(`/students/${S1}/report`).set(as(teacher)).expect(200);
+    await http().get(`/students/${S1}/report`).set(as(guardian)).expect(403);
+    await http().get(`/students/${uuidv7()}/report`).set(as(adminA)).expect(404);
   });
 
   it('the nightly job writes yesterday once, and the curve reads it', async () => {
