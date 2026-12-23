@@ -63,6 +63,13 @@ export class PeopleController {
 export class StaffController {
   constructor(private readonly service: PeopleService) {}
 
+  @Get()
+  @Roles('school_admin')
+  @Audited('staff.read')
+  list(@SchoolId() schoolId: string) {
+    return this.service.listStaff(schoolId);
+  }
+
   @Post()
   @Roles('school_admin')
   @Audited('staff.create')

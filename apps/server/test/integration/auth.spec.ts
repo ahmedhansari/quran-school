@@ -129,7 +129,7 @@ describe('GET /me and /me/features (T034)', () => {
     expect(me.body.memberships).toHaveLength(2);
 
     const feats = await request(app.getHttpServer()).get('/me/features').set(auth).expect(200);
-    expect(feats.body).toEqual({ [a.id]: { exams: true }, [b.id]: { exams: false, fees: true } });
+    expect(feats.body).toEqual({ [a.id]: { daily_record_v1: true, exams: true }, [b.id]: { daily_record_v1: true, exams: false, fees: true } });
   });
 
   it('never shows flags of schools the user does not belong to', async () => {

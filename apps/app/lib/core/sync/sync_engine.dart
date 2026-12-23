@@ -5,7 +5,7 @@ import 'package:drift/drift.dart';
 import '../db/app_database.dart';
 import 'sync_api.dart';
 
-enum SyncError { offline, server, pendingForOtherSchool }
+enum SyncError { offline, server, pendingForOtherSchool, disabled }
 
 class SyncReport {
   int sent = 0;
@@ -53,6 +53,8 @@ class SyncEngine {
       await db.setSyncValue('last_sync_at', _clock().toUtc().toIso8601String());
     } on SyncNetworkException {
       report.error = SyncError.offline;
+    } on SyncDisabledException {
+      report.error = SyncError.disabled;
     } on Exception {
       report.error = SyncError.server;
     }

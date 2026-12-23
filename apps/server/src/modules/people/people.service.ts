@@ -30,7 +30,15 @@ export class PeopleService {
         tx.student.findMany({ where, orderBy: [{ full_name: 'asc' }, { id: 'asc' }], skip: (page - 1) * pageSize, take: pageSize }),
         tx.student.count({ where }),
       ]);
-      return { items: items.map(view), page, page_size: pageSize, total };
+      const enrolled = await tx.enrollment.findMany({
+        where: { student_id: { in: items.map((s) => s.id) }, to_date: null, ...(halaqat !== null ? { halaqa_id: { in: halaqat } } : {}) },
+        select: { id: true, halaqa_id: true, student_id: true },
+      });
+      const withEnrollments = items.map((s) => ({
+        ...view(s),
+        enrollments: enrolled.filter((e) => e.student_id === s.id).map((e) => ({ id: e.id, halaqa_id: e.halaqa_id })),
+      }));
+      return { items: withEnrollments, page, page_size: pageSize, total };
     });
   }
 
@@ -55,6 +63,28 @@ export class PeopleService {
       if (!(await tx.student.findUnique({ where: { id } }))) throw new AppError(404, 'NOT_FOUND', 'Student not found');
       const { birth_date, ...rest } = dto;
       return view(await tx.student.update({ where: { id }, data: { ...rest, ...(birth_date ? { birth_date: new Date(birth_date) } : {}) } }));
+    });
+  }
+
+  /** Teachers and supervisors of this school, with the halaqat each one teaches. */
+  listStaff(schoolId: string) {
+    return this.prisma.withSchool(schoolId, async (tx) => {
+      const members = await tx.membership.findMany({
+        where: { school_id: schoolId, role: { in: ['teacher', 'supervisor'] }, status: 'active' },
+        include: { user: { select: { display_name: true, phone: true } } },
+        orderBy: [{ user: { display_name: 'asc' } }, { id: 'asc' }],
+      });
+      const taught = await tx.halaqaTeacher.findMany({ where: { membership_id: { in: members.map((m) => m.id) } } });
+      return {
+        items: members.map((m) => ({
+          user_id: m.user_id,
+          membership_id: m.id,
+          role: m.role,
+          display_name: m.user.display_name,
+          phone: m.user.phone,
+          halaqa_ids: taught.filter((t) => t.membership_id === m.id).map((t) => t.halaqa_id),
+        })),
+      };
     });
   }
 

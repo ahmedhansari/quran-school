@@ -152,6 +152,8 @@ class AppDatabase extends _$AppDatabase {
         for (final table in _offlineTables) {
           await delete(table).go();
         }
+        // The saved dashboard holds student names too.
+        await (delete(localMetaEntries)..where((t) => t.key.like('dashboard:%'))).go();
       });
 
   /// Sign-out wipe: unsent records are only dropped when the user confirmed it.

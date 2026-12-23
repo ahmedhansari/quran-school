@@ -25,6 +25,7 @@ Dio createApiDio({
   required TokenStore tokenStore,
   required void Function(UpdateRequiredState state) onUpdateRequired,
   required Future<void> Function() onSessionExpired,
+  Future<void> Function()? onDeviceRevoked,
   Dio? refreshDio,
 }) {
   final options = BaseOptions(
@@ -43,6 +44,7 @@ Dio createApiDio({
       dio: dio,
       refreshDio: effectiveRefreshDio,
       onSessionExpired: onSessionExpired,
+      onDeviceRevoked: onDeviceRevoked,
     ),
     AppVersionInterceptor(onUpdateRequired: onUpdateRequired),
   ]);
@@ -94,5 +96,6 @@ final apiClientProvider = Provider<Dio>((ref) {
       ref.read(appUpdateRequiredProvider.notifier).requireUpdate(state);
     },
     onSessionExpired: () => ref.read(sessionProvider.notifier).expire(),
+    onDeviceRevoked: () => ref.read(sessionProvider.notifier).deviceRevoked(),
   );
 });

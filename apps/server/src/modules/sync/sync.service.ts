@@ -1,10 +1,12 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import semver from 'semver';
 import { AppError } from '../../common/errors/app-error.js';
 import { PrismaService } from '../../common/prisma/prisma.service.js';
 import type { AuthUser } from '../../common/school-scope/school-scope.guard.js';
 import { isAdmin, teachingHalaqaIds } from '../halaqat/halaqat.service.js';
 import { SchoolsService } from '../schools/schools.service.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
+import { ProgressService } from '../progress/progress.service.js';
 
 export const MAX_BATCH = 500;
 const CLOCK_TOLERANCE_MS = 5 * 60_000;
@@ -106,7 +108,13 @@ function parse(raw: unknown, index: number, now: number): Parsed {
 
 @Injectable()
 export class SyncService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly log = new Logger(SyncService.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly progress: ProgressService,
+    private readonly notifications: NotificationsService,
+  ) {}
 
   async push(schoolId: string, user: AuthUser, body: unknown): Promise<{ results: EventResult[] }> {
     const env = this.envelope(body);
@@ -127,6 +135,9 @@ export class SyncService {
       }
     });
 
+    // Filled inside the transaction, used once it has committed.
+    const touched = new Set<string>();
+    const absences: { student_id: string; date: string; slot: number }[] = [];
     await this.prisma.withSchool(
       schoolId,
       async (tx) => {
@@ -205,6 +216,15 @@ export class SyncService {
           ...(missRec.length ? (await tx.recitationEvent.findMany({ where: { id: { in: missRec } }, select: { id: true } })).map((r) => r.id) : []),
           ...(missAtt.length ? (await tx.attendanceEvent.findMany({ where: { id: { in: missAtt } }, select: { id: true } })).map((r) => r.id) : []),
         ]);
+        for (const p of accepted) {
+          // Duplicates count too: a repeated push repairs anything the first attempt did not finish.
+          if (!mine.has(p.id) && !insertedRec.has(p.id) && !insertedAtt.has(p.id)) continue;
+          touched.add(p.student_id);
+          if (p.kind === 'attendance' && p.status === 'absent') {
+            absences.push({ student_id: p.student_id, date: new Date(p.session_date).toISOString().slice(0, 10), slot: p.session_slot });
+          }
+        }
+
         const seen = new Set<string>();
         for (const p of accepted) {
           const inserted = (p.kind === 'recitation' ? insertedRec : insertedAtt).has(p.id) && !seen.has(p.id);
@@ -215,6 +235,13 @@ export class SyncService {
         }
 
         if (insertedRec.size) await SchoolsService.lockRiwayah(tx, schoolId);
+        const rejected = results.filter((r) => r?.status === 'rejected').length;
+        const day = new Date(new Date().toISOString().slice(0, 10));
+        await tx.syncDailyStat.upsert({
+          where: { school_id_day: { school_id: schoolId, day } },
+          create: { school_id: schoolId, day, events: env.events.length, rejected },
+          update: { events: { increment: env.events.length }, rejected: { increment: rejected } },
+        });
         await tx.syncCursor.upsert({
           where: { device_id_user_id_school_id: { device_id: env.device_id, user_id: user.id, school_id: schoolId } },
           create: { device_id: env.device_id, user_id: user.id, school_id: schoolId, last_seen_app_version: env.app_version },
@@ -223,6 +250,14 @@ export class SyncService {
       },
       { timeout: 30_000 },
     );
+    // The records are saved; a failure here must not make the device think otherwise. The next push or the
+    // nightly job brings the derived data up to date.
+    try {
+      await this.progress.recompute(schoolId, [...touched]);
+      await this.notifications.absences(schoolId, absences);
+    } catch (e) {
+      this.log.error(`after push: ${(e as Error).message}`);
+    }
     return { results };
   }
 

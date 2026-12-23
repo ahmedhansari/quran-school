@@ -161,6 +161,12 @@ class SessionController extends Notifier<SessionState> {
     state = const SignedOut(expired: true);
   }
 
+  /// The school withdrew this device: everything local goes, unsent records included.
+  Future<void> deviceRevoked() async {
+    await (await ref.read(localDatabaseProvider.future))?.wipeAll();
+    await expire();
+  }
+
   /// Signs out and wipes the device. Returns the number of unsent records when
   /// that stopped it; call again with [discardPending] after the person confirms.
   Future<int> signOut({bool discardPending = false}) async {

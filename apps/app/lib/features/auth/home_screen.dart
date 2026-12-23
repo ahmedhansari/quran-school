@@ -5,6 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/auth/session_controller.dart';
 import '../../core/db/database_providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../admin/admin_screen.dart';
+import '../dashboard/dashboard_screen.dart';
+import '../guardian/guardian_home.dart';
+import '../sync/sync_providers.dart';
 import '../teacher/halaqa_repository.dart';
 import 'auth_widgets.dart';
 
@@ -54,6 +58,37 @@ class HomeScreen extends ConsumerWidget {
             Text(l10n.noSchoolMessage, textAlign: TextAlign.center),
         ],
         const SizedBox(height: 24),
+        if (role == 'guardian' && !appOnly) const GuardianHome(),
+        if (role == 'school_admin' || role == 'supervisor') ...[
+          FilledButton.icon(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => DashboardScreen(schoolId: session.membership!.schoolId)),
+            ),
+            icon: const Icon(Icons.insights_outlined),
+            label: Text(l10n.dashboardTitle),
+          ),
+          const SizedBox(height: 12),
+        ],
+        if (role == 'school_admin') ...[
+          FilledButton.tonalIcon(
+            key: const Key('open_admin'),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const AdminScreen())),
+            icon: const Icon(Icons.manage_accounts_outlined),
+            label: Text(l10n.adminTitle),
+          ),
+          const SizedBox(height: 12),
+        ],
+        // US3: records waiting more than a day must not go unnoticed.
+        if (syncs && (ref.watch(syncStatusProvider).value?.stale ?? 0) > 0)
+          Card(
+            color: Theme.of(context).colorScheme.errorContainer,
+            child: ListTile(
+              leading: const Icon(Icons.warning_amber),
+              title: Text(l10n.staleBanner(ref.watch(syncStatusProvider).value!.stale)),
+              onTap: () => context.push('/sync'),
+            ),
+          ),
         if (syncs) const _Halaqat(),
         if (syncs)
           OutlinedButton.icon(

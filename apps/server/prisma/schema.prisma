@@ -134,6 +134,26 @@ model User {
   @@map("users")
 }
 
+/// Records received and refused per school and day.
+model SyncDailyStat {
+  school_id String   @db.Uuid
+  day       DateTime @db.Date
+  events    Int      @default(0)
+  rejected  Int      @default(0)
+  @@id([school_id, day])
+  @@map("sync_daily_stats")
+}
+
+/// A withdrawn device: it may not sync or renew its session until its user signs in again with the password.
+model RevokedDevice {
+  user_id    String   @db.Uuid
+  device_id  String
+  revoked_at DateTime @default(now()) @db.Timestamptz
+  revoked_by String   @db.Uuid
+  @@id([user_id, device_id])
+  @@map("revoked_devices")
+}
+
 model RefreshToken {
   id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   user_id    String    @db.Uuid
@@ -566,6 +586,22 @@ model SyncCursor {
   last_seen_app_version String?
   @@id([device_id, user_id, school_id])
   @@map("sync_cursors")
+}
+
+/// In-app inbox of a user. `dedupe_key` makes creating a notification safe to repeat.
+model Notification {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id  String    @db.Uuid
+  user_id    String    @db.Uuid
+  student_id String    @db.Uuid
+  kind       String
+  dedupe_key String
+  data       Json
+  created_at DateTime  @default(now()) @db.Timestamptz
+  read_at    DateTime? @db.Timestamptz
+  @@unique([user_id, dedupe_key])
+  @@index([school_id, user_id, created_at])
+  @@map("notifications")
 }
 
 model GuardianNotificationPref {

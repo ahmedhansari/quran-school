@@ -326,7 +326,7 @@ abstract class AppLocalizations {
   /// No description provided for @teacherSetupButton.
   ///
   /// In ar, this message translates to:
-  /// **'معلم جديد أو نسيت كلمة المرور؟'**
+  /// **'لدي كود تفعيل، أو نسيت كلمة المرور'**
   String get teacherSetupButton;
 
   /// No description provided for @guardianLinkTitle.
@@ -344,7 +344,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupCodeTitle.
   ///
   /// In ar, this message translates to:
-  /// **'تفعيل حساب المعلم'**
+  /// **'تفعيل حساب المعلم أو ولي الأمر'**
   String get setupCodeTitle;
 
   /// No description provided for @setupCodeHint.
@@ -928,6 +928,648 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حُفظ الحضور.'**
   String get attendanceSaved;
+
+  /// No description provided for @myChildrenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أبنائي'**
+  String get myChildrenTitle;
+
+  /// No description provided for @noChildren.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد طلاب مرتبطون بحسابك.'**
+  String get noChildren;
+
+  /// No description provided for @guardianDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة ولي الأمر غير مفعلة في مدرستك بعد.'**
+  String get guardianDisabled;
+
+  /// No description provided for @loadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحميل البيانات.'**
+  String get loadFailed;
+
+  /// No description provided for @retryButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get retryButton;
+
+  /// No description provided for @timelineTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل'**
+  String get timelineTab;
+
+  /// No description provided for @progressTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدم'**
+  String get progressTab;
+
+  /// No description provided for @noRecords.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد سجلات بعد.'**
+  String get noRecords;
+
+  /// No description provided for @recitationLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{type}: {range}'**
+  String recitationLine(String type, String range);
+
+  /// No description provided for @gradeValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدير {grade}'**
+  String gradeValue(int grade);
+
+  /// No description provided for @memorizedPages.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفوظ: {pages} صفحة'**
+  String memorizedPages(String pages);
+
+  /// No description provided for @solidPages.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثابت: {pages} صفحة'**
+  String solidPages(String pages);
+
+  /// No description provided for @juzApprox.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحو {juz} جزء'**
+  String juzApprox(String juz);
+
+  /// No description provided for @solidExplain.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثابت هو ما نالت آخر مراجعة له 4 أو 5.'**
+  String get solidExplain;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notificationsTitle;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشعارات.'**
+  String get noNotifications;
+
+  /// No description provided for @absenceNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'غاب {name} يوم {date}'**
+  String absenceNotice(String name, String date);
+
+  /// No description provided for @summaryNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص {name}: حضر {present}، غاب {absent}، وعدد التسميعات {recitations}'**
+  String summaryNotice(String name, int present, int absent, int recitations);
+
+  /// No description provided for @frequencyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص الأبناء'**
+  String get frequencyTitle;
+
+  /// No description provided for @frequencyDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومي'**
+  String get frequencyDaily;
+
+  /// No description provided for @frequencyWeekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعي'**
+  String get frequencyWeekly;
+
+  /// No description provided for @frequencyOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف'**
+  String get frequencyOff;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الحفظ. تحقق من الإنترنت.'**
+  String get saveFailed;
+
+  /// No description provided for @dashboardTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة المدرسة'**
+  String get dashboardTitle;
+
+  /// No description provided for @range7.
+  ///
+  /// In ar, this message translates to:
+  /// **'7 أيام'**
+  String get range7;
+
+  /// No description provided for @range30.
+  ///
+  /// In ar, this message translates to:
+  /// **'30 يوماً'**
+  String get range30;
+
+  /// No description provided for @solidTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ الثابت (صفحات)'**
+  String get solidTotal;
+
+  /// No description provided for @newPagesTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ الجديد (صفحات)'**
+  String get newPagesTotal;
+
+  /// No description provided for @attendanceRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة الحضور'**
+  String get attendanceRate;
+
+  /// No description provided for @reviewSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة الناجحة'**
+  String get reviewSuccess;
+
+  /// No description provided for @strugglingCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتعثرون'**
+  String get strugglingCount;
+
+  /// No description provided for @strugglingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلاب يحتاجون متابعة'**
+  String get strugglingTitle;
+
+  /// No description provided for @halaqatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحلقات'**
+  String get halaqatTitle;
+
+  /// No description provided for @halaqaLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضور {attendance} · جديد {newPages} · ثابت {solid}'**
+  String halaqaLine(String attendance, String newPages, String solid);
+
+  /// No description provided for @attendanceCurve.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحضور يوماً بيوم'**
+  String get attendanceCurve;
+
+  /// No description provided for @reasonLowGrades.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقديرات ضعيفة متتالية'**
+  String get reasonLowGrades;
+
+  /// No description provided for @reasonAbsence.
+  ///
+  /// In ar, this message translates to:
+  /// **'غياب متكرر'**
+  String get reasonAbsence;
+
+  /// No description provided for @cachedNumbers.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال. أرقام محفوظة بتاريخ {date}'**
+  String cachedNumbers(String date);
+
+  /// No description provided for @studentReport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير الطالب'**
+  String get studentReport;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير الطالب: {name}'**
+  String reportTitle(String name);
+
+  /// No description provided for @reportPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة من {from} إلى {to}'**
+  String reportPeriod(String from, String to);
+
+  /// No description provided for @reportDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get reportDate;
+
+  /// No description provided for @reportType.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get reportType;
+
+  /// No description provided for @reportRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقطع'**
+  String get reportRange;
+
+  /// No description provided for @reportGrade.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدير'**
+  String get reportGrade;
+
+  /// No description provided for @syncErrorDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُفعَّل السجل اليومي لمدرستك بعد. سجلاتك محفوظة على الجهاز.'**
+  String get syncErrorDisabled;
+
+  /// No description provided for @staleBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات غير مرسلة منذ أكثر من 24 ساعة: {count}. اضغط للمزامنة.'**
+  String staleBanner(int count);
+
+  /// No description provided for @adminTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة المدرسة'**
+  String get adminTitle;
+
+  /// No description provided for @studentsTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلاب'**
+  String get studentsTab;
+
+  /// No description provided for @halaqatTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحلقات'**
+  String get halaqatTab;
+
+  /// No description provided for @staffTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعلمون'**
+  String get staffTab;
+
+  /// No description provided for @addButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة'**
+  String get addButton;
+
+  /// No description provided for @editAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get editAction;
+
+  /// No description provided for @searchStudents.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم الطالب'**
+  String get searchStudents;
+
+  /// No description provided for @noItems.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد شيء بعد'**
+  String get noItems;
+
+  /// No description provided for @prevPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابق'**
+  String get prevPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get nextPage;
+
+  /// No description provided for @requiredField.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get requiredField;
+
+  /// No description provided for @genderLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجنس'**
+  String get genderLabel;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكر'**
+  String get genderMale;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنثى'**
+  String get genderFemale;
+
+  /// No description provided for @statusLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحالة'**
+  String get statusLabel;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get statusActive;
+
+  /// No description provided for @statusGraduated.
+  ///
+  /// In ar, this message translates to:
+  /// **'متخرج'**
+  String get statusGraduated;
+
+  /// No description provided for @statusTransferred.
+  ///
+  /// In ar, this message translates to:
+  /// **'منقول'**
+  String get statusTransferred;
+
+  /// No description provided for @statusLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'منقطع'**
+  String get statusLeft;
+
+  /// No description provided for @statusSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوفة'**
+  String get statusSuspended;
+
+  /// No description provided for @enrollAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل في حلقة'**
+  String get enrollAction;
+
+  /// No description provided for @unenrollAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء التسجيل في الحلقة'**
+  String get unenrollAction;
+
+  /// No description provided for @unenrollConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'سينتهي تسجيل الطالب في حلقته الحالية، ويبقى سجله السابق محفوظا.'**
+  String get unenrollConfirm;
+
+  /// No description provided for @guardianCodeAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود ولي الأمر'**
+  String get guardianCodeAction;
+
+  /// No description provided for @halaqaLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحلقة'**
+  String get halaqaLabel;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم'**
+  String get nameLabel;
+
+  /// No description provided for @phoneNumberLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get phoneNumberLabel;
+
+  /// No description provided for @roleLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور'**
+  String get roleLabel;
+
+  /// No description provided for @roleTeacherOption.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلم'**
+  String get roleTeacherOption;
+
+  /// No description provided for @roleSupervisorOption.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشرف'**
+  String get roleSupervisorOption;
+
+  /// No description provided for @levelLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى (اختياري)'**
+  String get levelLabel;
+
+  /// No description provided for @maxStudentsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقصى عدد للطلاب'**
+  String get maxStudentsLabel;
+
+  /// No description provided for @assignTeacherAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعيين معلم'**
+  String get assignTeacherAction;
+
+  /// No description provided for @teacherLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعلم'**
+  String get teacherLabel;
+
+  /// No description provided for @resetCodeAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود تفعيل جديد'**
+  String get resetCodeAction;
+
+  /// No description provided for @devicesAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجهزة'**
+  String get devicesAction;
+
+  /// No description provided for @noDevices.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يسجل الدخول من أي جهاز'**
+  String get noDevices;
+
+  /// No description provided for @revokeAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب الجهاز'**
+  String get revokeAction;
+
+  /// No description provided for @revokedLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسحوب'**
+  String get revokedLabel;
+
+  /// No description provided for @revokeConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيخرج الحساب من هذا الجهاز وتمحى بياناته المحلية عند أول اتصال، ومعها أي سجلات لم ترسل بعد.'**
+  String get revokeConfirm;
+
+  /// No description provided for @codeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكود'**
+  String get codeTitle;
+
+  /// No description provided for @codeOnce.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر هذا الكود مرة واحدة. سلّمه لصاحبه الآن.'**
+  String get codeOnce;
+
+  /// No description provided for @noCodeExisting.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الرقم له حساب من قبل، ويدخل بكلمة مروره نفسها.'**
+  String get noCodeExisting;
+
+  /// No description provided for @closeButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get closeButton;
+
+  /// No description provided for @doneMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ'**
+  String get doneMessage;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استيراد من Excel'**
+  String get importTitle;
+
+  /// No description provided for @importIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'نزّل قالب المدرسة، واملأه، ثم ارفعه. لا يُحفظ شيء قبل أن تراجع النتيجة وتؤكدها.'**
+  String get importIntro;
+
+  /// No description provided for @downloadTemplate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنزيل القالب'**
+  String get downloadTemplate;
+
+  /// No description provided for @pickWorkbook.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار الملف ورفعه'**
+  String get pickWorkbook;
+
+  /// No description provided for @importReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جار قراءة الملف'**
+  String get importReading;
+
+  /// No description provided for @importStillReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما زال الملف قيد القراءة. أعد المحاولة بعد قليل.'**
+  String get importStillReading;
+
+  /// No description provided for @importSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفوف الصالحة: {students} طالب، {teachers} معلم، {guardians} ولي أمر. صفوف فيها أخطاء: {errors}.'**
+  String importSummary(int students, int teachers, int guardians, int errors);
+
+  /// No description provided for @importRowError.
+  ///
+  /// In ar, this message translates to:
+  /// **'{sheet}، صف {row}: {message}'**
+  String importRowError(String sheet, int row, String message);
+
+  /// No description provided for @importCommit.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ الصفوف الصالحة'**
+  String get importCommit;
+
+  /// No description provided for @importSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ'**
+  String get importSaved;
+
+  /// No description provided for @printCodes.
+  ///
+  /// In ar, this message translates to:
+  /// **'طباعة أو مشاركة الأكواد'**
+  String get printCodes;
+
+  /// No description provided for @codesPdfTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكواد التفعيل'**
+  String get codesPdfTitle;
+
+  /// No description provided for @codesPdfHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'في شاشة الدخول اختر «لدي كود تفعيل»، ثم أدخل رقم هاتفك والكود. الكود صالح لمدة 7 أيام.'**
+  String get codesPdfHint;
+
+  /// No description provided for @importErrorMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'{code, select, MISSING_NAME{اسم الطالب مطلوب} INVALID_GENDER{الجنس يجب أن يكون ذكر أو أنثى} INVALID_DATE{التاريخ غير صحيح} UNKNOWN_HALAQA{الحلقة غير موجودة في المدرسة} HALAQA_FULL{الحلقة بلغت أقصى عدد} MISSING_GUARDIAN_NAME{اسم ولي الأمر مطلوب مع رقمه} INVALID_PHONE{رقم الهاتف غير صحيح} INVALID_RELATION{الصلة يجب أن تكون أب أو أم أو آخر} DUPLICATE_IN_FILE{هذا الطالب مكرر في الملف} MISSING_PHONE{رقم الهاتف مطلوب} NOT_A_WORKBOOK{الملف ليس ملف Excel} MISSING_SHEET{ورقة الطلاب غير موجودة، استعمل القالب} MISSING_COLUMN{عمود مطلوب غير موجود، استعمل القالب} TOO_MANY_ROWS{الملف أكبر من المسموح} other{تعذرت قراءة هذا الصف}}'**
+  String importErrorMessage(String code);
+
+  /// No description provided for @adminError.
+  ///
+  /// In ar, this message translates to:
+  /// **'{code, select, OFFLINE{لا يوجد اتصال. الإدارة تحتاج إلى الإنترنت.} VALIDATION_FAILED{تأكد من البيانات، خاصة رقم الهاتف} ALREADY_MEMBER{هذا الرقم مضاف بهذا الدور من قبل} ALREADY_ENROLLED{الطالب مسجل في هذه الحلقة} HALAQA_FULL{الحلقة ممتلئة} FORBIDDEN{ليست لديك صلاحية لهذا} NOT_FOUND{لم يعد هذا السجل موجودا} IMPORT_NOT_READY{هذا الملف حُفظ أو لم تكتمل قراءته} other{تعذر تنفيذ الطلب. أعد المحاولة.}}'**
+  String adminError(String code);
 }
 
 class _AppLocalizationsDelegate

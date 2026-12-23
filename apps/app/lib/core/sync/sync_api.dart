@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 
+import '../api/api_error.dart';
+
 /// The server could not be reached, or its reply never arrived. Safe to retry.
 class SyncNetworkException implements Exception {
   const SyncNetworkException(this.message);
@@ -7,6 +9,11 @@ class SyncNetworkException implements Exception {
 
   @override
   String toString() => 'SyncNetworkException: $message';
+}
+
+/// The school has not been switched on for the daily record (T270). Records stay on the device.
+class SyncDisabledException implements Exception {
+  const SyncDisabledException();
 }
 
 enum PushStatus { accepted, duplicate, rejected }
@@ -133,6 +140,7 @@ class HttpSyncApi implements SyncApi {
       return await request();
     } on DioException catch (error) {
       if (error.response == null) throw SyncNetworkException(error.message ?? error.type.name);
+      if (ApiException.fromDioException(error).code == 'FEATURE_DISABLED') throw const SyncDisabledException();
       rethrow;
     }
   }
