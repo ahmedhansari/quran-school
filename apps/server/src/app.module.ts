@@ -23,12 +23,13 @@ import { GuardianModule } from './modules/guardian/guardian.module.js';
 import { NotificationsModule } from './modules/notifications/notifications.module.js';
 import { SyncModule } from './modules/sync/sync.module.js';
 import { ExamsModule } from './modules/exams/exams.module.js';
+import { ReportsModule } from './modules/reports/reports.module.js';
 import { PrismaModule } from './common/prisma/prisma.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, FeatureFlagsModule, ExportsModule, ImportsModule, HealthModule, MushafModule, SyncModule, ExamsModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, PlatformModule, StorageCleanupModule, StorageModule, CommonModule.forRoot()],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, FeatureFlagsModule, ExportsModule, ImportsModule, HealthModule, MushafModule, SyncModule, ExamsModule, ReportsModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, PlatformModule, StorageCleanupModule, StorageModule, CommonModule.forRoot()],
   controllers: [AppController],
   providers: [AppService],
 })
