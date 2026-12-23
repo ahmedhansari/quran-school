@@ -43,6 +43,33 @@ describe('organizations and schools (T040)', () => {
     await http().post('/organizations').send({ name: 'Awqaf' }).expect(401);
   });
 
+  it('a school created without naming a mushaf gets the seeded Qalun edition', async () => {
+    await admin.query(`INSERT INTO mushaf_editions (code, riwayah, name) VALUES ('qalun-libya','qalun','Qalun') ON CONFLICT (code) DO NOTHING`);
+    const r = await http().post('/schools').set(bearer(platform))
+      .send({ name: 'Default Mushaf', admin: { phone: uniquePhone(), display_name: 'Admin Two' } }).expect(201);
+    schools.push(r.body.school.id);
+    const { rows } = await admin.query(`SELECT e.code FROM schools s JOIN mushaf_editions e ON e.id = s.mushaf_edition_id WHERE s.id = $1`, [r.body.school.id]);
+    expect(rows[0].code).toBe('qalun-libya');
+    await admin.query(`DELETE FROM setup_codes WHERE school_id = $1`, [r.body.school.id]);
+  });
+
+  it('GET /platform/schools and /platform/organizations are for the platform admin only, with each school\'s features', async () => {
+    const s = await seedSchool(admin, 'Listed');
+    schools.push(s.id);
+    const nobody = await userWithToken({ school: s.id, role: 'school_admin' });
+    await http().get('/platform/schools').set(bearer(nobody.token)).expect(403);
+    await http().get('/platform/organizations').set(bearer(nobody.token)).expect(403);
+    await http().put(`/schools/${s.id}/features/guardian_portal`).set(bearer(platform)).send({ enabled: true }).expect(200);
+    const list = (await http().get('/platform/schools').set(bearer(platform)).expect(200)).body;
+    const found = list.items.find((x: { id: string }) => x.id === s.id);
+    expect(found.name).toBeTruthy();
+    expect(found.features).toMatchObject({ guardian_portal: true, fees: false });
+    const org = (await http().post('/organizations').set(bearer(platform)).send({ name: 'Listed Org' }).expect(201)).body;
+    orgs.push(org.id);
+    const listed = (await http().get('/platform/organizations').set(bearer(platform)).expect(200)).body.items;
+    expect(listed).toContainEqual({ id: org.id, name: 'Listed Org' });
+  });
+
   it('creates a school with its top administrator, who gets a setup code', async () => {
     const org = (await http().post('/organizations').set(bearer(platform)).send({ name: 'Awqaf Tripoli' }).expect(201)).body;
     orgs.push(org.id);

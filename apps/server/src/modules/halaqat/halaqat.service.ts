@@ -64,7 +64,9 @@ export class HalaqatService {
     return this.prisma.withSchool(schoolId, async (tx) => {
       await this.mustFind(tx, id);
       await this.assertSection(tx, dto.section_id);
-      return tx.halaqa.update({ where: { id }, data: dto });
+      const { schedule, ...rest } = dto;
+      const sessions = schedule?.map((s) => ({ day: s.day, slot: s.slot, start_time: s.start_time }));
+      return tx.halaqa.update({ where: { id }, data: { ...rest, ...(sessions ? { schedule: sessions } : {}) } });
     });
   }
 
