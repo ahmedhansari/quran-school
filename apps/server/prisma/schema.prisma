@@ -677,3 +677,22 @@ model StaffAttendanceEvent {
   @@index([school_id, membership_id, session_date], map: "staff_att_school_member_date_idx")
   @@map("staff_attendance_events")
 }
+
+// ───────────── teacher notes (spec 003, module 4). Text or voice; the voice file is deleted after 90 days. ─────────────
+model TeacherNote {
+  id                  String    @id @db.Uuid
+  school_id           String    @db.Uuid
+  student_id          String    @db.Uuid
+  recitation_event_id String?   @db.Uuid
+  author_membership_id String   @db.Uuid
+  kind                String
+  body                String?
+  audio_key           String?
+  audio_mime          String?
+  audio_seconds       Int?      @db.SmallInt
+  recorded_at         DateTime  @db.Timestamptz
+  created_at          DateTime  @default(now()) @db.Timestamptz
+  audio_deleted_at    DateTime? @db.Timestamptz
+  @@index([school_id, student_id, recorded_at])
+  @@map("teacher_notes")
+}
