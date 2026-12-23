@@ -1,11 +1,11 @@
 {
-    "name": "quran_school_app",
-    "short_name": "quran_school_app",
+    "name": "المدرسة القرآنية",
+    "short_name": "المدرسة القرآنية",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F5EFE3",
+    "theme_color": "#2B4A3B",
+    "description": "منصة المدرسة القرآنية",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

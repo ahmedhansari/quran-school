@@ -1,9 +1,11 @@
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
+import 'package:uuid/uuid.dart';
 
 import 'database_key_store.dart';
 import 'db_executor_stub.dart'
     if (dart.library.io) 'db_executor_native.dart';
+import 'sync_tables.dart';
 
 part 'app_database.g.dart';
 
@@ -38,14 +40,116 @@ void buildSqlCipherSetup(
   execute("PRAGMA key = '$escaped';");
 }
 
-@DriftDatabase(tables: [LocalMetaEntries])
+/// Sign-out was asked while records are still waiting to be sent.
+class PendingEventsException implements Exception {
+  const PendingEventsException(this.count);
+  final int count;
+
+  @override
+  String toString() => 'PendingEventsException: $count unsent records.';
+}
+
+@DriftDatabase(tables: [
+  LocalMetaEntries,
+  Students,
+  Enrollments,
+  Plans,
+  RecitationEvents,
+  AttendanceEvents,
+  FeatureFlags,
+  Outbox,
+  SyncStateEntries,
+])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  /// Additive only: version 2 adds the offline tables and keeps version 1 data.
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            for (final table in _offlineTables) {
+              await m.createTable(table);
+            }
+          }
+        },
+      );
+
+  List<TableInfo<Table, Object?>> get _offlineTables => [
+        students,
+        enrollments,
+        plans,
+        recitationEvents,
+        attendanceEvents,
+        featureFlags,
+        outbox,
+        syncStateEntries,
+      ];
+
+  Future<String?> syncValue(String key) async =>
+      (await (select(syncStateEntries)..where((t) => t.key.equals(key)))
+              .getSingleOrNull())
+          ?.value;
+
+  Future<void> setSyncValue(String key, String? value) async {
+    if (value == null) {
+      await (delete(syncStateEntries)..where((t) => t.key.equals(key))).go();
+    } else {
+      await into(syncStateEntries).insertOnConflictUpdate(
+        SyncStateEntriesCompanion.insert(key: key, value: value),
+      );
+    }
+  }
+
+  /// Stable for the life of the installation; the server ties sessions to it.
+  Future<String> deviceId() => transaction(() async {
+        final existing = await getMetaValue('device_id');
+        if (existing != null) return existing;
+        final created = const Uuid().v4();
+        await setMetaValue('device_id', created);
+        return created;
+      });
+
+  Future<int> pendingCount() => _countOutbox();
+
+  /// Records waiting longer than 24 hours.
+  Future<int> staleCount(DateTime now) => _countOutbox(
+        before: now.subtract(const Duration(hours: 24)).millisecondsSinceEpoch,
+      );
+
+  Future<int> _countOutbox({int? before}) async {
+    final count = outbox.seq.count();
+    final query = selectOnly(outbox)..addColumns([count]);
+    if (before != null) {
+      query.where(outbox.createdAtMs.isSmallerThanValue(before));
+    }
+    return (await query.getSingle()).read(count)!;
+  }
+
+  Future<DateTime?> lastSyncAt() async {
+    final value = await syncValue('last_sync_at');
+    return value == null ? null : DateTime.parse(value);
+  }
+
+  /// Removes every school record from the device (revoked device). Keeps the device id.
+  Future<void> wipeAll() => transaction(() async {
+        for (final table in _offlineTables) {
+          await delete(table).go();
+        }
+      });
+
+  /// Sign-out wipe: unsent records are only dropped when the user confirmed it.
+  Future<void> wipeForSignOut({bool discardPending = false}) =>
+      transaction(() async {
+        final pending = await pendingCount();
+        if (pending > 0 && !discardPending) throw PendingEventsException(pending);
+        await wipeAll();
+      });
 
   Future<String?> getMetaValue(String key) async {
     final row = await (select(localMetaEntries)
