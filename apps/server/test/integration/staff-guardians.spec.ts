@@ -67,6 +67,28 @@ describe('staff, guardians and photo consent (T071, T073)', () => {
     await http().post('/auth/login').send({ phone: existing.phone, password: PASSWORD }).expect(201);
   });
 
+  it('GET /staff: the admin sees this school\'s teachers and supervisors with their halaqat, nobody else\'s', async () => {
+    const t = await member(A.id, 'teacher');
+    const other = await member(B.id, 'teacher');
+    const h = (await http().post('/halaqat').set(as(adminA, A.id)).send({ name: 'Staff list halaqa' }).expect(201)).body;
+    await http().post(`/halaqat/${h.id}/teachers`).set(as(adminA, A.id)).send({ user_id: t.id, is_primary: true }).expect(201);
+    await http().get('/staff').set(as(teacherA, A.id)).expect(403);
+    const { items } = (await http().get('/staff').set(as(adminA, A.id)).expect(200)).body;
+    expect(items.find((x: { user_id: string }) => x.user_id === t.id)).toMatchObject({ role: 'teacher', phone: t.phone, halaqa_ids: [h.id] });
+    expect(items.map((x: { user_id: string }) => x.user_id)).not.toContain(other.id);
+    expect(items.every((x: { role: string }) => x.role === 'teacher' || x.role === 'supervisor')).toBe(true);
+  });
+
+  it('GET /students carries the current enrolment so it can be ended', async () => {
+    const sid = await seedStudent(admin, A.id, 'Enrolled Kid');
+    const h = (await http().post('/halaqat').set(as(adminA, A.id)).send({ name: 'Enrolment halaqa' }).expect(201)).body;
+    const e = (await http().post(`/halaqat/${h.id}/enrollments`).set(as(adminA, A.id)).send({ student_id: sid }).expect(201)).body;
+    const find = async () => (await http().get('/students?q=Enrolled Kid').set(as(adminA, A.id)).expect(200)).body.items[0];
+    expect((await find()).enrollments).toEqual([{ id: e.id, halaqa_id: h.id }]);
+    await http().post(`/enrollments/${e.id}/end`).set(as(adminA, A.id)).expect(201);
+    expect((await find()).enrollments).toEqual([]);
+  });
+
   it('POST /students/:id/guardians links a guardian (new account gets a setup code)', async () => {
     const sid = await seedStudent(admin, A.id, 'Linked Kid');
     const phone = uniquePhone();

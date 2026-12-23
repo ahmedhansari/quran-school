@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/auth/session_controller.dart';
 import '../../core/db/database_providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../admin/admin_screen.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../guardian/guardian_home.dart';
 import '../sync/sync_providers.dart';
@@ -66,6 +67,15 @@ class HomeScreen extends ConsumerWidget {
             ),
             icon: const Icon(Icons.insights_outlined),
             label: Text(l10n.dashboardTitle),
+          ),
+          const SizedBox(height: 12),
+        ],
+        if (role == 'school_admin') ...[
+          FilledButton.tonalIcon(
+            key: const Key('open_admin'),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const AdminScreen())),
+            icon: const Icon(Icons.manage_accounts_outlined),
+            label: Text(l10n.adminTitle),
           ),
           const SizedBox(height: 12),
         ],

@@ -148,7 +148,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianLinkHint => 'أدخل كود الربط الذي استلمته من المدرسة';
 
   @override
-  String get setupCodeTitle => 'تفعيل حساب المعلم';
+  String get setupCodeTitle => 'تفعيل حساب المعلم أو ولي الأمر';
 
   @override
   String get setupCodeHint => 'أدخل كود التفعيل الذي أعطاك إياه مدير المدرسة';
@@ -633,5 +633,227 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String staleBanner(int count) {
     return 'سجلات غير مرسلة منذ أكثر من 24 ساعة: $count. اضغط للمزامنة.';
+  }
+
+  @override
+  String get adminTitle => 'إدارة المدرسة';
+
+  @override
+  String get studentsTab => 'الطلاب';
+
+  @override
+  String get halaqatTab => 'الحلقات';
+
+  @override
+  String get staffTab => 'المعلمون';
+
+  @override
+  String get addButton => 'إضافة';
+
+  @override
+  String get editAction => 'تعديل';
+
+  @override
+  String get searchStudents => 'ابحث باسم الطالب';
+
+  @override
+  String get noItems => 'لا يوجد شيء بعد';
+
+  @override
+  String get prevPage => 'السابق';
+
+  @override
+  String get nextPage => 'التالي';
+
+  @override
+  String get requiredField => 'هذا الحقل مطلوب';
+
+  @override
+  String get genderLabel => 'الجنس';
+
+  @override
+  String get genderMale => 'ذكر';
+
+  @override
+  String get genderFemale => 'أنثى';
+
+  @override
+  String get statusLabel => 'الحالة';
+
+  @override
+  String get statusActive => 'نشط';
+
+  @override
+  String get statusGraduated => 'متخرج';
+
+  @override
+  String get statusTransferred => 'منقول';
+
+  @override
+  String get statusLeft => 'منقطع';
+
+  @override
+  String get statusSuspended => 'موقوفة';
+
+  @override
+  String get enrollAction => 'تسجيل في حلقة';
+
+  @override
+  String get unenrollAction => 'إنهاء التسجيل في الحلقة';
+
+  @override
+  String get unenrollConfirm =>
+      'سينتهي تسجيل الطالب في حلقته الحالية، ويبقى سجله السابق محفوظا.';
+
+  @override
+  String get guardianCodeAction => 'كود ولي الأمر';
+
+  @override
+  String get halaqaLabel => 'الحلقة';
+
+  @override
+  String get nameLabel => 'الاسم';
+
+  @override
+  String get phoneNumberLabel => 'رقم الهاتف';
+
+  @override
+  String get roleLabel => 'الدور';
+
+  @override
+  String get roleTeacherOption => 'معلم';
+
+  @override
+  String get roleSupervisorOption => 'مشرف';
+
+  @override
+  String get levelLabel => 'المستوى (اختياري)';
+
+  @override
+  String get maxStudentsLabel => 'أقصى عدد للطلاب';
+
+  @override
+  String get assignTeacherAction => 'تعيين معلم';
+
+  @override
+  String get teacherLabel => 'المعلم';
+
+  @override
+  String get resetCodeAction => 'كود تفعيل جديد';
+
+  @override
+  String get devicesAction => 'الأجهزة';
+
+  @override
+  String get noDevices => 'لم يسجل الدخول من أي جهاز';
+
+  @override
+  String get revokeAction => 'سحب الجهاز';
+
+  @override
+  String get revokedLabel => 'مسحوب';
+
+  @override
+  String get revokeConfirm =>
+      'سيخرج الحساب من هذا الجهاز وتمحى بياناته المحلية عند أول اتصال، ومعها أي سجلات لم ترسل بعد.';
+
+  @override
+  String get codeTitle => 'الكود';
+
+  @override
+  String get codeOnce => 'يظهر هذا الكود مرة واحدة. سلّمه لصاحبه الآن.';
+
+  @override
+  String get noCodeExisting =>
+      'هذا الرقم له حساب من قبل، ويدخل بكلمة مروره نفسها.';
+
+  @override
+  String get closeButton => 'إغلاق';
+
+  @override
+  String get doneMessage => 'تم الحفظ';
+
+  @override
+  String get importTitle => 'استيراد من Excel';
+
+  @override
+  String get importIntro =>
+      'نزّل قالب المدرسة، واملأه، ثم ارفعه. لا يُحفظ شيء قبل أن تراجع النتيجة وتؤكدها.';
+
+  @override
+  String get downloadTemplate => 'تنزيل القالب';
+
+  @override
+  String get pickWorkbook => 'اختيار الملف ورفعه';
+
+  @override
+  String get importReading => 'جار قراءة الملف';
+
+  @override
+  String get importStillReading =>
+      'ما زال الملف قيد القراءة. أعد المحاولة بعد قليل.';
+
+  @override
+  String importSummary(int students, int teachers, int guardians, int errors) {
+    return 'الصفوف الصالحة: $students طالب، $teachers معلم، $guardians ولي أمر. صفوف فيها أخطاء: $errors.';
+  }
+
+  @override
+  String importRowError(String sheet, int row, String message) {
+    return '$sheet، صف $row: $message';
+  }
+
+  @override
+  String get importCommit => 'حفظ الصفوف الصالحة';
+
+  @override
+  String get importSaved => 'تم الحفظ';
+
+  @override
+  String get printCodes => 'طباعة أو مشاركة الأكواد';
+
+  @override
+  String get codesPdfTitle => 'أكواد التفعيل';
+
+  @override
+  String get codesPdfHint =>
+      'في التطبيق اختر تفعيل الحساب، ثم أدخل رقم هاتفك والكود. الكود صالح لمدة 7 أيام.';
+
+  @override
+  String importErrorMessage(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'MISSING_NAME': 'اسم الطالب مطلوب',
+      'INVALID_GENDER': 'الجنس يجب أن يكون ذكر أو أنثى',
+      'INVALID_DATE': 'التاريخ غير صحيح',
+      'UNKNOWN_HALAQA': 'الحلقة غير موجودة في المدرسة',
+      'HALAQA_FULL': 'الحلقة بلغت أقصى عدد',
+      'MISSING_GUARDIAN_NAME': 'اسم ولي الأمر مطلوب مع رقمه',
+      'INVALID_PHONE': 'رقم الهاتف غير صحيح',
+      'INVALID_RELATION': 'الصلة يجب أن تكون أب أو أم أو آخر',
+      'DUPLICATE_IN_FILE': 'هذا الطالب مكرر في الملف',
+      'MISSING_PHONE': 'رقم الهاتف مطلوب',
+      'NOT_A_WORKBOOK': 'الملف ليس ملف Excel',
+      'MISSING_SHEET': 'ورقة الطلاب غير موجودة، استعمل القالب',
+      'MISSING_COLUMN': 'عمود مطلوب غير موجود، استعمل القالب',
+      'TOO_MANY_ROWS': 'الملف أكبر من المسموح',
+      'other': 'تعذرت قراءة هذا الصف',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String adminError(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'OFFLINE': 'لا يوجد اتصال. الإدارة تحتاج إلى الإنترنت.',
+      'VALIDATION_FAILED': 'تأكد من البيانات، خاصة رقم الهاتف',
+      'ALREADY_MEMBER': 'هذا الرقم مضاف بهذا الدور من قبل',
+      'ALREADY_ENROLLED': 'الطالب مسجل في هذه الحلقة',
+      'HALAQA_FULL': 'الحلقة ممتلئة',
+      'FORBIDDEN': 'ليست لديك صلاحية لهذا',
+      'NOT_FOUND': 'لم يعد هذا السجل موجودا',
+      'IMPORT_NOT_READY': 'هذا الملف حُفظ أو لم تكتمل قراءته',
+      'other': 'تعذر تنفيذ الطلب. أعد المحاولة.',
+    });
+    return '$_temp0';
   }
 }
