@@ -17,6 +17,7 @@ import { MushafModule } from '../../src/modules/mushaf/mushaf.module.js';
 import { ImportsModule } from '../../src/modules/imports/imports.module.js';
 import { AttendanceModule } from '../../src/modules/attendance/attendance.module.js';
 import { PlansModule } from '../../src/modules/plans/plans.module.js';
+import { DashboardModule } from '../../src/modules/dashboard/dashboard.module.js';
 import { GuardianModule } from '../../src/modules/guardian/guardian.module.js';
 import { NotificationsModule } from '../../src/modules/notifications/notifications.module.js';
 import { SyncModule } from '../../src/modules/sync/sync.module.js';
@@ -27,7 +28,7 @@ import { PrismaModule } from '../../src/common/prisma/prisma.module.js';
 
 export async function createApp(): Promise<INestApplication> {
   const mod = await Test.createTestingModule({
-    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, SyncModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
+    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, SyncModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
   }).compile();
   const app = mod.createNestApplication<NestExpressApplication>();
   configureApp(app);

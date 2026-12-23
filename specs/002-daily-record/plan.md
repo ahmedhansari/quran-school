@@ -95,6 +95,11 @@ Resp: { changes: { students:[], enrollments:[], plans:[], recitation_events:[], 
 - الإسقاط يُحدَّث بعد كل دفعة مزامنة داخل الطلب نفسه (بدل مهمة BullMQ)، وليلاً.
 - الإشعارات في صندوق داخل التطبيق، وخلف مفتاح `guardian_portal`. الملخص اليومي بنفس وقت الأسبوعي (`weekly_summary_time`). إرسال FCM منفذ `PushSender` فارغ إلى أن يوجد حساب Firebase.
 
+## لوحة المدير (T260–T265)
+
+- الحضور ونجاح المراجعة (4 أو 5) والحفظ الجديد تُحسب من الأحداث للفترة المطلوبة. الثابت والمتعثرون من الحالة الحالية. المنحنى من `daily_school_stats`.
+- المهمة الليلية تعمل من 02:00 بتوقيت المدرسة (`SCHOOL_JOBS_SCHEDULE=on`)، وتعيد حساب تقدم الجميع ثم تخزن يوم أمس.
+
 الخوارزمية تُكتب مرتين (Dart وTypeScript) وتُختبر بملف حالات مشترك `packages/quran-data/test-cases/next-range.json`.
 
 ## Project Structure (additions)

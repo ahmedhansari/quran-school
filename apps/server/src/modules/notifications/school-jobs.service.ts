@@ -2,6 +2,7 @@ import { Injectable, Logger, type OnModuleDestroy, type OnModuleInit } from '@ne
 import { Queue, Worker } from 'bullmq';
 import { PrismaService } from '../../common/prisma/prisma.service.js';
 import { newRedis, queuePrefix } from '../../common/queue/redis.js';
+import { DashboardService } from '../dashboard/dashboard.service.js';
 import { ProgressService } from '../progress/progress.service.js';
 import { effectiveEvents } from '../progress/next-range.js';
 import { addDays, localTime } from './local-time.js';
@@ -9,6 +10,7 @@ import { type NewNotification, NotificationsService } from './notifications.serv
 import { PushSender } from './push-sender.js';
 
 const QUEUE = 'school-jobs';
+const NIGHTLY_MINUTE = 2 * 60;
 
 /**
  * Work that happens at a school's own time. `run` is safe to repeat at any moment: everything it makes has a
@@ -25,6 +27,7 @@ export class SchoolJobsService implements OnModuleInit, OnModuleDestroy {
     private readonly progress: ProgressService,
     private readonly notifications: NotificationsService,
     private readonly push: PushSender,
+    private readonly dashboard: DashboardService,
   ) {}
 
   async onModuleInit() {
@@ -42,16 +45,25 @@ export class SchoolJobsService implements OnModuleInit, OnModuleDestroy {
     await this.queue?.close();
   }
 
-  async run(now = new Date()) {
+  /** `only` narrows the run to some schools (tests, or repairing one school by hand). */
+  async run(now = new Date(), only?: string[]) {
     const schools = await this.prisma.client.$queryRaw<{ id: string }[]>`SELECT id::text FROM job_schools()`;
-    for (const { id } of schools) {
+    for (const { id } of schools.filter((s) => !only || only.includes(s.id))) {
       try {
+        await this.nightly(id, now);
         await this.summaries(id, now);
       } catch (e) {
         // One school's failure must not stop the others; the next tick tries again.
         this.log.error(`school ${id}: ${(e as Error).message}`);
       }
     }
+  }
+
+  /** From 02:00 at the school: yesterday's indicators (US5). */
+  private async nightly(schoolId: string, now: Date) {
+    const school = await this.prisma.withSchool(schoolId, (tx) => tx.school.findUniqueOrThrow({ where: { id: schoolId }, select: { timezone: true } }));
+    const local = localTime(now, school.timezone);
+    if (local.minutes >= NIGHTLY_MINUTE) await this.dashboard.storeDay(schoolId, addDays(local.date, -1));
   }
 
   /** FR-050: a daily summary at the school's summary time, and a weekly one on its summary day. */

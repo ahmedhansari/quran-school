@@ -35,7 +35,7 @@ const recitation = (student: string, type: string, grade: number, date = DAY) =>
   entity: 'recitation', schema_version: 1,
   data: {
     id: uuidv7(), student_id: student, halaqa_id: H1, type, mushaf_edition_id: edition,
-    from_surah: 1, from_ayah: 1, to_surah: 1, to_ayah: 7, grade, note: 'أحسنت', recorded_at: `${date}T06:30:00Z`,
+    from_surah: 1, from_ayah: 1, to_surah: 1, to_ayah: 7, grade, note: 'أحسنت', recorded_at: `${date}T06:3${type === 'new' ? 0 : 5}:00Z`,
   },
 });
 const push = async (events: object[]) => {
@@ -131,10 +131,10 @@ describe('progress, notifications and the guardian portal (T224, T243, T250, T25
   it('the daily summary is made once, after the school time, and obeys the preference', async () => {
     const jobs = app.get(SchoolJobsService);
     const summaries = async () => (await inbox()).filter((i) => i.kind !== 'absence');
-    await jobs.run(new Date(`${DAY}T15:00:00Z`)); // 17:00 in Tripoli
+    await jobs.run(new Date(`${DAY}T15:00:00Z`), [A]); // 17:00 in Tripoli
     expect(await summaries()).toEqual([]);
-    await jobs.run(new Date(`${DAY}T16:05:00Z`));
-    await jobs.run(new Date(`${DAY}T16:20:00Z`));
+    await jobs.run(new Date(`${DAY}T16:05:00Z`), [A]);
+    await jobs.run(new Date(`${DAY}T16:20:00Z`), [A]);
     const daily = await summaries();
     expect(daily.map((i) => i.student_id).sort()).toEqual([S1, S2].sort());
     expect(daily.find((i) => i.student_id === S2)!.data).toMatchObject({ present: 1, absent: 0, recitations: 2 });
@@ -145,9 +145,9 @@ describe('progress, notifications and the guardian portal (T224, T243, T250, T25
 
   it('the weekly summary comes on the school day (Saturday by default) at 18:00', async () => {
     const jobs = app.get(SchoolJobsService);
-    await jobs.run(new Date('2026-12-25T16:05:00Z')); // Friday
+    await jobs.run(new Date('2026-12-25T16:05:00Z'), [A]); // Friday
     expect((await inbox()).filter((i) => i.kind === 'weekly')).toEqual([]);
-    await jobs.run(new Date('2026-12-26T16:05:00Z'));
+    await jobs.run(new Date('2026-12-26T16:05:00Z'), [A]);
     const weekly = (await inbox()).filter((i) => i.kind === 'weekly');
     expect(weekly.map((i) => i.student_id).sort()).toEqual([S1, S2].sort());
     expect(weekly.find((i) => i.student_id === S2)!.data).toMatchObject({ present: 1, recitations: 2 });
