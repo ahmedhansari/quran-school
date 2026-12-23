@@ -420,7 +420,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planMinor => 'المراجعة الصغرى (صفحات)';
 
   @override
-  String get planMajor => 'المراجعة الكبرى (أجزاء)';
+  String get planMajor => 'المراجعة الكبرى (أحزاب)';
+
+  @override
+  String get planMajorInvalid => 'من نصف حزب فأكثر، أو 0 لإيقافها';
 
   @override
   String get planSaved => 'حُفظت الخطة.';

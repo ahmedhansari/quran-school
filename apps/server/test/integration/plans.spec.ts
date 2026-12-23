@@ -98,6 +98,14 @@ describe('PUT /students/:studentId/plan (T225)', () => {
     await put(S1, supervisorA).expect(403);
   });
 
+  it('the teacher sets the major review from half a hizb (4 thumns) upwards', async () => {
+    await put(S1, teacher1, { ...plan, major_review_juz: 0, major_review_thumns: 40 }).expect(200);
+    const row = (await admin.query(`SELECT major_review_thumns FROM memorization_plans WHERE student_id = $1`, [S1])).rows[0];
+    expect(row.major_review_thumns).toBe(40);
+    await put(S1, teacher1, { ...plan, major_review_thumns: 3 }).expect(422);
+    await put(S1, teacher1, { ...plan, major_review_thumns: 481 }).expect(422);
+  });
+
   it('rejects impossible values', async () => {
     for (const bad of [{ direction: 'up' }, { start_surah: 115 }, { start_ayah: 0 }, { start_surah: 1, start_ayah: 30 }, { daily_new_ayahs: 0 }, { minor_review_pages: -1 }, { major_review_juz: 31 }]) {
       const res = await put(S1, adminA, { ...plan, ...bad });

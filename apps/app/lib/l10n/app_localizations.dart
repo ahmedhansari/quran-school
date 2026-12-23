@@ -836,8 +836,14 @@ abstract class AppLocalizations {
   /// No description provided for @planMajor.
   ///
   /// In ar, this message translates to:
-  /// **'المراجعة الكبرى (أجزاء)'**
+  /// **'المراجعة الكبرى (أحزاب)'**
   String get planMajor;
+
+  /// No description provided for @planMajorInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'من نصف حزب فأكثر، أو 0 لإيقافها'**
+  String get planMajorInvalid;
 
   /// No description provided for @planSaved.
   ///

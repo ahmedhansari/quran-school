@@ -152,4 +152,28 @@ void main() {
     expect(sent.single.$2, containsPair('direction', 'forward'));
     expect(find.text('المقترح: الفاتحة 1–7'), findsOneWidget);
   });
+
+  testWidgets('the major review is set in hizbs, from half a hizb', (tester) async {
+    final sent = <Map<String, Object?>>[];
+    final dio = Dio()
+      ..interceptors.add(InterceptorsWrapper(onRequest: (options, handler) {
+        sent.add((options.data as Map).cast());
+        handler.resolve(Response(requestOptions: options, statusCode: 200));
+      }));
+    await open(tester, api: dio);
+    await tap(tester, find.text('أحمد'));
+    await tap(tester, find.text('خطة الحفظ'));
+    // The seeded plan holds one juz, shown as two hizbs.
+    expect(tester.widget<TextFormField>(find.byKey(const Key('plan-major'))).controller!.text, '2');
+    for (final bad in ['0.25', '1.2', '61']) {
+      await tester.enterText(find.byKey(const Key('plan-major')), bad);
+      await tap(tester, find.text('حفظ'));
+      expect(find.text('من نصف حزب فأكثر، أو 0 لإيقافها'), findsOneWidget, reason: bad);
+    }
+    expect(sent, isEmpty);
+    await tester.enterText(find.byKey(const Key('plan-major')), '0.5');
+    await tap(tester, find.text('حفظ'));
+    expect(sent.single, containsPair('major_review_thumns', 4));
+    expect(sent.single, containsPair('major_review_juz', 0));
+  });
 }
