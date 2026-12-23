@@ -2,6 +2,7 @@ import { Injectable, Logger, type OnModuleDestroy, type OnModuleInit } from '@ne
 import { Queue, Worker } from 'bullmq';
 import { PrismaService } from '../../common/prisma/prisma.service.js';
 import { newRedis, queuePrefix } from '../../common/queue/redis.js';
+import { PilotService } from '../pilot/pilot.service.js';
 import { DashboardService } from '../dashboard/dashboard.service.js';
 import { ProgressService } from '../progress/progress.service.js';
 import { effectiveEvents } from '../progress/next-range.js';
@@ -28,6 +29,7 @@ export class SchoolJobsService implements OnModuleInit, OnModuleDestroy {
     private readonly notifications: NotificationsService,
     private readonly push: PushSender,
     private readonly dashboard: DashboardService,
+    private readonly pilot: PilotService,
   ) {}
 
   async onModuleInit() {
@@ -63,7 +65,10 @@ export class SchoolJobsService implements OnModuleInit, OnModuleDestroy {
   private async nightly(schoolId: string, now: Date) {
     const school = await this.prisma.withSchool(schoolId, (tx) => tx.school.findUniqueOrThrow({ where: { id: schoolId }, select: { timezone: true } }));
     const local = localTime(now, school.timezone);
-    if (local.minutes >= NIGHTLY_MINUTE) await this.dashboard.storeDay(schoolId, addDays(local.date, -1));
+    if (local.minutes < NIGHTLY_MINUTE) return;
+    const yesterday = addDays(local.date, -1);
+    // Only the run that stores the day raises the alert, so it is raised once.
+    if (await this.dashboard.storeDay(schoolId, yesterday)) await this.pilot.alert(schoolId, yesterday);
   }
 
   /** FR-050: a daily summary at the school's summary time, and a weekly one on its summary day. */

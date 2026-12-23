@@ -235,6 +235,13 @@ export class SyncService {
         }
 
         if (insertedRec.size) await SchoolsService.lockRiwayah(tx, schoolId);
+        const rejected = results.filter((r) => r?.status === 'rejected').length;
+        const day = new Date(new Date().toISOString().slice(0, 10));
+        await tx.syncDailyStat.upsert({
+          where: { school_id_day: { school_id: schoolId, day } },
+          create: { school_id: schoolId, day, events: env.events.length, rejected },
+          update: { events: { increment: env.events.length }, rejected: { increment: rejected } },
+        });
         await tx.syncCursor.upsert({
           where: { device_id_user_id_school_id: { device_id: env.device_id, user_id: user.id, school_id: schoolId } },
           create: { device_id: env.device_id, user_id: user.id, school_id: schoolId, last_seen_app_version: env.app_version },

@@ -174,7 +174,7 @@ export class DashboardService {
       if (await tx.dailySchoolStat.findFirst({ where: { stat_date: new Date(date), halaqa_id: null } })) return null;
       return (await tx.studentProgress.findMany({ select: { student_id: true } })).map((p) => p.student_id);
     });
-    if (!ids) return;
+    if (!ids) return false;
     // Absences and the passing of days can change who is struggling, so everyone is recounted nightly (T224).
     await this.progress.recompute(schoolId, ids);
     await this.prisma.withSchool(
@@ -189,5 +189,6 @@ export class DashboardService {
       },
       { timeout: 60_000 },
     );
+    return true;
   }
 }

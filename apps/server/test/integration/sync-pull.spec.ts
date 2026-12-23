@@ -100,7 +100,7 @@ describe('GET /sync/pull (T212, T213)', () => {
     expect(c.plans[0]).toMatchObject({ direction: 'forward', start_surah: 1, major_review_juz: 0, major_review_thumns: null, daily_new_thumns: null });
     expect(ids(c.recitation_events)).toEqual([r1.data.id]);
     expect(ids(c.attendance_events)).toEqual([a1.data.id]);
-    expect(c.feature_flags).toEqual({ guardian_portal: true });
+    expect(c.feature_flags).toEqual({ daily_record_v1: true, guardian_portal: true });
     expect(res.body.has_more).toBe(false);
     expect(res.body.removed).toEqual({ halaqa_ids: [] });
     expect(new Date(res.body.server_time).getTime()).toBeGreaterThan(Date.now() - 60_000);

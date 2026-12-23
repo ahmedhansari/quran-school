@@ -17,6 +17,7 @@ import { MushafModule } from '../../src/modules/mushaf/mushaf.module.js';
 import { ImportsModule } from '../../src/modules/imports/imports.module.js';
 import { AttendanceModule } from '../../src/modules/attendance/attendance.module.js';
 import { PlansModule } from '../../src/modules/plans/plans.module.js';
+import { PilotModule } from '../../src/modules/pilot/pilot.module.js';
 import { DashboardModule } from '../../src/modules/dashboard/dashboard.module.js';
 import { GuardianModule } from '../../src/modules/guardian/guardian.module.js';
 import { NotificationsModule } from '../../src/modules/notifications/notifications.module.js';
@@ -28,7 +29,7 @@ import { PrismaModule } from '../../src/common/prisma/prisma.module.js';
 
 export async function createApp(): Promise<INestApplication> {
   const mod = await Test.createTestingModule({
-    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, SyncModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
+    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, SyncModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
   }).compile();
   const app = mod.createNestApplication<NestExpressApplication>();
   configureApp(app);
@@ -58,6 +59,8 @@ export async function seedSchool(admin: pg.Pool, name = 'school') {
   await admin.query(`INSERT INTO mushaf_editions (id, code, riwayah, name) VALUES ($1,$2,'qalun','t')`, [edition, `e-${edition}`]);
   const id = randomUUID();
   await admin.query(`INSERT INTO schools (id, name, mushaf_edition_id) VALUES ($1,$2,$3)`, [id, name, edition]);
+  // Test schools are pilot schools; a test that needs the module off removes this.
+  await admin.query(`INSERT INTO feature_flags (school_id, feature, enabled) VALUES ($1,'daily_record_v1',true)`, [id]);
   return { id, edition };
 }
 
@@ -80,7 +83,7 @@ export async function cleanup(admin: pg.Pool, ids: { users?: string[]; schools?:
   await admin.query(`DELETE FROM refresh_tokens WHERE user_id = ANY($1)`, [users]);
   await admin.query(`DELETE FROM login_attempts WHERE phone IN (SELECT phone FROM users WHERE id = ANY($1))`, [users]);
   await admin.query(`DELETE FROM audit_log WHERE actor_user_id = ANY($1)`, [users]);
-  for (const t of ['recitation_events', 'attendance_events', 'memorization_plans', 'student_progress', 'daily_school_stats', 'sync_cursors', 'guardian_notification_prefs', 'imports', 'exports', 'access_grants', 'enrollments', 'halaqa_teachers', 'notifications', 'sections', 'guardian_links', 'link_codes', 'setup_codes', 'feature_flags', 'memberships', 'students']) {
+  for (const t of ['recitation_events', 'attendance_events', 'memorization_plans', 'student_progress', 'daily_school_stats', 'sync_cursors', 'guardian_notification_prefs', 'imports', 'exports', 'access_grants', 'enrollments', 'halaqa_teachers', 'notifications', 'sync_daily_stats', 'sections', 'guardian_links', 'link_codes', 'setup_codes', 'feature_flags', 'memberships', 'students']) {
     await admin.query(`DELETE FROM ${t} WHERE school_id = ANY($1)`, [schools]);
   }
   await admin.query(`DELETE FROM audit_log WHERE school_id = ANY($1)`, [schools]);

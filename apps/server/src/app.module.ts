@@ -16,6 +16,7 @@ import { StorageCleanupModule } from './modules/storage-cleanup/storage-cleanup.
 import { MushafModule } from './modules/mushaf/mushaf.module.js';
 import { AttendanceModule } from './modules/attendance/attendance.module.js';
 import { PlansModule } from './modules/plans/plans.module.js';
+import { PilotModule } from './modules/pilot/pilot.module.js';
 import { DashboardModule } from './modules/dashboard/dashboard.module.js';
 import { GuardianModule } from './modules/guardian/guardian.module.js';
 import { NotificationsModule } from './modules/notifications/notifications.module.js';
@@ -25,7 +26,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, FeatureFlagsModule, ExportsModule, ImportsModule, HealthModule, MushafModule, SyncModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, StorageCleanupModule, StorageModule, CommonModule.forRoot()],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, FeatureFlagsModule, ExportsModule, ImportsModule, HealthModule, MushafModule, SyncModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, StorageCleanupModule, StorageModule, CommonModule.forRoot()],
   controllers: [AppController],
   providers: [AppService],
 })

@@ -134,6 +134,16 @@ model User {
   @@map("users")
 }
 
+/// Records received and refused per school and day.
+model SyncDailyStat {
+  school_id String   @db.Uuid
+  day       DateTime @db.Date
+  events    Int      @default(0)
+  rejected  Int      @default(0)
+  @@id([school_id, day])
+  @@map("sync_daily_stats")
+}
+
 /// A withdrawn device: it may not sync or renew its session until its user signs in again with the password.
 model RevokedDevice {
   user_id    String   @db.Uuid
