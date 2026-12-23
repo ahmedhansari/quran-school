@@ -4,7 +4,7 @@ import '../../l10n/app_localizations.dart';
 
 /// One field of an admin form: free text, or a choice when [choices] is given.
 class FormItem {
-  const FormItem(this.key, this.label, {this.choices, this.initial = '', this.required = true, this.number = false, this.ltr = false});
+  const FormItem(this.key, this.label, {this.choices, this.initial = '', this.required = true, this.number = false, this.ltr = false, this.pattern, this.patternError});
 
   final String key;
   final String label;
@@ -13,6 +13,8 @@ class FormItem {
   final bool required;
   final bool number;
   final bool ltr;
+  final RegExp? pattern;
+  final String? patternError;
 }
 
 /// Returns the values, or null when the dialog was dismissed.
@@ -31,13 +33,17 @@ class _AdminForm extends StatefulWidget {
 class _AdminFormState extends State<_AdminForm> {
   final _form = GlobalKey<FormState>();
   late final _values = {
-    for (final i in widget.items) i.key: i.initial.isEmpty && i.choices != null ? i.choices!.keys.firstOrNull ?? '' : i.initial,
+    for (final i in widget.items) i.key: i.initial.isEmpty && i.choices != null && i.required ? i.choices!.keys.firstOrNull ?? '' : i.initial,
   };
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    String? check(FormItem item, String? value) => item.required && (value ?? '').trim().isEmpty ? l10n.requiredField : null;
+    String? check(FormItem item, String? value) {
+      final text = (value ?? '').trim();
+      if (text.isEmpty) return item.required ? l10n.requiredField : null;
+      return item.pattern != null && !item.pattern!.hasMatch(text) ? item.patternError : null;
+    }
 
     return AlertDialog(
       title: Text(widget.title),

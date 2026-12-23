@@ -8,10 +8,15 @@ import '../guardian/guardian_repository.dart' show Json, rowsOf;
 import 'admin_form.dart';
 import 'admin_repository.dart';
 import 'import_screen.dart';
+import 'schedule_dialog.dart';
+import 'school_settings_screen.dart';
 
 /// Students, halaqat and staff of one school (school admin only).
 class AdminScreen extends StatelessWidget {
-  const AdminScreen({super.key});
+  const AdminScreen({super.key, this.schoolId});
+
+  /// Shows the school settings when known.
+  final String? schoolId;
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +27,13 @@ class AdminScreen extends StatelessWidget {
         appBar: AppBar(
           title: Text(l10n.adminTitle),
           actions: [
+            if (schoolId != null)
+              IconButton(
+                key: const Key('school_settings'),
+                tooltip: l10n.schoolSettings,
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => SchoolSettingsScreen(schoolId: schoolId!))),
+              ),
             IconButton(
               tooltip: l10n.importTitle,
               icon: const Icon(Icons.upload_file),
@@ -258,6 +270,12 @@ class _Halaqat extends ConsumerWidget {
     await _send(context, ref, (api) => api.post('/halaqat/${halaqa['id']}/teachers', data: {...values, 'is_primary': true}));
   }
 
+  Future<void> _schedule(BuildContext context, WidgetRef ref, Json halaqa) async {
+    final sessions = await showScheduleDialog(context, rowsOf(halaqa['schedule'] ?? const <Object>[]));
+    if (sessions == null || !context.mounted) return;
+    await _send(context, ref, (api) => api.patch('/halaqat/${halaqa['id']}', data: {'schedule': sessions}));
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
@@ -281,6 +299,7 @@ class _Halaqat extends ConsumerWidget {
                     trailing: _menu(h['id'] as String, {
                       l10n.editAction: () => _edit(context, ref, h),
                       l10n.assignTeacherAction: () => _assign(context, ref, h),
+                      l10n.scheduleAction: () => _schedule(context, ref, h),
                     }),
                   ),
               ],
