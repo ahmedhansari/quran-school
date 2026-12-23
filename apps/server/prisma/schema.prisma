@@ -766,3 +766,24 @@ model MessageRead {
   @@index([school_id])
   @@map("message_reads")
 }
+
+// ───────────── waiting list (spec 003, module 7). Requests keep their place and status; none is deleted. ─────────────
+model WaitingRequest {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id      String    @db.Uuid
+  student_name   String
+  guardian_name  String
+  guardian_phone String
+  gender         Gender
+  birth_date     DateTime? @db.Date
+  notes          String?
+  status         String    @default("waiting")
+  position       Int
+  student_id     String?   @db.Uuid
+  decision_note  String?
+  created_at     DateTime  @default(now()) @db.Timestamptz
+  decided_at     DateTime? @db.Timestamptz
+  @@unique([school_id, position])
+  @@index([school_id, status])
+  @@map("waiting_requests")
+}

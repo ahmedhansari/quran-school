@@ -29,6 +29,7 @@ import { StaffAttendanceModule } from '../../src/modules/staff-attendance/staff-
 import { NotesModule } from '../../src/modules/notes/notes.module.js';
 import { ExternalNotificationsModule } from '../../src/modules/external-notifications/external-notifications.module.js';
 import { MessagingModule } from '../../src/modules/messaging/messaging.module.js';
+import { WaitingListModule } from '../../src/modules/waiting-list/waiting-list.module.js';
 import { configureApp } from '../../src/app.setup.js';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { CommonModule } from '../../src/common/common.module.js';
@@ -36,7 +37,7 @@ import { PrismaModule } from '../../src/common/prisma/prisma.module.js';
 
 export async function createApp(): Promise<INestApplication> {
   const mod = await Test.createTestingModule({
-    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, SyncModule, ExamsModule, ReportsModule, StaffAttendanceModule, NotesModule, ExternalNotificationsModule, MessagingModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, PlatformModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
+    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, SyncModule, ExamsModule, ReportsModule, StaffAttendanceModule, NotesModule, ExternalNotificationsModule, MessagingModule, WaitingListModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, PlatformModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
   }).compile();
   const app = mod.createNestApplication<NestExpressApplication>();
   configureApp(app);
@@ -90,7 +91,7 @@ export async function cleanup(admin: pg.Pool, ids: { users?: string[]; schools?:
   await admin.query(`DELETE FROM refresh_tokens WHERE user_id = ANY($1)`, [users]);
   await admin.query(`DELETE FROM login_attempts WHERE phone IN (SELECT phone FROM users WHERE id = ANY($1))`, [users]);
   await admin.query(`DELETE FROM audit_log WHERE actor_user_id = ANY($1)`, [users]);
-  for (const t of ['message_reads', 'messages', 'message_threads', 'outbound_messages', 'guardian_channel_consents', 'teacher_notes', 'staff_attendance_events', 'exam_results', 'exam_assignments', 'recitation_events', 'attendance_events', 'memorization_plans', 'student_progress', 'daily_school_stats', 'sync_cursors', 'guardian_notification_prefs', 'imports', 'exports', 'access_grants', 'enrollments', 'halaqa_teachers', 'notifications', 'sync_daily_stats', 'sections', 'guardian_links', 'link_codes', 'setup_codes', 'feature_flags', 'memberships', 'students']) {
+  for (const t of ['waiting_requests', 'message_reads', 'messages', 'message_threads', 'outbound_messages', 'guardian_channel_consents', 'teacher_notes', 'staff_attendance_events', 'exam_results', 'exam_assignments', 'recitation_events', 'attendance_events', 'memorization_plans', 'student_progress', 'daily_school_stats', 'sync_cursors', 'guardian_notification_prefs', 'imports', 'exports', 'access_grants', 'enrollments', 'halaqa_teachers', 'notifications', 'sync_daily_stats', 'sections', 'guardian_links', 'link_codes', 'setup_codes', 'feature_flags', 'memberships', 'students']) {
     await admin.query(`DELETE FROM ${t} WHERE school_id = ANY($1)`, [schools]);
   }
   await admin.query(`DELETE FROM audit_log WHERE school_id = ANY($1)`, [schools]);
