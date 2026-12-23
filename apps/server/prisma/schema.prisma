@@ -307,6 +307,8 @@ model School {
   exam_unit_juz     Int           @default(1) @db.SmallInt
   exam_pass_mark    Int           @default(70) @db.SmallInt
   external_monthly_cap Int        @default(500)
+  messaging_hours_start Int       @default(480) @db.SmallInt
+  messaging_hours_end   Int       @default(1200) @db.SmallInt
   organization      Organization? @relation(fields: [organization_id], references: [id])
   mushaf_edition    MushafEdition @relation(fields: [mushaf_edition_id], references: [id])
   @@map("schools")
@@ -728,4 +730,39 @@ model OutboundMessage {
   @@index([school_id, status])
   @@index([school_id, sent_at])
   @@map("outbound_messages")
+}
+
+// ───────────── messaging (spec 003, module 6). Messages are append-only. ─────────────
+/// `teacher_membership_id` empty means the thread is addressed to the school administration.
+model MessageThread {
+  id                    String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  school_id             String   @db.Uuid
+  guardian_user_id      String   @db.Uuid
+  student_id            String   @db.Uuid
+  teacher_membership_id String?  @db.Uuid
+  created_at            DateTime @default(now()) @db.Timestamptz
+  @@index([school_id, guardian_user_id])
+  @@index([school_id, teacher_membership_id])
+  @@map("message_threads")
+}
+
+model Message {
+  id             String   @id @db.Uuid
+  school_id      String   @db.Uuid
+  thread_id      String   @db.Uuid
+  sender_user_id String   @db.Uuid
+  body           String
+  created_at     DateTime @default(now()) @db.Timestamptz
+  @@index([thread_id, created_at])
+  @@map("messages")
+}
+
+model MessageRead {
+  thread_id String   @db.Uuid
+  user_id   String   @db.Uuid
+  school_id String   @db.Uuid
+  read_at   DateTime @db.Timestamptz
+  @@id([thread_id, user_id])
+  @@index([school_id])
+  @@map("message_reads")
 }
