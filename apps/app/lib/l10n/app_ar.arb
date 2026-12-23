@@ -257,5 +257,7 @@
   "reportDate": "التاريخ",
   "reportType": "النوع",
   "reportRange": "المقطع",
-  "reportGrade": "التقدير"
+  "reportGrade": "التقدير",
+  "staleBanner": "سجلات غير مرسلة منذ أكثر من 24 ساعة: {count}. اضغط للمزامنة.",
+  "@staleBanner": {"placeholders": {"count": {"type": "int"}}}
 }

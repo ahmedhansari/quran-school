@@ -1198,6 +1198,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التقدير'**
   String get reportGrade;
+
+  /// No description provided for @staleBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات غير مرسلة منذ أكثر من 24 ساعة: {count}. اضغط للمزامنة.'**
+  String staleBanner(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -4,7 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:quran_school_app/core/api/update_required_screen.dart';
 import 'package:quran_school_app/core/api/update_required_state.dart';
 import 'package:quran_school_app/core/auth/session_controller.dart';
+import 'package:flutter/foundation.dart';
+import 'package:quran_school_app/core/db/database_providers.dart';
 import 'package:quran_school_app/features/auth/auth_gate.dart';
+import 'package:quran_school_app/features/auth/idle_sign_out.dart';
 import 'package:quran_school_app/features/teacher/halaqa_today_screen.dart';
 import 'package:quran_school_app/core/theme/app_theme.dart';
 import 'package:quran_school_app/features/sync/sync_providers.dart';
@@ -54,7 +57,12 @@ class QuranSchoolApp extends ConsumerWidget {
             },
           );
         }
-        return child ?? const SizedBox.shrink();
+        // NFR-018: shared computers ask for the password again after a quiet quarter hour.
+        return IdleSignOut(
+          enabled: (ref.watch(isWebProvider) || defaultTargetPlatform == TargetPlatform.windows) && ref.watch(sessionProvider) is Ready,
+          onIdle: () => ref.read(sessionProvider.notifier).expire(),
+          child: child ?? const SizedBox.shrink(),
+        );
       },
     );
   }

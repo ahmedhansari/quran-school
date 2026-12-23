@@ -625,4 +625,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportGrade => 'التقدير';
+
+  @override
+  String staleBanner(int count) {
+    return 'سجلات غير مرسلة منذ أكثر من 24 ساعة: $count. اضغط للمزامنة.';
+  }
 }

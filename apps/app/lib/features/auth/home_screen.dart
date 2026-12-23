@@ -7,6 +7,7 @@ import '../../core/db/database_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../guardian/guardian_home.dart';
+import '../sync/sync_providers.dart';
 import '../teacher/halaqa_repository.dart';
 import 'auth_widgets.dart';
 
@@ -68,6 +69,16 @@ class HomeScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
         ],
+        // US3: records waiting more than a day must not go unnoticed.
+        if (syncs && (ref.watch(syncStatusProvider).value?.stale ?? 0) > 0)
+          Card(
+            color: Theme.of(context).colorScheme.errorContainer,
+            child: ListTile(
+              leading: const Icon(Icons.warning_amber),
+              title: Text(l10n.staleBanner(ref.watch(syncStatusProvider).value!.stale)),
+              onTap: () => context.push('/sync'),
+            ),
+          ),
         if (syncs) const _Halaqat(),
         if (syncs)
           OutlinedButton.icon(

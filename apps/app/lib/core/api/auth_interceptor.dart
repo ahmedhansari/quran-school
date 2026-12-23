@@ -15,6 +15,7 @@ class AuthInterceptor extends QueuedInterceptor {
     required this.dio,
     required this.refreshDio,
     required this.onSessionExpired,
+    this.onDeviceRevoked,
   });
 
   static const String _retriedKey = '__quran_school_retried__';
@@ -31,6 +32,9 @@ class AuthInterceptor extends QueuedInterceptor {
   final Dio dio;
   final Dio refreshDio;
   final Future<void> Function() onSessionExpired;
+
+  /// NFR-013: the school withdrew this device.
+  final Future<void> Function()? onDeviceRevoked;
 
   Future<TokenPair?>? _inFlightRefresh;
 
@@ -148,7 +152,8 @@ class AuthInterceptor extends QueuedInterceptor {
       );
       await tokenStore.saveTokens(pair);
       return pair;
-    } on DioException {
+    } on DioException catch (e) {
+      if (ApiException.fromDioException(e).code == 'DEVICE_REVOKED') await onDeviceRevoked?.call();
       return null;
     }
   }
