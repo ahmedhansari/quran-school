@@ -24,14 +24,25 @@ class Membership {
   int get hashCode => Object.hash(schoolId, role);
 }
 
+/// An organisation (a group of schools) the person supervises.
+class Organization {
+  const Organization({required this.id, required this.name});
+  factory Organization.fromJson(Map<String, Object?> json) => Organization(id: json['id'] as String, name: json['name'] as String);
+  final String id;
+  final String name;
+  Map<String, Object?> toJson() => {'id': id, 'name': name};
+}
+
 class Profile {
-  const Profile({required this.userId, required this.displayName, required this.memberships, this.isPlatformAdmin = false});
+  const Profile({required this.userId, required this.displayName, required this.memberships, this.isPlatformAdmin = false, this.organizations = const []});
 
   factory Profile.fromJson(Map<String, Object?> json) => Profile(
         userId: json['user_id'] as String,
         displayName: json['display_name'] as String,
         memberships: [for (final m in json['memberships'] as List) Membership.fromJson((m as Map).cast())],
         isPlatformAdmin: json['is_platform_admin'] == true,
+        // Older saved profiles have none.
+        organizations: [for (final o in (json['organizations'] as List? ?? const [])) Organization.fromJson((o as Map).cast())],
       );
 
   final String userId;
@@ -40,12 +51,14 @@ class Profile {
 
   /// Runs the platform itself (creates schools, switches services); the server checks it on every call.
   final bool isPlatformAdmin;
+  final List<Organization> organizations;
 
   Map<String, Object?> toJson() => {
         'user_id': userId,
         'display_name': displayName,
         'memberships': [for (final m in memberships) m.toJson()],
         'is_platform_admin': isPlatformAdmin,
+        'organizations': [for (final o in organizations) o.toJson()],
       };
 }
 
@@ -102,6 +115,7 @@ class HttpAuthApi implements AuthApi {
             displayName: user['display_name'] as String,
             memberships: [for (final m in data['memberships'] as List) Membership.fromJson((m as Map).cast())],
             isPlatformAdmin: user['is_platform_admin'] == true,
+            organizations: [for (final o in (data['organizations'] as List? ?? const [])) Organization.fromJson((o as Map).cast())],
           ),
         );
       });

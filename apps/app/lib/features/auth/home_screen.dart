@@ -12,6 +12,7 @@ import '../guardian/guardian_home.dart';
 import '../modules/exams_screens.dart';
 import '../modules/messaging_screens.dart';
 import '../modules/modules_screen.dart';
+import '../modules/org_stats_screen.dart';
 import '../platform_admin/platform_screen.dart';
 import '../sync/sync_providers.dart';
 import '../teacher/halaqa_repository.dart';
@@ -80,6 +81,15 @@ class HomeScreen extends ConsumerWidget {
             ),
             icon: const Icon(Icons.insights_outlined),
             label: Text(l10n.dashboardTitle),
+          ),
+          const SizedBox(height: 12),
+        ],
+        for (final org in session.profile.organizations) ...[
+          FilledButton.tonalIcon(
+            key: Key('open_org_stats_${org.id}'),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => OrgStatsScreen(organizationId: org.id))),
+            icon: const Icon(Icons.insights_outlined),
+            label: Text('${l10n.orgStatsTitle}: ${org.name}'),
           ),
           const SizedBox(height: 12),
         ],

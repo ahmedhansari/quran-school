@@ -1170,4 +1170,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notesAudioGone =>
       'The recording was deleted after the retention period';
+
+  @override
+  String get voiceTitle => 'Voice note';
+
+  @override
+  String get voiceRecord => 'Start recording';
+
+  @override
+  String get voiceStop => 'Stop';
+
+  @override
+  String get voiceSend => 'Send';
+
+  @override
+  String get voiceDiscard => 'Discard';
+
+  @override
+  String get voiceNoPermission => 'No microphone permission';
+
+  @override
+  String get voiceMax => 'Maximum 60 seconds';
 }

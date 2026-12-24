@@ -119,7 +119,13 @@ export class AuthService {
   async session(userId: string, deviceId: string) {
     const user = await this.prisma.client.user.findUniqueOrThrow({ where: { id: userId } });
     const tokens = await this.tokens.issue(userId, deviceId);
-    return { ...tokens, user: publicUser(user), memberships: await this.memberships(userId) };
+    return { ...tokens, user: publicUser(user), memberships: await this.memberships(userId), organizations: await this.organizations(userId) };
+  }
+
+  /** The organisations this person supervises, so the app can offer the statistics screen. */
+  async organizations(userId: string) {
+    const rows = await this.prisma.client.orgMembership.findMany({ where: { user_id: userId }, include: { organization: { select: { name: true } } } });
+    return rows.map((o) => ({ id: o.organization_id, name: o.organization.name })).sort((a, b) => a.name.localeCompare(b.name, 'ar') || a.id.localeCompare(b.id));
   }
 
   /** Short, human-friendly code like K7QM-2XPA (no look-alike characters). */

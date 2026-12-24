@@ -2164,6 +2164,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حُذف التسجيل بعد مدة الحفظ'**
   String get notesAudioGone;
+
+  /// No description provided for @voiceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة صوتية'**
+  String get voiceTitle;
+
+  /// No description provided for @voiceRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ التسجيل'**
+  String get voiceRecord;
+
+  /// No description provided for @voiceStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف'**
+  String get voiceStop;
+
+  /// No description provided for @voiceSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get voiceSend;
+
+  /// No description provided for @voiceDiscard.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاهل'**
+  String get voiceDiscard;
+
+  /// No description provided for @voiceNoPermission.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد إذن للميكروفون'**
+  String get voiceNoPermission;
+
+  /// No description provided for @voiceMax.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأقصى 60 ثانية'**
+  String get voiceMax;
 }
 
 class _AppLocalizationsDelegate

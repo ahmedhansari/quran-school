@@ -1168,4 +1168,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notesAudioGone => 'حُذف التسجيل بعد مدة الحفظ';
+
+  @override
+  String get voiceTitle => 'ملاحظة صوتية';
+
+  @override
+  String get voiceRecord => 'ابدأ التسجيل';
+
+  @override
+  String get voiceStop => 'إيقاف';
+
+  @override
+  String get voiceSend => 'إرسال';
+
+  @override
+  String get voiceDiscard => 'تجاهل';
+
+  @override
+  String get voiceNoPermission => 'لا يوجد إذن للميكروفون';
+
+  @override
+  String get voiceMax => 'الحد الأقصى 60 ثانية';
 }

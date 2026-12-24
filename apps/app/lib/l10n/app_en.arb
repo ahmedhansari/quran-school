@@ -92,5 +92,12 @@
   "notesAdd": "New note",
   "notesBody": "Note text",
   "notesAudio": "Voice note",
-  "notesAudioGone": "The recording was deleted after the retention period"
+  "notesAudioGone": "The recording was deleted after the retention period",
+  "voiceTitle": "Voice note",
+  "voiceRecord": "Start recording",
+  "voiceStop": "Stop",
+  "voiceSend": "Send",
+  "voiceDiscard": "Discard",
+  "voiceNoPermission": "No microphone permission",
+  "voiceMax": "Maximum 60 seconds"
 }

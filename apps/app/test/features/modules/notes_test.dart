@@ -3,11 +3,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_school_app/core/api/api_client.dart';
+import 'package:quran_school_app/core/flags/feature_flags.dart';
 import 'package:quran_school_app/core/theme/app_theme.dart';
 import 'package:quran_school_app/features/modules/notes_screen.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
 
 void main() {
+  testWidgets('the notes entry shows only where the school switched notes on', (tester) async {
+    Future<void> pump(Set<String> on) async {
+      await tester.pumpWidget(ProviderScope(
+        key: UniqueKey(),
+        overrides: [enabledFeaturesProvider('sch1').overrideWith((ref) async => on)],
+        child: MaterialApp(
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: const Scaffold(body: NotesAction(schoolId: 'sch1', studentId: 's1', name: 'أحمد')),
+        ),
+      ));
+      await tester.pumpAndSettle();
+    }
+
+    await pump({});
+    expect(find.byKey(const Key('open_student_notes')), findsNothing);
+    await pump({'notes'});
+    expect(find.byKey(const Key('open_student_notes')), findsOneWidget);
+  });
+
   late Map<String, Object?> bodies;
   late List<String> calls;
 

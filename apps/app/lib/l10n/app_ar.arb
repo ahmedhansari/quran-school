@@ -424,5 +424,12 @@
   "notesAdd": "ملاحظة جديدة",
   "notesBody": "نص الملاحظة",
   "notesAudio": "ملاحظة صوتية",
-  "notesAudioGone": "حُذف التسجيل بعد مدة الحفظ"
+  "notesAudioGone": "حُذف التسجيل بعد مدة الحفظ",
+  "voiceTitle": "ملاحظة صوتية",
+  "voiceRecord": "ابدأ التسجيل",
+  "voiceStop": "إيقاف",
+  "voiceSend": "إرسال",
+  "voiceDiscard": "تجاهل",
+  "voiceNoPermission": "لا يوجد إذن للميكروفون",
+  "voiceMax": "الحد الأقصى 60 ثانية"
 }

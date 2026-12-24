@@ -12,7 +12,7 @@ export class MeController {
 
   @Get()
   async me(@Req() req: { user: { id: string }; userRecord: Parameters<typeof publicUser>[0] }) {
-    return { user: publicUser(req.userRecord), memberships: await this.auth.memberships(req.user.id) };
+    return { user: publicUser(req.userRecord), memberships: await this.auth.memberships(req.user.id), organizations: await this.auth.organizations(req.user.id) };
   }
 
   /** Where to reach this device with a notification. */

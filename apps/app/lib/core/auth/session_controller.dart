@@ -10,7 +10,7 @@ import 'pin_lock.dart';
 import 'secure_values.dart';
 import '../push/push_service.dart';
 
-export 'auth_api.dart' show Membership, Profile, AuthSession;
+export 'auth_api.dart' show Membership, Organization, Profile, AuthSession;
 
 sealed class SessionState {
   const SessionState();
