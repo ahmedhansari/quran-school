@@ -53,6 +53,7 @@ dependencies:
   pdf: ^3.14.0
   printing: ^6.0.0
   file_selector: ^1.1.0
+  workmanager: ^0.10.11
 
 dev_dependencies:
   flutter_test:
