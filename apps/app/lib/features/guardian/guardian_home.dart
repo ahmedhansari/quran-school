@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/flags/feature_flags.dart';
+import '../modules/guardian_modules.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -9,7 +11,8 @@ import 'remote_view.dart';
 
 /// The guardian's part of the home page: their children and their notifications.
 class GuardianHome extends ConsumerWidget {
-  const GuardianHome({super.key});
+  const GuardianHome({super.key, this.schoolId});
+  final String? schoolId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,7 +37,7 @@ class GuardianHome extends ConsumerWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute<void>(
-                        builder: (_) => ChildScreen(studentId: child['id'] as String, name: child['full_name'] as String),
+                        builder: (_) => ChildScreen(studentId: child['id'] as String, name: child['full_name'] as String, schoolId: schoolId),
                       ),
                     ),
                   ),
@@ -49,6 +52,8 @@ class GuardianHome extends ConsumerWidget {
           label: Text(l10n.notificationsTitle),
         ),
         const SizedBox(height: 12),
+        if (schoolId != null && (ref.watch(enabledFeaturesProvider(schoolId!)).value?.contains('external_notifications') ?? false))
+          const WhatsAppConsentTile(),
       ],
     );
   }

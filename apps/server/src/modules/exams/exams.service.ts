@@ -78,7 +78,8 @@ export class ExamsService {
         where: { status: 'assigned', ...(mine ? { examiner_membership_id: { in: mine.map((m) => m.id) } } : {}) },
         orderBy: [{ created_at: 'asc' }, { id: 'asc' }],
       });
-      return { items: rows.map((a) => ({ id: a.id, student_id: a.student_id, unit_juz: a.unit_juz, scheduled_for: a.scheduled_for, status: a.status })) };
+      const names = new Map((await tx.student.findMany({ select: { id: true, full_name: true } })).map((x) => [x.id, x.full_name]));
+      return { items: rows.map((a) => ({ id: a.id, student_id: a.student_id, student_name: names.get(a.student_id) ?? '', unit_juz: a.unit_juz, scheduled_for: a.scheduled_for, status: a.status })) };
     });
   }
 
@@ -179,6 +180,7 @@ export class ExamsService {
   gap(schoolId: string) {
     return this.prisma.withSchool(schoolId, async (tx) => {
       const results = withSuperseded(await tx.examResult.findMany({ orderBy: [{ recorded_at: 'asc' }, { id: 'asc' }] })).filter((r) => !r.superseded_by);
+      const names = new Map((await tx.student.findMany({ select: { id: true, full_name: true } })).map((x) => [x.id, x.full_name]));
       const items = [];
       for (const r of results) {
         const reviews = await tx.recitationEvent.findMany({
@@ -188,7 +190,7 @@ export class ExamsService {
         const after = (s: number, a: number, s0: number, a0: number) => s > s0 || (s === s0 && a >= a0);
         const inRange = reviews.filter((e) => after(e.from_surah, e.from_ayah, r.from_surah, r.from_ayah) && after(r.to_surah, r.to_ayah, e.to_surah, e.to_ayah)).slice(0, GAP_SAMPLE);
         const avg = inRange.length ? (inRange.reduce((n, e) => n + e.grade, 0) / inRange.length) * 20 : null;
-        items.push({ result_id: r.id, student_id: r.student_id, committee_score: r.score, teacher_average: avg, gap: avg === null ? null : avg - r.score, sample: inRange.length });
+        items.push({ result_id: r.id, student_id: r.student_id, student_name: names.get(r.student_id) ?? '', committee_score: r.score, teacher_average: avg, gap: avg === null ? null : avg - r.score, sample: inRange.length });
       }
       return { items };
     });

@@ -928,4 +928,118 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get weeklySummaryDayLabel => 'يوم الملخص الأسبوعي';
+
+  @override
+  String get modulesTitle => 'وحدات إضافية';
+
+  @override
+  String get modulesNone => 'لا توجد وحدات مفعّلة لمدرستك';
+
+  @override
+  String get examsTitle => 'الاختبار المستقل';
+
+  @override
+  String get examsReadyTab => 'جاهزون';
+
+  @override
+  String get examsGapTab => 'الفجوة';
+
+  @override
+  String get examsSettingsTab => 'الإعدادات';
+
+  @override
+  String get examsNoneReady => 'لا طالب جاهز للاختبار الآن';
+
+  @override
+  String get examsAssign => 'تعيين ممتحن';
+
+  @override
+  String get examsExaminer => 'الممتحن';
+
+  @override
+  String get examsUnitJuz => 'وحدة الاختبار: كل كم جزءا';
+
+  @override
+  String get examsPassMark => 'حد النجاح من 100';
+
+  @override
+  String get examsNoGap => 'لا نتائج بعد';
+
+  @override
+  String get examsMyTitle => 'اختباراتي';
+
+  @override
+  String get examsNoAssignments => 'لا اختبار معيَّن لك';
+
+  @override
+  String get examsEnterResult => 'تسجيل النتيجة';
+
+  @override
+  String get examsScore => 'الدرجة من 100';
+
+  @override
+  String get examsFromSurah => 'من سورة (رقم)';
+
+  @override
+  String get examsFromAyah => 'من آية';
+
+  @override
+  String get examsToSurah => 'إلى سورة (رقم)';
+
+  @override
+  String get examsToAyah => 'إلى آية';
+
+  @override
+  String get examsPass => 'ناجح';
+
+  @override
+  String get examsRetry => 'يعيد';
+
+  @override
+  String get examsGuardianTitle => 'نتائج الاختبار';
+
+  @override
+  String get examsNoResults => 'لا نتائج اختبار بعد';
+
+  @override
+  String get staffAttendanceTitle => 'حضور الموظفين';
+
+  @override
+  String get staffRecordedToday => 'سجّل اليوم';
+
+  @override
+  String get waitingListTitle => 'قائمة الانتظار';
+
+  @override
+  String get waitingNone => 'لا طلبات';
+
+  @override
+  String get waitingStudentName => 'اسم الطالب';
+
+  @override
+  String get waitingGuardianName => 'اسم ولي الأمر';
+
+  @override
+  String get waitingAccept => 'قبول';
+
+  @override
+  String get waitingReject => 'رفض';
+
+  @override
+  String get waitingWithdraw => 'انسحاب';
+
+  @override
+  String get waitingStatusWaiting => 'ينتظر';
+
+  @override
+  String get waitingStatusAccepted => 'مقبول';
+
+  @override
+  String get waitingStatusRejected => 'مرفوض';
+
+  @override
+  String get waitingStatusWithdrawn => 'منسحب';
+
+  @override
+  String get whatsappConsentTitle => 'إشعارات واتساب عند غياب الابن';
 }

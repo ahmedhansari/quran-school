@@ -1690,6 +1690,234 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'يوم الملخص الأسبوعي'**
   String get weeklySummaryDayLabel;
+
+  /// No description provided for @modulesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وحدات إضافية'**
+  String get modulesTitle;
+
+  /// No description provided for @modulesNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد وحدات مفعّلة لمدرستك'**
+  String get modulesNone;
+
+  /// No description provided for @examsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاختبار المستقل'**
+  String get examsTitle;
+
+  /// No description provided for @examsReadyTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهزون'**
+  String get examsReadyTab;
+
+  /// No description provided for @examsGapTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفجوة'**
+  String get examsGapTab;
+
+  /// No description provided for @examsSettingsTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get examsSettingsTab;
+
+  /// No description provided for @examsNoneReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا طالب جاهز للاختبار الآن'**
+  String get examsNoneReady;
+
+  /// No description provided for @examsAssign.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعيين ممتحن'**
+  String get examsAssign;
+
+  /// No description provided for @examsExaminer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الممتحن'**
+  String get examsExaminer;
+
+  /// No description provided for @examsUnitJuz.
+  ///
+  /// In ar, this message translates to:
+  /// **'وحدة الاختبار: كل كم جزءا'**
+  String get examsUnitJuz;
+
+  /// No description provided for @examsPassMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'حد النجاح من 100'**
+  String get examsPassMark;
+
+  /// No description provided for @examsNoGap.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتائج بعد'**
+  String get examsNoGap;
+
+  /// No description provided for @examsMyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختباراتي'**
+  String get examsMyTitle;
+
+  /// No description provided for @examsNoAssignments.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا اختبار معيَّن لك'**
+  String get examsNoAssignments;
+
+  /// No description provided for @examsEnterResult.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل النتيجة'**
+  String get examsEnterResult;
+
+  /// No description provided for @examsScore.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدرجة من 100'**
+  String get examsScore;
+
+  /// No description provided for @examsFromSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'من سورة (رقم)'**
+  String get examsFromSurah;
+
+  /// No description provided for @examsFromAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'من آية'**
+  String get examsFromAyah;
+
+  /// No description provided for @examsToSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى سورة (رقم)'**
+  String get examsToSurah;
+
+  /// No description provided for @examsToAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى آية'**
+  String get examsToAyah;
+
+  /// No description provided for @examsPass.
+  ///
+  /// In ar, this message translates to:
+  /// **'ناجح'**
+  String get examsPass;
+
+  /// No description provided for @examsRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعيد'**
+  String get examsRetry;
+
+  /// No description provided for @examsGuardianTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتائج الاختبار'**
+  String get examsGuardianTitle;
+
+  /// No description provided for @examsNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتائج اختبار بعد'**
+  String get examsNoResults;
+
+  /// No description provided for @staffAttendanceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضور الموظفين'**
+  String get staffAttendanceTitle;
+
+  /// No description provided for @staffRecordedToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل اليوم'**
+  String get staffRecordedToday;
+
+  /// No description provided for @waitingListTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة الانتظار'**
+  String get waitingListTitle;
+
+  /// No description provided for @waitingNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا طلبات'**
+  String get waitingNone;
+
+  /// No description provided for @waitingStudentName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الطالب'**
+  String get waitingStudentName;
+
+  /// No description provided for @waitingGuardianName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم ولي الأمر'**
+  String get waitingGuardianName;
+
+  /// No description provided for @waitingAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول'**
+  String get waitingAccept;
+
+  /// No description provided for @waitingReject.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض'**
+  String get waitingReject;
+
+  /// No description provided for @waitingWithdraw.
+  ///
+  /// In ar, this message translates to:
+  /// **'انسحاب'**
+  String get waitingWithdraw;
+
+  /// No description provided for @waitingStatusWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر'**
+  String get waitingStatusWaiting;
+
+  /// No description provided for @waitingStatusAccepted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقبول'**
+  String get waitingStatusAccepted;
+
+  /// No description provided for @waitingStatusRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوض'**
+  String get waitingStatusRejected;
+
+  /// No description provided for @waitingStatusWithdrawn.
+  ///
+  /// In ar, this message translates to:
+  /// **'منسحب'**
+  String get waitingStatusWithdrawn;
+
+  /// No description provided for @whatsappConsentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعارات واتساب عند غياب الابن'**
+  String get whatsappConsentTitle;
 }
 
 class _AppLocalizationsDelegate

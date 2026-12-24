@@ -928,4 +928,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weeklySummaryDayLabel => 'يوم الملخص الأسبوعي';
+
+  @override
+  String get modulesTitle => 'Extra modules';
+
+  @override
+  String get modulesNone => 'No modules are switched on for your school';
+
+  @override
+  String get examsTitle => 'Independent exam';
+
+  @override
+  String get examsReadyTab => 'Ready';
+
+  @override
+  String get examsGapTab => 'Gap';
+
+  @override
+  String get examsSettingsTab => 'Settings';
+
+  @override
+  String get examsNoneReady => 'No student is ready for an exam';
+
+  @override
+  String get examsAssign => 'Assign examiner';
+
+  @override
+  String get examsExaminer => 'Examiner';
+
+  @override
+  String get examsUnitJuz => 'Exam unit: how many juz';
+
+  @override
+  String get examsPassMark => 'Pass mark out of 100';
+
+  @override
+  String get examsNoGap => 'No results yet';
+
+  @override
+  String get examsMyTitle => 'My exams';
+
+  @override
+  String get examsNoAssignments => 'No exam is assigned to you';
+
+  @override
+  String get examsEnterResult => 'Record result';
+
+  @override
+  String get examsScore => 'Score out of 100';
+
+  @override
+  String get examsFromSurah => 'From surah (number)';
+
+  @override
+  String get examsFromAyah => 'From ayah';
+
+  @override
+  String get examsToSurah => 'To surah (number)';
+
+  @override
+  String get examsToAyah => 'To ayah';
+
+  @override
+  String get examsPass => 'Pass';
+
+  @override
+  String get examsRetry => 'Retry';
+
+  @override
+  String get examsGuardianTitle => 'Exam results';
+
+  @override
+  String get examsNoResults => 'No exam results yet';
+
+  @override
+  String get staffAttendanceTitle => 'Staff attendance';
+
+  @override
+  String get staffRecordedToday => 'Recorded today';
+
+  @override
+  String get waitingListTitle => 'Waiting list';
+
+  @override
+  String get waitingNone => 'No requests';
+
+  @override
+  String get waitingStudentName => 'Student name';
+
+  @override
+  String get waitingGuardianName => 'Guardian name';
+
+  @override
+  String get waitingAccept => 'Accept';
+
+  @override
+  String get waitingReject => 'Reject';
+
+  @override
+  String get waitingWithdraw => 'Withdrawn';
+
+  @override
+  String get waitingStatusWaiting => 'Waiting';
+
+  @override
+  String get waitingStatusAccepted => 'Accepted';
+
+  @override
+  String get waitingStatusRejected => 'Rejected';
+
+  @override
+  String get waitingStatusWithdrawn => 'Withdrawn';
+
+  @override
+  String get whatsappConsentTitle => 'WhatsApp notice when my child is absent';
 }

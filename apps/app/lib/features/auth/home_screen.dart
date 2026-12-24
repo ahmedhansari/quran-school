@@ -4,10 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/session_controller.dart';
 import '../../core/db/database_providers.dart';
+import '../../core/flags/feature_flags.dart';
 import '../../l10n/app_localizations.dart';
 import '../admin/admin_screen.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../guardian/guardian_home.dart';
+import '../modules/exams_screens.dart';
+import '../modules/modules_screen.dart';
 import '../platform_admin/platform_screen.dart';
 import '../sync/sync_providers.dart';
 import '../teacher/halaqa_repository.dart';
@@ -59,7 +62,7 @@ class HomeScreen extends ConsumerWidget {
             Text(l10n.noSchoolMessage, textAlign: TextAlign.center),
         ],
         const SizedBox(height: 24),
-        if (role == 'guardian' && !appOnly) const GuardianHome(),
+        if (role == 'guardian' && !appOnly) GuardianHome(schoolId: session.membership?.schoolId),
         if (session.profile.isPlatformAdmin) ...[
           FilledButton.icon(
             onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PlatformScreen())),
@@ -85,6 +88,23 @@ class HomeScreen extends ConsumerWidget {
             onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => AdminScreen(schoolId: session.membership!.schoolId))),
             icon: const Icon(Icons.manage_accounts_outlined),
             label: Text(l10n.adminTitle),
+          ),
+          const SizedBox(height: 12),
+          FilledButton.tonalIcon(
+            key: const Key('open_modules'),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ModulesScreen(schoolId: session.membership!.schoolId))),
+            icon: const Icon(Icons.extension_outlined),
+            label: Text(l10n.modulesTitle),
+          ),
+          const SizedBox(height: 12),
+        ],
+        if ((role == 'teacher' || role == 'supervisor') &&
+            (ref.watch(enabledFeaturesProvider(session.membership!.schoolId)).value?.contains('exams') ?? false)) ...[
+          FilledButton.tonalIcon(
+            key: const Key('open_my_exams'),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const MyExamsScreen())),
+            icon: const Icon(Icons.fact_check_outlined),
+            label: Text(l10n.examsMyTitle),
           ),
           const SizedBox(height: 12),
         ],

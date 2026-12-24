@@ -4,7 +4,7 @@ import request from 'supertest';
 import { adminPool } from '../helpers/db.js';
 import { PASSWORD, cleanup, createApp, seedMembership, seedSchool, seedStudent, seedUser } from '../helpers/app.js';
 import { uuidv7 } from '../helpers/uuid7.js';
-import { addDays, localTime } from '../../src/modules/notifications/local-time.js';
+import { addDays } from '../../src/modules/notifications/local-time.js';
 
 process.env.MIN_SUPPORTED_APP_VERSION = '1.0.0';
 
