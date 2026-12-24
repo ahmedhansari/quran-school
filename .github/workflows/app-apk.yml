@@ -1,0 +1,60 @@
+# An installable Android APK for testing on a phone before any Play Store release.
+# Run by hand: Actions → App APK → Run workflow, then download the "app-apk" artifact from the run page.
+# Signed with the release key when ANDROID_KEYSTORE_BASE64 and its passwords exist (same secrets as App beta),
+# otherwise with the debug key: that installs on a phone but Google Play refuses it.
+# The API address is the server the app talks to (e.g. https://staging.example/api/v1).
+name: App APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: Server API address the app will use (blank = the API_BASE_URL repository variable)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/app
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      API_URL: ${{ inputs.api_base_url != '' && inputs.api_base_url || vars.API_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Restore the signing key
+        run: |
+          if [ "$HAS_KEYSTORE" = "true" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: the APK is debug-signed (fine for testing, refused by Google Play)."
+          fi
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - name: Build the APK
+        run: flutter build apk --release --dart-define=API_BASE_URL=$API_URL
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-apk
+          path: apps/app/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
