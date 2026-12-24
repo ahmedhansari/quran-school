@@ -10,7 +10,7 @@ void main() {
           dir,
         ).listSync(recursive: true).whereType<File>())
           if (f.path.endsWith('.dart') &&
-              !f.path.contains('l10n/app_localizations') &&
+              !f.path.replaceAll(r'\', '/').contains('l10n/app_localizations') &&
               !f.path.endsWith('l10n_delegates_test.dart'))
             if (f.readAsStringSync().contains(
               'AppLocalizations.localizationsDelegates',
