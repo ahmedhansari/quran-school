@@ -7,6 +7,7 @@ import 'package:quran_school_app/core/flags/feature_flags.dart';
 import 'package:quran_school_app/core/theme/app_theme.dart';
 import 'package:quran_school_app/features/modules/notes_screen.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
+import 'package:quran_school_app/l10n/delegates.dart';
 
 void main() {
   testWidgets('the notes entry shows only where the school switched notes on', (tester) async {
@@ -17,7 +18,7 @@ void main() {
         child: MaterialApp(
           locale: const Locale('ar'),
           supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           home: const Scaffold(body: NotesAction(schoolId: 'sch1', studentId: 's1', name: 'أحمد')),
         ),
       ));
@@ -50,7 +51,7 @@ void main() {
         theme: buildAppTheme(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: home,
       ),
     ));

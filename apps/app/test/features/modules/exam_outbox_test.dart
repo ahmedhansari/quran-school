@@ -11,6 +11,7 @@ import 'package:quran_school_app/core/theme/app_theme.dart';
 import 'package:quran_school_app/features/modules/exam_outbox.dart';
 import 'package:quran_school_app/features/modules/exams_screens.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
+import 'package:quran_school_app/l10n/delegates.dart';
 
 /// An exam result entered without a connection waits on the device, in the encrypted database, and goes once, with the same id.
 void main() {
@@ -52,7 +53,7 @@ void main() {
         theme: buildAppTheme(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: const MyExamsScreen(),
       ),
     ));

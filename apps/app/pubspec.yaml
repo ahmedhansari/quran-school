@@ -54,9 +54,13 @@ dependencies:
   printing: ^6.0.0
   file_selector: ^1.1.0
   record: ^7.2.0
+  workmanager: ^0.10.11
+  mobile_scanner: ^7.5.1
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
 
   # The "flutter_lints" package below contains a set of recommended lints to

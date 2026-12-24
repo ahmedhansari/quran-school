@@ -4,7 +4,7 @@ import request from 'supertest';
 import { adminPool } from '../helpers/db.js';
 import { PASSWORD, cleanup, createApp, seedMembership, seedSchool, seedStudent, seedUser } from '../helpers/app.js';
 import { uuidv7 } from '../helpers/uuid7.js';
-import { addDays } from '../../src/modules/notifications/local-time.js';
+import { addDays, localTime } from '../../src/modules/notifications/local-time.js';
 
 process.env.MIN_SUPPORTED_APP_VERSION = '1.0.0';
 
@@ -13,8 +13,7 @@ let app: INestApplication;
 const users: string[] = [];
 const schools: string[] = [];
 let A = '', teacher = '', boss = '', platform = '', H1 = '';
-// Sync statistics are keyed by the UTC day, so the test uses it too (the Tripoli date differs from it late in the evening UTC).
-const today = new Date().toISOString().slice(0, 10);
+const today = localTime(new Date(), 'Africa/Tripoli').date;
 const http = () => request(app.getHttpServer());
 const as = (token: string) => ({ Authorization: `Bearer ${token}`, 'X-School-Id': A, 'X-App-Version': '1.2.0' });
 async function login(userId: string, phone: string) {

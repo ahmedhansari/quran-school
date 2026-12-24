@@ -9,6 +9,7 @@ import 'package:quran_school_app/core/theme/app_theme.dart';
 import 'package:quran_school_app/features/modules/notes_screen.dart';
 import 'package:quran_school_app/features/modules/voice_recorder.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
+import 'package:quran_school_app/l10n/delegates.dart';
 
 class FakeRecorder implements VoiceRecorder {
   bool allowed = true;
@@ -52,7 +53,7 @@ void main() {
         theme: buildAppTheme(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: const NotesScreen(studentId: 's1', name: 'أحمد', canWrite: true),
       ),
     ));

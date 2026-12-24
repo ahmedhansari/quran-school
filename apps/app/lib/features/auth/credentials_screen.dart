@@ -6,6 +6,7 @@ import '../../core/auth/session_controller.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'auth_widgets.dart';
+import 'qr_scanner.dart';
 
 enum CredentialsMode { login, guardianLink, setupCode }
 
@@ -130,6 +131,19 @@ class _CredentialsScreenState extends ConsumerState<CredentialsScreen> {
             child: Column(
               children: [
                 if (!login) field('code', _code, guardian ? l10n.linkCodeLabel : l10n.setupCodeLabel, ltr: true),
+                if (guardian && ref.watch(qrScannerProvider) != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: OutlinedButton.icon(
+                      key: const Key('scan-qr'),
+                      onPressed: () async {
+                        final scanned = await ref.read(qrScannerProvider)!(context);
+                        if (scanned != null && scanned.trim().isNotEmpty) _code.text = scanned.trim();
+                      },
+                      icon: const Icon(Icons.qr_code_scanner),
+                      label: Text(l10n.scanQrButton),
+                    ),
+                  ),
                 if (guardian) field('name', _name, l10n.fullNameLabel),
                 field('phone', _phone, l10n.phoneLabel,
                     ltr: true, keyboard: TextInputType.phone, hints: const [AutofillHints.telephoneNumber]),

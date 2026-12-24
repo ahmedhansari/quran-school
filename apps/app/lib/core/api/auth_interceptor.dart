@@ -8,6 +8,8 @@ import 'token_store.dart';
 ///
 /// Uses [QueuedInterceptor] so concurrent `401` responses serialize safely and
 /// never send a rotated refresh token twice (which triggers server family revocation).
+class _LeaseUnavailable implements Exception {}
+
 class AuthInterceptor extends QueuedInterceptor {
   AuthInterceptor({
     required this.config,
@@ -93,7 +95,14 @@ class AuthInterceptor extends QueuedInterceptor {
       return;
     }
 
-    final refreshed = await _refreshSingleFlight();
+    final TokenPair? refreshed;
+    try {
+      refreshed = await _refreshSingleFlight(currentAccess);
+    } on _LeaseUnavailable {
+      // The other process is still renewing: fail this request, keep the session, try again later.
+      handler.next(err);
+      return;
+    }
     if (refreshed == null) {
       await tokenStore.clear();
       await onSessionExpired();
@@ -104,12 +113,12 @@ class AuthInterceptor extends QueuedInterceptor {
     await _retryRequest(requestOptions, refreshed.accessToken, handler);
   }
 
-  Future<TokenPair?> _refreshSingleFlight() {
+  Future<TokenPair?> _refreshSingleFlight(String? staleAccess) {
     final existing = _inFlightRefresh;
     if (existing != null) {
       return existing;
     }
-    final future = _performRefresh();
+    final future = _performRefresh(staleAccess);
     _inFlightRefresh = future;
     future.whenComplete(() {
       if (identical(_inFlightRefresh, future)) {
@@ -119,7 +128,33 @@ class AuthInterceptor extends QueuedInterceptor {
     return future;
   }
 
-  Future<TokenPair?> _performRefresh() async {
+  /// Distinguishes this client from the other process that shares the token store.
+  final String _owner =
+      '${DateTime.now().microsecondsSinceEpoch}-${identityHashCode(Object())}';
+
+  Future<TokenPair?> _performRefresh(String? staleAccess) async {
+    final leased = await tokenStore.acquireRefreshLease(_owner);
+    try {
+      // Another process renewed the session while this one waited: use its pair, never refresh twice.
+      final access = await tokenStore.readAccessToken();
+      final refresh = await tokenStore.readRefreshToken();
+      if (leased &&
+          access != null &&
+          access.isNotEmpty &&
+          refresh != null &&
+          access != staleAccess) {
+        return TokenPair(accessToken: access, refreshToken: refresh);
+      }
+      if (!leased) throw _LeaseUnavailable();
+      return await _refreshWithToken();
+    } finally {
+      if (leased) {
+        await tokenStore.releaseRefreshLease(_owner);
+      }
+    }
+  }
+
+  Future<TokenPair?> _refreshWithToken() async {
     final refreshToken = await tokenStore.readRefreshToken();
     if (refreshToken == null || refreshToken.isEmpty) {
       return null;
@@ -146,14 +181,13 @@ class AuthInterceptor extends QueuedInterceptor {
           newRefresh.isEmpty) {
         return null;
       }
-      final pair = TokenPair(
-        accessToken: newAccess,
-        refreshToken: newRefresh,
-      );
+      final pair = TokenPair(accessToken: newAccess, refreshToken: newRefresh);
       await tokenStore.saveTokens(pair);
       return pair;
     } on DioException catch (e) {
-      if (ApiException.fromDioException(e).code == 'DEVICE_REVOKED') await onDeviceRevoked?.call();
+      if (ApiException.fromDioException(e).code == 'DEVICE_REVOKED') {
+        await onDeviceRevoked?.call();
+      }
       return null;
     }
   }

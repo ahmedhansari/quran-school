@@ -10,6 +10,7 @@ import 'package:quran_school_app/features/modules/org_stats_screen.dart';
 import 'package:quran_school_app/features/modules/reports_screen.dart';
 import 'package:quran_school_app/features/modules/transfers_screens.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
+import 'package:quran_school_app/l10n/delegates.dart';
 
 /// Phase 2, the rest of the screens (spec 003 modules 2, 5, 6, 7, 9): server-backed and behind their flags.
 void main() {
@@ -95,7 +96,7 @@ void main() {
         theme: buildAppTheme(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: home,
       ),
     ));

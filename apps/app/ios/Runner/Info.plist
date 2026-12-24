@@ -4,6 +4,8 @@
 <dict>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>تسجيل ملاحظة صوتية عن الطالب. لا يُحفظ التسجيل على الجهاز بعد إرساله.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Scan the QR code on the link slip to connect your child's account.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

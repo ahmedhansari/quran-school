@@ -5,6 +5,7 @@ import { PrismaService } from '../../common/prisma/prisma.service.js';
 import type { AuthUser } from '../../common/school-scope/school-scope.guard.js';
 import { isAdmin, teachingHalaqaIds } from '../halaqat/halaqat.service.js';
 import { SchoolsService } from '../schools/schools.service.js';
+import { localTime } from '../notifications/local-time.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import { ProgressService } from '../progress/progress.service.js';
 
@@ -236,7 +237,8 @@ export class SyncService {
 
         if (insertedRec.size) await SchoolsService.lockRiwayah(tx, schoolId);
         const rejected = results.filter((r) => r?.status === 'rejected').length;
-        const day = new Date(new Date().toISOString().slice(0, 10));
+        // The pilot report asks by the school's own date, so the day is counted the same way.
+        const day = new Date(localTime(new Date(), school.timezone).date);
         await tx.syncDailyStat.upsert({
           where: { school_id_day: { school_id: schoolId, day } },
           create: { school_id: schoolId, day, events: env.events.length, rejected },

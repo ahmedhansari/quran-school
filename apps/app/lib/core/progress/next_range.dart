@@ -132,6 +132,18 @@ class MushafData {
     final i = _at[ref];
     return i == null ? null : ayahs[i].page;
   }
+
+  /// Every page a recitation from [from] to [to] (inclusive) touches; the twin of
+  /// `pagesBetween` in apps/server/src/modules/mushaf/mushaf-data.ts.
+  List<int> pagesBetween(Ref from, Ref to) {
+    final a = _at[from];
+    final b = _at[to];
+    if (a == null || b == null) throw ArgumentError('Unknown ayah in range');
+    if (b < a) throw ArgumentError('Invalid range: the end is before the start');
+    final first = ayahs[a].page;
+    final last = ayahs[b].lastPage;
+    return [for (var p = first; p <= last; p++) p];
+  }
 }
 
 int _byTime(RangeEvent a, RangeEvent b) {

@@ -112,4 +112,35 @@ describe('PUT /students/:studentId/plan (T225)', () => {
       expect(res.status, JSON.stringify(bad)).toBe(422);
     }
   });
+
+  describe('read and remove (T225)', () => {
+    const get = (student: string, token: string, school = A) => http().get(`/students/${student}/plan`).set(as(token, school));
+    const del = (student: string, token: string, school = A) => http().delete(`/students/${student}/plan`).set(as(token, school));
+
+    it('reads the plan; a teacher only for their own halaqa', async () => {
+      await put(S1, adminA).expect(200);
+      const res = await get(S1, teacher1).expect(200);
+      expect(res.body).toMatchObject({ student_id: S1, direction: 'backward', start_surah: 114, major_review_juz: 0.5 });
+      await get(S1, supervisorA).expect(200);
+      await get(S2, teacher1).expect(404);
+      await get(studentB, adminA).expect(404);
+      await get(S1, guardianA).expect(403);
+    });
+
+    it('a student with no plan is 404', async () => {
+      const lone = (await http().post('/students').set(as(adminA, A)).send({ full_name: 'No Plan', gender: 'f' }).expect(201)).body.id as string;
+      await get(lone, adminA).expect(404);
+      await del(lone, adminA).expect(404);
+    });
+
+    it('deleting removes the plan; other halaqa, school, supervisors and guardians are refused', async () => {
+      await del(S2, teacher1).expect(404);
+      await del(studentB, adminA).expect(404);
+      await del(S1, supervisorA).expect(403);
+      await del(S1, guardianA).expect(403);
+      await del(S1, teacher1).expect(200);
+      expect(await stored(S1)).toBeUndefined();
+      await get(S1, adminA).expect(404);
+    });
+  });
 });

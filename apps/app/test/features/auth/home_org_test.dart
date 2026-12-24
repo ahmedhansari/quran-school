@@ -6,6 +6,7 @@ import 'package:quran_school_app/core/db/database_providers.dart';
 import 'package:quran_school_app/core/theme/app_theme.dart';
 import 'package:quran_school_app/features/auth/home_screen.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
+import 'package:quran_school_app/l10n/delegates.dart';
 
 void main() {
   test('the profile keeps the organisations it supervises across a restart, and old saved profiles have none', () {
@@ -22,7 +23,7 @@ void main() {
         theme: buildAppTheme(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: const Scaffold(body: HomeScreen(session: Ready(profile, null))),
       ),
     ));

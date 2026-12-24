@@ -10,6 +10,7 @@ import 'package:quran_school_app/features/modules/modules_screen.dart';
 import 'package:quran_school_app/features/modules/staff_attendance_screen.dart';
 import 'package:quran_school_app/features/modules/waiting_list_screen.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
+import 'package:quran_school_app/l10n/delegates.dart';
 
 /// Phase 2 screens (spec 003): each one is behind its feature flag, and talks to the server only.
 void main() {
@@ -78,7 +79,7 @@ void main() {
         theme: buildAppTheme(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: home,
       ),
     ));

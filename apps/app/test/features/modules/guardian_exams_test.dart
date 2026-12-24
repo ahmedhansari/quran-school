@@ -6,6 +6,7 @@ import 'package:quran_school_app/core/api/api_client.dart';
 import 'package:quran_school_app/core/theme/app_theme.dart';
 import 'package:quran_school_app/features/modules/guardian_modules.dart';
 import 'package:quran_school_app/l10n/app_localizations.dart';
+import 'package:quran_school_app/l10n/delegates.dart';
 
 void main() {
   Future<List<String>> open(WidgetTester tester, Widget home, Object? Function(RequestOptions) reply, Map<String, Object?> bodies) async {
@@ -22,7 +23,7 @@ void main() {
         theme: buildAppTheme(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: home,
       ),
     ));
