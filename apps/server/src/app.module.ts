@@ -30,12 +30,13 @@ import { ExternalNotificationsModule } from './modules/external-notifications/ex
 import { MessagingModule } from './modules/messaging/messaging.module.js';
 import { WaitingListModule } from './modules/waiting-list/waiting-list.module.js';
 import { TransfersModule } from './modules/transfers/transfers.module.js';
+import { OrgStatsModule } from './modules/org-stats/org-stats.module.js';
 import { PrismaModule } from './common/prisma/prisma.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, FeatureFlagsModule, ExportsModule, ImportsModule, HealthModule, MushafModule, SyncModule, ExamsModule, ReportsModule, StaffAttendanceModule, NotesModule, ExternalNotificationsModule, MessagingModule, WaitingListModule, TransfersModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, PlatformModule, StorageCleanupModule, StorageModule, CommonModule.forRoot()],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, FeatureFlagsModule, ExportsModule, ImportsModule, HealthModule, MushafModule, SyncModule, ExamsModule, ReportsModule, StaffAttendanceModule, NotesModule, ExternalNotificationsModule, MessagingModule, WaitingListModule, TransfersModule, OrgStatsModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, PlatformModule, StorageCleanupModule, StorageModule, CommonModule.forRoot()],
   controllers: [AppController],
   providers: [AppService],
 })

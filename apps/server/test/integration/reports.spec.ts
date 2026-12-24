@@ -5,7 +5,6 @@ import { adminPool } from '../helpers/db.js';
 import { PASSWORD, cleanup, createApp, seedMembership, seedSchool, seedUser } from '../helpers/app.js';
 import { uuidv7 } from '../helpers/uuid7.js';
 import { seedMushaf } from '../../src/modules/mushaf/seed.js';
-import { SchoolJobsService } from '../../src/modules/notifications/school-jobs.service.js';
 import { addDays, localTime } from '../../src/modules/notifications/local-time.js';
 
 process.env.MIN_SUPPORTED_APP_VERSION = '1.0.0';
@@ -38,7 +37,6 @@ const recitation = (student: string, halaqa: string, type: string, grade: number
     from_surah: 1, from_ayah: 1, to_surah: 1, to_ayah: 7, grade, recorded_at: `${day(ago)}T09:00:00Z`,
   },
 });
-const get = async (query = '', token = adminA) => (await http().get(`/schools/${A}/dashboard${query}`).set(as(token)).expect(200)).body;
 
 describe('halaqa and teacher reports (FR-072, spec 003 module 2)', () => {
   beforeAll(async () => {

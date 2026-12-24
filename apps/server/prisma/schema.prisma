@@ -810,3 +810,18 @@ model TransferRequest {
   @@index([to_school_id])
   @@map("transfer_requests")
 }
+
+// ───────────── organisation statistics (spec 003, module 9). Aggregates only; read through definer functions. ─────────────
+model OrgDailyStat {
+  organization_id     String   @db.Uuid
+  school_id           String   @db.Uuid
+  stat_date           DateTime @db.Date
+  students            Int
+  attendance_rate     Decimal? @db.Decimal(5, 4)
+  new_pages           Decimal  @default(0) @db.Decimal(7, 2)
+  solid_pages         Decimal  @default(0) @db.Decimal(7, 2)
+  review_success_rate Decimal? @db.Decimal(5, 4)
+  @@id([school_id, stat_date])
+  @@index([organization_id, stat_date])
+  @@map("org_daily_stats")
+}

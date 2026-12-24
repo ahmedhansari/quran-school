@@ -1,6 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { INestApplication } from '@nestjs/common';
-import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { adminPool } from '../helpers/db.js';
 import { uuidv7 } from '../helpers/uuid7.js';

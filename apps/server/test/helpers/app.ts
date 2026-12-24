@@ -31,6 +31,7 @@ import { ExternalNotificationsModule } from '../../src/modules/external-notifica
 import { MessagingModule } from '../../src/modules/messaging/messaging.module.js';
 import { WaitingListModule } from '../../src/modules/waiting-list/waiting-list.module.js';
 import { TransfersModule } from '../../src/modules/transfers/transfers.module.js';
+import { OrgStatsModule } from '../../src/modules/org-stats/org-stats.module.js';
 import { configureApp } from '../../src/app.setup.js';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { CommonModule } from '../../src/common/common.module.js';
@@ -38,7 +39,7 @@ import { PrismaModule } from '../../src/common/prisma/prisma.module.js';
 
 export async function createApp(): Promise<INestApplication> {
   const mod = await Test.createTestingModule({
-    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, SyncModule, ExamsModule, ReportsModule, StaffAttendanceModule, NotesModule, ExternalNotificationsModule, MessagingModule, WaitingListModule, TransfersModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, PlatformModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
+    imports: [PrismaModule, AuthModule, OrganizationsModule, SchoolsModule, HalaqatModule, PeopleModule, AccessGrantsModule, ExportsModule, ImportsModule, FeatureFlagsModule, HealthModule, MushafModule, SyncModule, ExamsModule, ReportsModule, StaffAttendanceModule, NotesModule, ExternalNotificationsModule, MessagingModule, WaitingListModule, TransfersModule, OrgStatsModule, PlansModule, AttendanceModule, GuardianModule, NotificationsModule, DashboardModule, PilotModule, PlatformModule, StorageModule, CommonModule.forRoot({ ipLimit: 1e6, userLimit: 1e6 })],
   }).compile();
   const app = mod.createNestApplication<NestExpressApplication>();
   configureApp(app);
