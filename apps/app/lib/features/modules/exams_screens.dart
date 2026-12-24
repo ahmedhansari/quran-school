@@ -1,18 +1,29 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api/api_client.dart';
 import '../../l10n/app_localizations.dart';
 import '../admin/admin_form.dart';
-import '../admin/admin_repository.dart' show staffProvider;
+import '../admin/admin_repository.dart' show adminErrorText, staffProvider;
+import 'exam_outbox.dart';
 import 'module_api.dart';
 
 final examsReadyProvider = FutureProvider.autoDispose<List<Json>>((ref) async => rowsOf((await apiGet(ref, '/exams/ready') as Map)['items']), retry: (_, _) => null);
 final examsGapProvider = FutureProvider.autoDispose<List<Json>>((ref) async => rowsOf((await apiGet(ref, '/exams/gap') as Map)['items']), retry: (_, _) => null);
 final examsSettingsProvider =
     FutureProvider.autoDispose<Json>((ref) async => (await apiGet(ref, '/exams/settings') as Map).cast<String, Object?>(), retry: (_, _) => null);
-final myExamsProvider =
-    FutureProvider.autoDispose<List<Json>>((ref) async => rowsOf((await apiGet(ref, '/exams/assignments') as Map)['items']), retry: (_, _) => null);
+final myExamsProvider = FutureProvider.autoDispose<List<Json>>((ref) async {
+  final items = rowsOf((await apiGet(ref, '/exams/assignments') as Map)['items']);
+  // The list came back, so there is a connection: send what was entered without one.
+  try {
+    await (await ref.read(examOutboxProvider.future))?.flush(ref.read(apiClientProvider));
+    ref.invalidate(pendingExamCountProvider);
+  } on Object {
+    // Whatever stays in the outbox is shown by the banner and can be sent by hand.
+  }
+  return items;
+}, retry: (_, _) => null);
 
 /// The school admin's exam desk: who is ready, the gap between teachers and the committee, and the settings.
 class ExamsAdminScreen extends StatelessWidget {
@@ -158,23 +169,35 @@ class MyExamsScreen extends ConsumerWidget {
     }
     final version = ref.read(apiConfigProvider).appVersion;
     if (!context.mounted) return;
-    await sendChange(
-      context,
-      ref,
-      (api) => api.post('/exams/results', data: {
-        'id': newEventId(),
-        'student_id': a['student_id'],
-        'assignment_id': a['id'],
-        'score': int.parse(v['score']!),
-        'from_surah': int.parse(v['from_surah']!),
-        'from_ayah': int.parse(v['from_ayah']!),
-        'to_surah': int.parse(v['to_surah']!),
-        'to_ayah': int.parse(v['to_ayah']!),
-        'recorded_at': DateTime.now().toUtc().toIso8601String(),
-        'device_id': device,
-        'app_version': version,
-      }),
-    );
+    final payload = <String, Object?>{
+      'id': newEventId(),
+      'student_id': a['student_id'],
+      'assignment_id': a['id'],
+      'score': int.parse(v['score']!),
+      'from_surah': int.parse(v['from_surah']!),
+      'from_ayah': int.parse(v['from_ayah']!),
+      'to_surah': int.parse(v['to_surah']!),
+      'to_ayah': int.parse(v['to_ayah']!),
+      'recorded_at': DateTime.now().toUtc().toIso8601String(),
+      'device_id': device,
+      'app_version': version,
+    };
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(apiClientProvider).post<Object?>('/exams/results', data: payload);
+      ref.invalidate(myExamsProvider);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.doneMessage)));
+    } on DioException catch (e) {
+      // No reply at all means no connection: keep the result on the device. A refusal by the server is shown as it is.
+      final box = e.response == null ? await ref.read(examOutboxProvider.future) : null;
+      if (box == null) {
+        messenger.showSnackBar(SnackBar(content: Text(adminErrorText(l10n, e))));
+        return;
+      }
+      await box.enqueue(payload);
+      ref.invalidate(pendingExamCountProvider);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.examsSavedOffline)));
+    }
   }
 
   @override
@@ -183,8 +206,27 @@ class MyExamsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.examsMyTitle)),
       body: Loaded<List<Json>>(ref.watch(myExamsProvider), (items) {
-        if (items.isEmpty) return Center(child: Text(l10n.examsNoAssignments));
+        final waiting = ref.watch(pendingExamCountProvider).value ?? 0;
+        final banner = waiting == 0
+            ? <Widget>[]
+            : [
+                MaterialBanner(
+                  content: Text('${l10n.examsPendingBanner}: $waiting'),
+                  actions: [
+                    TextButton(
+                      key: const Key('exams_sync'),
+                      onPressed: () async {
+                        await (await ref.read(examOutboxProvider.future))?.flush(ref.read(apiClientProvider));
+                        ref.invalidate(pendingExamCountProvider);
+                      },
+                      child: Text(l10n.examsSendNow),
+                    ),
+                  ],
+                ),
+              ];
+        if (items.isEmpty) return ListView(children: [...banner, Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(l10n.examsNoAssignments)))]);
         return ListView(children: [
+          ...banner,
           for (final a in items)
             ListTile(
               title: Text(a['student_name'] as String? ?? '${a['student_id']}'),

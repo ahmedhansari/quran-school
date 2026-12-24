@@ -1042,4 +1042,132 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsappConsentTitle => 'WhatsApp notice when my child is absent';
+
+  @override
+  String get messagingTitle => 'Messages';
+
+  @override
+  String get messagingNone => 'No conversations';
+
+  @override
+  String get messagingNew => 'New conversation';
+
+  @override
+  String get messagingWithAdmin => 'Administration';
+
+  @override
+  String get messagingReviewNotice =>
+      'The school may review these conversations';
+
+  @override
+  String get messagingTeacherAway =>
+      'The teacher is outside reply hours; you will get an answer later';
+
+  @override
+  String get messagingWrite => 'Write a message';
+
+  @override
+  String get messagingSend => 'Send';
+
+  @override
+  String get messagingClosed => 'This conversation is closed';
+
+  @override
+  String get messagingTo => 'To';
+
+  @override
+  String get messagingStudent => 'Child';
+
+  @override
+  String get transfersTitle => 'School transfers';
+
+  @override
+  String get transfersNone => 'No transfers';
+
+  @override
+  String get transfersRedeem => 'Enter a transfer code';
+
+  @override
+  String get transfersCode => 'Code';
+
+  @override
+  String get transfersApprove => 'Approve';
+
+  @override
+  String get transfersComplete => 'Complete transfer';
+
+  @override
+  String get transfersIncoming => 'Incoming';
+
+  @override
+  String get transfersOutgoing => 'Outgoing';
+
+  @override
+  String get transfersStatusClaimed => 'Waiting for approval';
+
+  @override
+  String get transfersStatusReady => 'Ready to complete';
+
+  @override
+  String get transfersStatusCompleted => 'Completed';
+
+  @override
+  String get transfersGuardianButton => 'Transfer code for another school';
+
+  @override
+  String get transfersCodeHelp =>
+      'Give this code to the new school. It expires soon and works once.';
+
+  @override
+  String get reportsTitle => 'Halaqa report';
+
+  @override
+  String get reportsPrint => 'Print';
+
+  @override
+  String get reportsStruggling => 'Need follow-up';
+
+  @override
+  String get reportsStudents => 'Students';
+
+  @override
+  String get reportsSolid => 'Solid pages';
+
+  @override
+  String get orgStatsTitle => 'Organisation statistics';
+
+  @override
+  String get orgStatsSuppressed => 'Numbers are hidden for a small group';
+
+  @override
+  String get orgStatsTotal => 'Total';
+
+  @override
+  String get examsSavedOffline =>
+      'The result is saved on this device and will be sent when you are back online';
+
+  @override
+  String get examsPendingBanner => 'Results waiting to be sent';
+
+  @override
+  String get examsSendNow => 'Send now';
+
+  @override
+  String get notesTitle => 'Notes';
+
+  @override
+  String get notesNone => 'No notes';
+
+  @override
+  String get notesAdd => 'New note';
+
+  @override
+  String get notesBody => 'Note text';
+
+  @override
+  String get notesAudio => 'Voice note';
+
+  @override
+  String get notesAudioGone =>
+      'The recording was deleted after the retention period';
 }

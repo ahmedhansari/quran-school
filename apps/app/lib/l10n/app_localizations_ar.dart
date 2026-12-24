@@ -1042,4 +1042,130 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whatsappConsentTitle => 'إشعارات واتساب عند غياب الابن';
+
+  @override
+  String get messagingTitle => 'المراسلة';
+
+  @override
+  String get messagingNone => 'لا توجد محادثات';
+
+  @override
+  String get messagingNew => 'محادثة جديدة';
+
+  @override
+  String get messagingWithAdmin => 'الإدارة';
+
+  @override
+  String get messagingReviewNotice => 'قد تراجع المدرسة هذه المحادثات';
+
+  @override
+  String get messagingTeacherAway =>
+      'المعلم خارج ساعات الرد، وسيصلك الرد لاحقا';
+
+  @override
+  String get messagingWrite => 'اكتب رسالة';
+
+  @override
+  String get messagingSend => 'إرسال';
+
+  @override
+  String get messagingClosed => 'المحادثة مغلقة';
+
+  @override
+  String get messagingTo => 'إلى';
+
+  @override
+  String get messagingStudent => 'الابن';
+
+  @override
+  String get transfersTitle => 'التحويل بين المدارس';
+
+  @override
+  String get transfersNone => 'لا توجد تحويلات';
+
+  @override
+  String get transfersRedeem => 'إدخال رمز تحويل';
+
+  @override
+  String get transfersCode => 'الرمز';
+
+  @override
+  String get transfersApprove => 'موافقة';
+
+  @override
+  String get transfersComplete => 'إكمال التحويل';
+
+  @override
+  String get transfersIncoming => 'وارد';
+
+  @override
+  String get transfersOutgoing => 'صادر';
+
+  @override
+  String get transfersStatusClaimed => 'بانتظار الموافقة';
+
+  @override
+  String get transfersStatusReady => 'جاهز للإكمال';
+
+  @override
+  String get transfersStatusCompleted => 'مكتمل';
+
+  @override
+  String get transfersGuardianButton => 'رمز تحويل إلى مدرسة أخرى';
+
+  @override
+  String get transfersCodeHelp =>
+      'أعطِ هذا الرمز للمدرسة الجديدة. ينتهي قريبا ويُستعمل مرة واحدة.';
+
+  @override
+  String get reportsTitle => 'تقرير الحلقة';
+
+  @override
+  String get reportsPrint => 'طباعة';
+
+  @override
+  String get reportsStruggling => 'يحتاجون متابعة';
+
+  @override
+  String get reportsStudents => 'الطلاب';
+
+  @override
+  String get reportsSolid => 'الصفحات الراسخة';
+
+  @override
+  String get orgStatsTitle => 'إحصاءات الجهة';
+
+  @override
+  String get orgStatsSuppressed => 'لا تظهر الأرقام لمجموعة صغيرة';
+
+  @override
+  String get orgStatsTotal => 'المجموع';
+
+  @override
+  String get examsSavedOffline =>
+      'حُفظت النتيجة على الجهاز وستُرسل عند عودة الاتصال';
+
+  @override
+  String get examsPendingBanner => 'نتائج بانتظار الإرسال';
+
+  @override
+  String get examsSendNow => 'أرسل الآن';
+
+  @override
+  String get notesTitle => 'ملاحظات';
+
+  @override
+  String get notesNone => 'لا توجد ملاحظات';
+
+  @override
+  String get notesAdd => 'ملاحظة جديدة';
+
+  @override
+  String get notesBody => 'نص الملاحظة';
+
+  @override
+  String get notesAudio => 'ملاحظة صوتية';
+
+  @override
+  String get notesAudioGone => 'حُذف التسجيل بعد مدة الحفظ';
 }

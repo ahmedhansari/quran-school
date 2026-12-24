@@ -60,6 +60,7 @@ class PendingEventsException implements Exception {
   FeatureFlags,
   Outbox,
   SyncStateEntries,
+  PendingExamResults,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
@@ -67,10 +68,10 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   /// Additive only: 2 added the offline tables, 3 added halaqa names,
-  /// 4 their schedules.
+  /// 4 their schedules, 5 the exam results waiting to be sent.
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onUpgrade: (m, from, to) async {
@@ -82,6 +83,9 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(halaqat);
           } else if (from < 4) {
             await m.addColumn(halaqat, halaqat.schedule);
+          }
+          if (from < 5) {
+            await m.createTable(pendingExamResults);
           }
           if (from >= 2 && from < 3) {
             // Start the next pull from the beginning so names arrive.

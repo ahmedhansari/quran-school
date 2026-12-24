@@ -5,7 +5,9 @@ import '../../core/flags/feature_flags.dart';
 import '../../l10n/app_localizations.dart';
 import 'exams_screens.dart';
 import 'module_api.dart';
+import 'messaging_screens.dart';
 import 'staff_attendance_screen.dart';
+import 'transfers_screens.dart';
 import 'waiting_list_screen.dart';
 
 /// The optional modules a school admin may use: only those the school has switched on.
@@ -20,6 +22,8 @@ class ModulesScreen extends ConsumerWidget {
     final modules = [
       ('exams', l10n.examsTitle, Icons.fact_check_outlined, () => open(const ExamsAdminScreen())),
       ('staff_attendance', l10n.staffAttendanceTitle, Icons.badge_outlined, () => open(const StaffAttendanceScreen())),
+      ('messaging', l10n.messagingTitle, Icons.forum_outlined, () => open(const ThreadsScreen(canStart: false))),
+      ('transfers', l10n.transfersTitle, Icons.swap_horiz, () => open(const TransfersScreen())),
       ('waiting_list', l10n.waitingListTitle, Icons.hourglass_empty, () => open(const WaitingListScreen())),
     ];
     return Scaffold(

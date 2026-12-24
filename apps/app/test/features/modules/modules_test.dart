@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_school_app/core/api/api_client.dart';
 import 'package:quran_school_app/core/theme/app_theme.dart';
+import 'package:quran_school_app/features/modules/exam_outbox.dart';
 import 'package:quran_school_app/features/modules/exams_screens.dart';
 import 'package:quran_school_app/features/modules/modules_screen.dart';
 import 'package:quran_school_app/features/modules/staff_attendance_screen.dart';
@@ -70,6 +71,7 @@ void main() {
     await tester.pumpWidget(ProviderScope(
       overrides: [
         apiClientProvider.overrideWithValue(dio),
+        examOutboxProvider.overrideWith((ref) async => null),
         apiConfigProvider.overrideWithValue(ApiConfig(baseUrl: 'http://test', appVersion: '1.0.0', deviceIdProvider: () async => 'dev-test')),
       ],
       child: MaterialApp(

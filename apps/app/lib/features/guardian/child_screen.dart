@@ -1,3 +1,4 @@
+import '../modules/notes_screen.dart';
 import '../../core/flags/feature_flags.dart';
 import '../modules/guardian_modules.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,6 +24,13 @@ class ChildScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text(name),
           actions: [
+            if (schoolId != null && (ref.watch(enabledFeaturesProvider(schoolId!)).value?.contains('notes') ?? false))
+              IconButton(
+                key: const Key('open_child_notes'),
+                tooltip: l10n.notesTitle,
+                icon: const Icon(Icons.notes),
+                onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => NotesScreen(studentId: studentId, name: name, canWrite: false, guardian: true))),
+              ),
             if (schoolId != null && (ref.watch(enabledFeaturesProvider(schoolId!)).value?.contains('exams') ?? false))
               IconButton(
                 key: const Key('open_child_exams'),

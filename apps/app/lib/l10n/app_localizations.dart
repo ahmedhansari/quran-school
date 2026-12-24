@@ -1918,6 +1918,252 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إشعارات واتساب عند غياب الابن'**
   String get whatsappConsentTitle;
+
+  /// No description provided for @messagingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراسلة'**
+  String get messagingTitle;
+
+  /// No description provided for @messagingNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد محادثات'**
+  String get messagingNone;
+
+  /// No description provided for @messagingNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة جديدة'**
+  String get messagingNew;
+
+  /// No description provided for @messagingWithAdmin.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإدارة'**
+  String get messagingWithAdmin;
+
+  /// No description provided for @messagingReviewNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'قد تراجع المدرسة هذه المحادثات'**
+  String get messagingReviewNotice;
+
+  /// No description provided for @messagingTeacherAway.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعلم خارج ساعات الرد، وسيصلك الرد لاحقا'**
+  String get messagingTeacherAway;
+
+  /// No description provided for @messagingWrite.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رسالة'**
+  String get messagingWrite;
+
+  /// No description provided for @messagingSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get messagingSend;
+
+  /// No description provided for @messagingClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثة مغلقة'**
+  String get messagingClosed;
+
+  /// No description provided for @messagingTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى'**
+  String get messagingTo;
+
+  /// No description provided for @messagingStudent.
+  ///
+  /// In ar, this message translates to:
+  /// **'الابن'**
+  String get messagingStudent;
+
+  /// No description provided for @transfersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحويل بين المدارس'**
+  String get transfersTitle;
+
+  /// No description provided for @transfersNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تحويلات'**
+  String get transfersNone;
+
+  /// No description provided for @transfersRedeem.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدخال رمز تحويل'**
+  String get transfersRedeem;
+
+  /// No description provided for @transfersCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز'**
+  String get transfersCode;
+
+  /// No description provided for @transfersApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقة'**
+  String get transfersApprove;
+
+  /// No description provided for @transfersComplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'إكمال التحويل'**
+  String get transfersComplete;
+
+  /// No description provided for @transfersIncoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'وارد'**
+  String get transfersIncoming;
+
+  /// No description provided for @transfersOutgoing.
+  ///
+  /// In ar, this message translates to:
+  /// **'صادر'**
+  String get transfersOutgoing;
+
+  /// No description provided for @transfersStatusClaimed.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الموافقة'**
+  String get transfersStatusClaimed;
+
+  /// No description provided for @transfersStatusReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز للإكمال'**
+  String get transfersStatusReady;
+
+  /// No description provided for @transfersStatusCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتمل'**
+  String get transfersStatusCompleted;
+
+  /// No description provided for @transfersGuardianButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز تحويل إلى مدرسة أخرى'**
+  String get transfersGuardianButton;
+
+  /// No description provided for @transfersCodeHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعطِ هذا الرمز للمدرسة الجديدة. ينتهي قريبا ويُستعمل مرة واحدة.'**
+  String get transfersCodeHelp;
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير الحلقة'**
+  String get reportsTitle;
+
+  /// No description provided for @reportsPrint.
+  ///
+  /// In ar, this message translates to:
+  /// **'طباعة'**
+  String get reportsPrint;
+
+  /// No description provided for @reportsStruggling.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاجون متابعة'**
+  String get reportsStruggling;
+
+  /// No description provided for @reportsStudents.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلاب'**
+  String get reportsStudents;
+
+  /// No description provided for @reportsSolid.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحات الراسخة'**
+  String get reportsSolid;
+
+  /// No description provided for @orgStatsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إحصاءات الجهة'**
+  String get orgStatsTitle;
+
+  /// No description provided for @orgStatsSuppressed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تظهر الأرقام لمجموعة صغيرة'**
+  String get orgStatsSuppressed;
+
+  /// No description provided for @orgStatsTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموع'**
+  String get orgStatsTotal;
+
+  /// No description provided for @examsSavedOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت النتيجة على الجهاز وستُرسل عند عودة الاتصال'**
+  String get examsSavedOffline;
+
+  /// No description provided for @examsPendingBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتائج بانتظار الإرسال'**
+  String get examsPendingBanner;
+
+  /// No description provided for @examsSendNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل الآن'**
+  String get examsSendNow;
+
+  /// No description provided for @notesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات'**
+  String get notesTitle;
+
+  /// No description provided for @notesNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد ملاحظات'**
+  String get notesNone;
+
+  /// No description provided for @notesAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة جديدة'**
+  String get notesAdd;
+
+  /// No description provided for @notesBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص الملاحظة'**
+  String get notesBody;
+
+  /// No description provided for @notesAudio.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة صوتية'**
+  String get notesAudio;
+
+  /// No description provided for @notesAudioGone.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف التسجيل بعد مدة الحفظ'**
+  String get notesAudioGone;
 }
 
 class _AppLocalizationsDelegate

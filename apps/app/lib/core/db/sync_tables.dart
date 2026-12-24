@@ -120,3 +120,13 @@ class SyncStateEntries extends Table {
   @override
   Set<Column<Object>> get primaryKey => {key};
 }
+
+/// Exam results entered without a connection (spec 003, module 1). They keep the id made on the device, so a retry is a no-op for the server.
+class PendingExamResults extends Table {
+  TextColumn get id => text()();
+  TextColumn get payload => text()();
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
