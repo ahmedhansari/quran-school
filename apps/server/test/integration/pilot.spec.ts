@@ -13,7 +13,8 @@ let app: INestApplication;
 const users: string[] = [];
 const schools: string[] = [];
 let A = '', teacher = '', boss = '', platform = '', H1 = '';
-const today = localTime(new Date(), 'Africa/Tripoli').date;
+// Sync statistics are keyed by the UTC day, so the test uses it too (the Tripoli date differs from it late in the evening UTC).
+const today = new Date().toISOString().slice(0, 10);
 const http = () => request(app.getHttpServer());
 const as = (token: string) => ({ Authorization: `Bearer ${token}`, 'X-School-Id': A, 'X-App-Version': '1.2.0' });
 async function login(userId: string, phone: string) {
