@@ -53,6 +53,25 @@ jobs:
       - run: pnpm test
       - run: pnpm test:isolation
       - run: pnpm audit --prod --audit-level=high
+      # T006: contract fuzzing. openapi.json is generated from the real routes; a throwaway school and
+      # admin let Schemathesis reach the authenticated endpoints. Any 5xx fails the build.
+      - name: Contract tests (Schemathesis)
+        env:
+          DATABASE_URL: postgresql://app_user:app_user@localhost:5432/quran_school
+          MIGRATION_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/quran_school
+          REDIS_URL: redis://localhost:6379
+          JWT_SECRET: contract-test-secret
+          PORT: '3111'
+        run: |
+          pnpm openapi
+          pip install --quiet schemathesis
+          eval "$(node scripts/contract-seed.mjs)"
+          node dist/main.js > /tmp/server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3111/api/v1/health >/dev/null && break; sleep 1; done
+          TOKEN=$(curl -s -X POST http://localhost:3111/api/v1/auth/login -H 'Content-Type: application/json' -H 'X-App-Version: 9.9.9' \
+            -d "{\"phone\":\"$PHONE\",\"password\":\"$PASSWORD\"}" | python3 -c "import sys,json;print(json.load(sys.stdin)['access_token'])")
+          schemathesis run openapi.json --url http://localhost:3111/api/v1 --checks not_a_server_error \
+            -H "Authorization: Bearer $TOKEN" -H "X-School-Id: $SCHOOL_ID" -H "X-App-Version: 9.9.9" --max-examples 25
 
   app:
     name: Flutter Analyze & Test
@@ -70,22 +89,3 @@ jobs:
       - run: flutter analyze
       - run: flutter test
       - run: dart pub outdated
-
-  contracts:
-    name: OpenAPI Contract Tests (Schemathesis)
-    runs-on: ubuntu-latest
-    needs: [server]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install schemathesis
-      # apps/server/openapi.json is not generated yet; the job becomes effective once it exists
-      - name: Run Schemathesis against OpenAPI schema
-        run: |
-          if [ ! -f apps/server/openapi.json ]; then
-            echo "openapi.json not generated yet; skipping contract run"
-            exit 0
-          fi
-          schemathesis run apps/server/openapi.json --checks all --stateful=links

@@ -1,3 +1,4 @@
+import 'package:quran_school_app/l10n/delegates.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -90,7 +91,7 @@ void main() {
           child: MaterialApp(
             locale: const Locale('ar'),
             supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: appLocalizationsDelegates,
             home: Scaffold(
               body: HijriGregorianDateText(
                 date: DateTime(2026, 6, 16),
@@ -113,7 +114,7 @@ void main() {
           child: MaterialApp(
             locale: Locale('ar'),
             supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: appLocalizationsDelegates,
             home: HijriMonthStartsAdminScreen(),
           ),
         ),

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/session_controller.dart';
 import '../../core/db/database_providers.dart';
+import '../../core/flags/feature_flags.dart';
 import '../../l10n/app_localizations.dart';
 import '../admin/admin_screen.dart';
 import '../dashboard/dashboard_screen.dart';
@@ -43,7 +44,8 @@ class HomeScreen extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final role = session.membership?.role;
     final appOnly = ref.watch(isWebProvider) && (role == 'teacher' || role == 'guardian');
-    final syncs = !ref.watch(isWebProvider) && (role == 'teacher' || role == 'school_admin');
+    // The daily record is a non-core module: hidden until the school's switch is on.
+    final syncs = !ref.watch(isWebProvider) && (role == 'teacher' || role == 'school_admin') && ref.watch(featureEnabledProvider(Features.dailyRecord));
 
     return AuthScaffold(
       children: [
@@ -59,7 +61,7 @@ class HomeScreen extends ConsumerWidget {
             Text(l10n.noSchoolMessage, textAlign: TextAlign.center),
         ],
         const SizedBox(height: 24),
-        if (role == 'guardian' && !appOnly) const GuardianHome(),
+        if (role == 'guardian' && !appOnly && ref.watch(featureEnabledProvider(Features.guardianPortal))) const GuardianHome(),
         if (session.profile.isPlatformAdmin) ...[
           FilledButton.icon(
             onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PlatformScreen())),
