@@ -1,3 +1,4 @@
+import 'package:quran_school_app/l10n/delegates.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -66,7 +67,7 @@ void main() {
         theme: buildAppTheme(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: const Scaffold(body: SingleChildScrollView(child: GuardianHome())),
       ),
     ));

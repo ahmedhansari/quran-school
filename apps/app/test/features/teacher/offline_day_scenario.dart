@@ -3,6 +3,7 @@
 // the server exactly once. Runs on a device (`flutter test integration_test -d <device>`) and
 // headless in CI (`flutter test integration_test`); the server here is the in-memory stand-in
 // for `/sync/push`, the real one is exercised by `test/e2e/server_sync_test.dart`.
+import 'package:quran_school_app/l10n/delegates.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
@@ -87,7 +88,7 @@ Future<void> runOfflineDay(WidgetTester tester) async {
         theme: buildAppTheme(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: const HalaqaTodayScreen(halaqaId: 'h-1'),
       ),
     ),

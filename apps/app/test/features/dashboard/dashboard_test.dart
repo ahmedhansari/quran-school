@@ -1,3 +1,4 @@
+import 'package:quran_school_app/l10n/delegates.dart';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -61,7 +62,7 @@ void main() {
         theme: buildAppTheme(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: const DashboardScreen(schoolId: 'sc'),
       ),
     ));

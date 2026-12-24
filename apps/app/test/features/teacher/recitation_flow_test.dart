@@ -1,3 +1,4 @@
+import 'package:quran_school_app/l10n/delegates.dart';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
@@ -34,7 +35,7 @@ void main() {
           theme: buildAppTheme(),
           locale: const Locale('ar'),
           supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           home: const HalaqaTodayScreen(halaqaId: 'h-1'),
         ),
       ),

@@ -1,3 +1,4 @@
+import 'package:quran_school_app/l10n/delegates.dart';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -83,7 +84,7 @@ void main() {
         theme: buildAppTheme(),
         locale: const Locale('ar'),
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: home,
       ),
     ));
