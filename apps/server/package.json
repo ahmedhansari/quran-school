@@ -25,7 +25,8 @@
     "db:generate": "prisma generate",
     "db:rls": "node scripts/apply-rls.mjs",
     "test:isolation": "vitest run test/isolation",
-    "db:seed": "node dist/modules/mushaf/seed-cli.js"
+    "db:seed": "node dist/modules/mushaf/seed-cli.js",
+    "openapi": "node dist/openapi-cli.js openapi.json"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
@@ -33,6 +34,7 @@
     "@nestjs/core": "^12.0.1",
     "@nestjs/jwt": "^12.0.5",
     "@nestjs/platform-express": "^12.0.1",
+    "@nestjs/swagger": "^12.2.0",
     "@nestjs/throttler": "^6.8.0",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",

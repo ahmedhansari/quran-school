@@ -16,7 +16,7 @@
 - [x] T003 [P] تهيئة Flutter في `apps/app` لمنصات android وios وwindows وweb، مع Riverpod وgo_router وflutter_lints
 - [x] T004 [P] `infra/docker-compose.yml`: postgres:16، redis:7، minio
 - [x] T005 [P] إعداد l10n في التطبيق: `l10n/app_ar.arb` و`app_en.arb`، والعربية افتراضية، وRTL، وخط عربي واضح
-- [ ] T006 (جزئي: وظيفتا الخادم وFlutter في `.github/workflows/ci.yml` تعملان: lint + build + test + اختبارات العزل + audit + analyze. الباقي: Schemathesis، ويحتاج توليد `openapi.json` من الخادم عبر `@nestjs/swagger` ولا يوجد بعد) GitHub Actions `ci.yml`: lint + test للخادم والتطبيق + اختبارات العزل + فحص المكتبات (`pnpm audit`، `dart pub outdated`)، ويمنع الدمج عند الفشل، ويشمل اختبارات العقود (Schemathesis على OpenAPI)
+- [x] T006 (منجز: lint + build + test + اختبارات العزل + audit + analyze، وSchemathesis على `openapi.json` المولَّد من الخادم بـ `pnpm openapi` بحساب مدير مؤقت؛ يفشل البناء عند أي 5xx) GitHub Actions `ci.yml`: lint + test للخادم والتطبيق + اختبارات العزل + فحص المكتبات (`pnpm audit`، `dart pub outdated`)، ويمنع الدمج عند الفشل، ويشمل اختبارات العقود (Schemathesis على OpenAPI)
 - [x] T007 [P] `deploy-staging.yml` و`deploy-prod.yml` بصورة Docker للخادم، والإنتاج يتطلب موافقة يدوية
 
 - [x] T008 [P] مكوّن تاريخ مشترك (هجري + ميلادي) حسب التقويم الرسمي الليبي من جدول `hijri_month_starts` (يعمل دون إنترنت)، مع اختبارات: شهر معلن، شهر غير معلن (تقريبي)، تصحيح بداية شهر. وشاشة مشرف المنصة لإدخال بدايات الأشهر
