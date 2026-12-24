@@ -157,6 +157,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkCodeLabel => 'كود الربط';
 
   @override
+  String get scanQrButton => 'مسح رمز QR';
+
+  @override
+  String get scanQrTitle => 'وجّه الكاميرا نحو رمز QR';
+
+  @override
+  String get scanQrCameraError =>
+      'تعذّر تشغيل الكاميرا. اسمح للتطبيق باستخدامها، أو اكتب الكود يدوياً.';
+
+  @override
   String get setupCodeLabel => 'كود التفعيل';
 
   @override

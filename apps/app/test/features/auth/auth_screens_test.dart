@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quran_school_app/app.dart';
 import 'package:quran_school_app/core/auth/auth_api.dart';
 import 'package:quran_school_app/core/db/app_database.dart';
+import 'package:quran_school_app/features/auth/qr_scanner.dart';
 import 'package:quran_school_app/features/sync/sync_providers.dart';
 
 import 'fake_auth.dart';
@@ -15,7 +16,7 @@ void main() {
   setUp(() => device = Device());
   tearDown(() => device.db.close());
 
-  Future<void> open(WidgetTester tester, {bool web = false}) async {
+  Future<void> open(WidgetTester tester, {bool web = false, QrScanner? scanner}) async {
     tester.view.physicalSize = const Size(400, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -24,6 +25,7 @@ void main() {
         ...device.overrides(web: web),
         // Background sync and the database stream have their own tests.
         syncSchedulerProvider.overrideWithValue(null),
+        qrScannerProvider.overrideWithValue(scanner),
         // Both modules are switched on for these tests; the flags have their own tests.
         featureFlagsProvider.overrideWith((ref) async => {'daily_record_v1': true, 'guardian_portal': true}),
       ],
@@ -102,6 +104,24 @@ void main() {
     await fill(tester, 'confirm', 'password-1');
     await press(tester, 'ربط الحساب');
     expect(device.api.calls, ['link K7QM-2XPA 0912345678 password-1 أبو أحمد']);
+  });
+
+  testWidgets('T035: scanning the QR on the slip fills in the code', (tester) async {
+    device.api.result = sessionOf(const [guardianAt]);
+    await open(tester, scanner: (context) async => ' K7QM-2XPA\n');
+    await press(tester, 'أنا ولي أمر ولدي كود ربط');
+    await tester.tap(find.byKey(const Key('scan-qr')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextFormField>(find.byKey(const Key('code'))).controller!.text, 'K7QM-2XPA');
+  });
+
+  testWidgets('T035: a cancelled scan leaves the code as it was', (tester) async {
+    await open(tester, scanner: (context) async => null);
+    await press(tester, 'أنا ولي أمر ولدي كود ربط');
+    await fill(tester, 'code', 'ABCD-EFGH');
+    await tester.tap(find.byKey(const Key('scan-qr')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextFormField>(find.byKey(const Key('code'))).controller!.text, 'ABCD-EFGH');
   });
 
   testWidgets('a new teacher activates the account with a setup code', (tester) async {

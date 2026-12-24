@@ -359,6 +359,24 @@ abstract class AppLocalizations {
   /// **'كود الربط'**
   String get linkCodeLabel;
 
+  /// No description provided for @scanQrButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح رمز QR'**
+  String get scanQrButton;
+
+  /// No description provided for @scanQrTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وجّه الكاميرا نحو رمز QR'**
+  String get scanQrTitle;
+
+  /// No description provided for @scanQrCameraError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تشغيل الكاميرا. اسمح للتطبيق باستخدامها، أو اكتب الكود يدوياً.'**
+  String get scanQrCameraError;
+
   /// No description provided for @setupCodeLabel.
   ///
   /// In ar, this message translates to:
