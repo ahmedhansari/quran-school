@@ -10,6 +10,8 @@ import '../../l10n/app_localizations.dart';
 import '../guardian/guardian_repository.dart' show Json, rowsOf;
 import '../guardian/remote_view.dart';
 import 'dashboard_repository.dart';
+import '../../core/flags/feature_flags.dart';
+import '../modules/reports_screen.dart';
 import 'student_report.dart';
 
 /// Hands a finished PDF to the system's print and share sheet.
@@ -61,7 +63,15 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     final l10n = AppLocalizations.of(context)!;
     final key = (schoolId: widget.schoolId, range: _range, halaqaId: widget.halaqaId);
     return Scaffold(
-      appBar: AppBar(title: Text(widget.halaqaName ?? l10n.dashboardTitle)),
+      appBar: AppBar(title: Text(widget.halaqaName ?? l10n.dashboardTitle), actions: [
+        if (widget.halaqaId != null && (ref.watch(enabledFeaturesProvider(widget.schoolId)).value?.contains('reports') ?? false))
+          IconButton(
+            key: const Key('open_halaqa_report'),
+            tooltip: l10n.reportsTitle,
+            icon: const Icon(Icons.description_outlined),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => HalaqaReportScreen(halaqaId: widget.halaqaId!, halaqaName: widget.halaqaName ?? ''))),
+          ),
+      ]),
       body: ListView(
         padding: const EdgeInsets.all(12),
         children: [

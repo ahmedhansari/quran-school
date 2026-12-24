@@ -31,6 +31,7 @@ const AUTH_ONLY: Record<string, 'self' | 'by-id' | 'reference'> = {
   'GET /schools/:id': 'by-id',
   'PATCH /schools/:id': 'by-id',
   'GET /organizations/:id/summary': 'by-id',
+  'GET /organizations/:id/stats': 'by-id',
 };
 
 type Route = { method: string; path: string; kind: 'public' | 'school' | 'platform' | 'authonly' | 'unprotected'; key: string };

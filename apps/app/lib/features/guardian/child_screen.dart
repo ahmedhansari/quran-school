@@ -1,3 +1,6 @@
+import '../modules/notes_screen.dart';
+import '../../core/flags/feature_flags.dart';
+import '../modules/guardian_modules.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,7 +10,8 @@ import 'progress_chart.dart';
 import 'remote_view.dart';
 
 class ChildScreen extends ConsumerWidget {
-  const ChildScreen({super.key, required this.studentId, required this.name});
+  const ChildScreen({super.key, required this.studentId, required this.name, this.schoolId});
+  final String? schoolId;
   final String studentId;
   final String name;
 
@@ -19,6 +23,22 @@ class ChildScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(name),
+          actions: [
+            if (schoolId != null && (ref.watch(enabledFeaturesProvider(schoolId!)).value?.contains('notes') ?? false))
+              IconButton(
+                key: const Key('open_child_notes'),
+                tooltip: l10n.notesTitle,
+                icon: const Icon(Icons.notes),
+                onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => NotesScreen(studentId: studentId, name: name, canWrite: false, guardian: true))),
+              ),
+            if (schoolId != null && (ref.watch(enabledFeaturesProvider(schoolId!)).value?.contains('exams') ?? false))
+              IconButton(
+                key: const Key('open_child_exams'),
+                tooltip: l10n.examsGuardianTitle,
+                icon: const Icon(Icons.fact_check_outlined),
+                onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ChildExamsScreen(studentId: studentId, name: name))),
+              ),
+          ],
           bottom: TabBar(tabs: [Tab(text: l10n.timelineTab), Tab(text: l10n.progressTab)]),
         ),
         body: TabBarView(

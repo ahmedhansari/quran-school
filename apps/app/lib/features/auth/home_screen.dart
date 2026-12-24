@@ -9,6 +9,10 @@ import '../../l10n/app_localizations.dart';
 import '../admin/admin_screen.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../guardian/guardian_home.dart';
+import '../modules/exams_screens.dart';
+import '../modules/messaging_screens.dart';
+import '../modules/modules_screen.dart';
+import '../modules/org_stats_screen.dart';
 import '../platform_admin/platform_screen.dart';
 import '../sync/sync_providers.dart';
 import '../teacher/halaqa_repository.dart';
@@ -61,7 +65,7 @@ class HomeScreen extends ConsumerWidget {
             Text(l10n.noSchoolMessage, textAlign: TextAlign.center),
         ],
         const SizedBox(height: 24),
-        if (role == 'guardian' && !appOnly && ref.watch(featureEnabledProvider(Features.guardianPortal))) const GuardianHome(),
+        if (role == 'guardian' && !appOnly && ref.watch(featureEnabledProvider(Features.guardianPortal))) GuardianHome(schoolId: session.membership?.schoolId),
         if (session.profile.isPlatformAdmin) ...[
           FilledButton.icon(
             onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PlatformScreen())),
@@ -81,12 +85,47 @@ class HomeScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
         ],
+        for (final org in session.profile.organizations) ...[
+          FilledButton.tonalIcon(
+            key: Key('open_org_stats_${org.id}'),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => OrgStatsScreen(organizationId: org.id))),
+            icon: const Icon(Icons.insights_outlined),
+            label: Text('${l10n.orgStatsTitle}: ${org.name}'),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (role == 'school_admin') ...[
           FilledButton.tonalIcon(
             key: const Key('open_admin'),
             onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => AdminScreen(schoolId: session.membership!.schoolId))),
             icon: const Icon(Icons.manage_accounts_outlined),
             label: Text(l10n.adminTitle),
+          ),
+          const SizedBox(height: 12),
+          FilledButton.tonalIcon(
+            key: const Key('open_modules'),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ModulesScreen(schoolId: session.membership!.schoolId))),
+            icon: const Icon(Icons.extension_outlined),
+            label: Text(l10n.modulesTitle),
+          ),
+          const SizedBox(height: 12),
+        ],
+        if (role == 'teacher' && (ref.watch(enabledFeaturesProvider(session.membership!.schoolId)).value?.contains('messaging') ?? false)) ...[
+          FilledButton.tonalIcon(
+            key: const Key('open_messaging'),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const ThreadsScreen(canStart: false))),
+            icon: const Icon(Icons.forum_outlined),
+            label: Text(l10n.messagingTitle),
+          ),
+          const SizedBox(height: 12),
+        ],
+        if ((role == 'teacher' || role == 'supervisor') &&
+            (ref.watch(enabledFeaturesProvider(session.membership!.schoolId)).value?.contains('exams') ?? false)) ...[
+          FilledButton.tonalIcon(
+            key: const Key('open_my_exams'),
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const MyExamsScreen())),
+            icon: const Icon(Icons.fact_check_outlined),
+            label: Text(l10n.examsMyTitle),
           ),
           const SizedBox(height: 12),
         ],

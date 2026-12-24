@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ExternalNotificationsModule } from '../external-notifications/external-notifications.module.js';
 import { PilotModule } from '../pilot/pilot.module.js';
 import { DashboardModule } from '../dashboard/dashboard.module.js';
 import { ProgressModule } from '../progress/progress.module.js';
@@ -8,7 +9,7 @@ import { FCM_ACCOUNT, FCM_FETCH, PushSender } from './push-sender.js';
 import { SchoolJobsService } from './school-jobs.service.js';
 
 @Module({
-  imports: [ProgressModule, DashboardModule, PilotModule],
+  imports: [ProgressModule, DashboardModule, PilotModule, ExternalNotificationsModule],
   providers: [
     NotificationsService,
     PushSender,

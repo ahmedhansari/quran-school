@@ -938,4 +938,267 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weeklySummaryDayLabel => 'يوم الملخص الأسبوعي';
+
+  @override
+  String get modulesTitle => 'Extra modules';
+
+  @override
+  String get modulesNone => 'No modules are switched on for your school';
+
+  @override
+  String get examsTitle => 'Independent exam';
+
+  @override
+  String get examsReadyTab => 'Ready';
+
+  @override
+  String get examsGapTab => 'Gap';
+
+  @override
+  String get examsSettingsTab => 'Settings';
+
+  @override
+  String get examsNoneReady => 'No student is ready for an exam';
+
+  @override
+  String get examsAssign => 'Assign examiner';
+
+  @override
+  String get examsExaminer => 'Examiner';
+
+  @override
+  String get examsUnitJuz => 'Exam unit: how many juz';
+
+  @override
+  String get examsPassMark => 'Pass mark out of 100';
+
+  @override
+  String get examsNoGap => 'No results yet';
+
+  @override
+  String get examsMyTitle => 'My exams';
+
+  @override
+  String get examsNoAssignments => 'No exam is assigned to you';
+
+  @override
+  String get examsEnterResult => 'Record result';
+
+  @override
+  String get examsScore => 'Score out of 100';
+
+  @override
+  String get examsFromSurah => 'From surah (number)';
+
+  @override
+  String get examsFromAyah => 'From ayah';
+
+  @override
+  String get examsToSurah => 'To surah (number)';
+
+  @override
+  String get examsToAyah => 'To ayah';
+
+  @override
+  String get examsPass => 'Pass';
+
+  @override
+  String get examsRetry => 'Retry';
+
+  @override
+  String get examsGuardianTitle => 'Exam results';
+
+  @override
+  String get examsNoResults => 'No exam results yet';
+
+  @override
+  String get staffAttendanceTitle => 'Staff attendance';
+
+  @override
+  String get staffRecordedToday => 'Recorded today';
+
+  @override
+  String get waitingListTitle => 'Waiting list';
+
+  @override
+  String get waitingNone => 'No requests';
+
+  @override
+  String get waitingStudentName => 'Student name';
+
+  @override
+  String get waitingGuardianName => 'Guardian name';
+
+  @override
+  String get waitingAccept => 'Accept';
+
+  @override
+  String get waitingReject => 'Reject';
+
+  @override
+  String get waitingWithdraw => 'Withdrawn';
+
+  @override
+  String get waitingStatusWaiting => 'Waiting';
+
+  @override
+  String get waitingStatusAccepted => 'Accepted';
+
+  @override
+  String get waitingStatusRejected => 'Rejected';
+
+  @override
+  String get waitingStatusWithdrawn => 'Withdrawn';
+
+  @override
+  String get whatsappConsentTitle => 'WhatsApp notice when my child is absent';
+
+  @override
+  String get messagingTitle => 'Messages';
+
+  @override
+  String get messagingNone => 'No conversations';
+
+  @override
+  String get messagingNew => 'New conversation';
+
+  @override
+  String get messagingWithAdmin => 'Administration';
+
+  @override
+  String get messagingReviewNotice =>
+      'The school may review these conversations';
+
+  @override
+  String get messagingTeacherAway =>
+      'The teacher is outside reply hours; you will get an answer later';
+
+  @override
+  String get messagingWrite => 'Write a message';
+
+  @override
+  String get messagingSend => 'Send';
+
+  @override
+  String get messagingClosed => 'This conversation is closed';
+
+  @override
+  String get messagingTo => 'To';
+
+  @override
+  String get messagingStudent => 'Child';
+
+  @override
+  String get transfersTitle => 'School transfers';
+
+  @override
+  String get transfersNone => 'No transfers';
+
+  @override
+  String get transfersRedeem => 'Enter a transfer code';
+
+  @override
+  String get transfersCode => 'Code';
+
+  @override
+  String get transfersApprove => 'Approve';
+
+  @override
+  String get transfersComplete => 'Complete transfer';
+
+  @override
+  String get transfersIncoming => 'Incoming';
+
+  @override
+  String get transfersOutgoing => 'Outgoing';
+
+  @override
+  String get transfersStatusClaimed => 'Waiting for approval';
+
+  @override
+  String get transfersStatusReady => 'Ready to complete';
+
+  @override
+  String get transfersStatusCompleted => 'Completed';
+
+  @override
+  String get transfersGuardianButton => 'Transfer code for another school';
+
+  @override
+  String get transfersCodeHelp =>
+      'Give this code to the new school. It expires soon and works once.';
+
+  @override
+  String get reportsTitle => 'Halaqa report';
+
+  @override
+  String get reportsPrint => 'Print';
+
+  @override
+  String get reportsStruggling => 'Need follow-up';
+
+  @override
+  String get reportsStudents => 'Students';
+
+  @override
+  String get reportsSolid => 'Solid pages';
+
+  @override
+  String get orgStatsTitle => 'Organisation statistics';
+
+  @override
+  String get orgStatsSuppressed => 'Numbers are hidden for a small group';
+
+  @override
+  String get orgStatsTotal => 'Total';
+
+  @override
+  String get examsSavedOffline =>
+      'The result is saved on this device and will be sent when you are back online';
+
+  @override
+  String get examsPendingBanner => 'Results waiting to be sent';
+
+  @override
+  String get examsSendNow => 'Send now';
+
+  @override
+  String get notesTitle => 'Notes';
+
+  @override
+  String get notesNone => 'No notes';
+
+  @override
+  String get notesAdd => 'New note';
+
+  @override
+  String get notesBody => 'Note text';
+
+  @override
+  String get notesAudio => 'Voice note';
+
+  @override
+  String get notesAudioGone =>
+      'The recording was deleted after the retention period';
+
+  @override
+  String get voiceTitle => 'Voice note';
+
+  @override
+  String get voiceRecord => 'Start recording';
+
+  @override
+  String get voiceStop => 'Stop';
+
+  @override
+  String get voiceSend => 'Send';
+
+  @override
+  String get voiceDiscard => 'Discard';
+
+  @override
+  String get voiceNoPermission => 'No microphone permission';
+
+  @override
+  String get voiceMax => 'Maximum 60 seconds';
 }

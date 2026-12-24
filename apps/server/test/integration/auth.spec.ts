@@ -132,6 +132,25 @@ describe('GET /me and /me/features (T034)', () => {
     expect(feats.body).toEqual({ [a.id]: { daily_record_v1: true, exams: true }, [b.id]: { daily_record_v1: true, exams: false, fees: true } });
   });
 
+  it('lists the organisations the user supervises, and only those', async () => {
+    const u = await seedUser(admin, { name: 'Org Supervisor' });
+    users.push(u.id);
+    const mine = (await admin.query(`INSERT INTO organizations (name) VALUES ('Mine') RETURNING id`)).rows[0].id;
+    const other = (await admin.query(`INSERT INTO organizations (name) VALUES ('Other') RETURNING id`)).rows[0].id;
+    await admin.query(`INSERT INTO org_memberships (user_id, organization_id) VALUES ($1,$2)`, [u.id, mine]);
+    try {
+      const { access_token } = (await login(u.phone).expect(201)).body;
+      const me = await request(app.getHttpServer()).get('/me').set({ Authorization: `Bearer ${access_token}` }).expect(200);
+      expect(me.body.organizations).toEqual([{ id: mine, name: 'Mine' }]);
+      const again = (await login(u.phone).expect(201)).body;
+      expect(again.organizations).toEqual([{ id: mine, name: 'Mine' }]);
+      expect(JSON.stringify(me.body)).not.toContain(other);
+    } finally {
+      await admin.query(`DELETE FROM org_memberships WHERE user_id = $1`, [u.id]);
+      await admin.query(`DELETE FROM organizations WHERE id = ANY($1)`, [[mine, other]]);
+    }
+  });
+
   it('never shows flags of schools the user does not belong to', async () => {
     const mine = await seedSchool(admin, 'mine');
     const other = await seedSchool(admin, 'other');

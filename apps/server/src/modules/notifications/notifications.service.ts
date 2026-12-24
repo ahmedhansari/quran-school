@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService, type Tx } from '../../common/prisma/prisma.service.js';
+import { ExternalNotificationsService } from '../external-notifications/external-notifications.service.js';
 import { PushSender } from './push-sender.js';
 
 export type NewNotification = { user_id: string; student_id: string; kind: 'absence' | 'daily' | 'weekly'; dedupe_key: string; data: Record<string, unknown> };
@@ -12,6 +13,7 @@ export class NotificationsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly push: PushSender,
+    private readonly external: ExternalNotificationsService,
   ) {}
 
   async enabled(tx: Tx, schoolId: string) {
@@ -25,7 +27,7 @@ export class NotificationsService {
     return tx.notification.createManyAndReturn({
       data: rows.map((r) => ({ ...r, school_id: schoolId, data: r.data as Prisma.InputJsonValue })),
       skipDuplicates: true,
-      select: { user_id: true, kind: true, data: true },
+      select: { user_id: true, student_id: true, kind: true, dedupe_key: true, data: true },
     });
   }
 
@@ -54,7 +56,10 @@ export class NotificationsService {
           });
         }
       }
-      return this.deliver(tx, schoolId, rows);
+      const delivered = await this.deliver(tx, schoolId, rows);
+      // The same notice also goes out on the channels a guardian agreed to; a provider's speed never touches this request.
+      await this.external.enqueue(tx, schoolId, delivered);
+      return delivered;
     });
     // Not awaited: a slow phone service must not hold up the teacher's sync.
     void this.push.send(created.map((c) => ({ user_id: c.user_id, kind: c.kind, data: c.data as Record<string, unknown> })));

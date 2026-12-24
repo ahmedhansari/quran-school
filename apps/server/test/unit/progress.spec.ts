@@ -47,3 +47,16 @@ describe('student progress (T223)', () => {
     expect(computeProgress(ayahs, [], [...absent, att('2026-12-03', 'present', 2)]).struggling_reason).toBeNull();
   });
 });
+
+describe('memorised ranges, for moving a student between schools (spec 003, module 8)', () => {
+  it('lists what is memorised and what is solid as surah:ayah ranges, independent of any edition', async () => {
+    const { memorisedRanges, pagesOf } = await import('../../src/modules/progress/progress.js');
+    const r = memorisedRanges(ayahs, [ev('new', 1, 6, 4), ev('minor_review', 1, 3, 5)]);
+    expect(r.memorised).toEqual([[1, 1, 1, 6]]);
+    expect(r.solid).toEqual([[1, 1, 1, 3]]);
+    // The same ranges weigh differently under another edition: here page 1 ends after ayah 2.
+    const other = [1, 2, 3, 4, 5, 6].map((ayah) => ({ surah: 1, ayah, page: ayah <= 2 ? 1 : ayah <= 4 ? 2 : 3 }));
+    expect(pagesOf(other, r.solid)).toBeCloseTo(1.5); // ayahs 1-2 fill page 1; ayah 3 is half of page 2
+    expect(pagesOf(ayahs, r.memorised)).toBeCloseTo(2);
+  });
+});

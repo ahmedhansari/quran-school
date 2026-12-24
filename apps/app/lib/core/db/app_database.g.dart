@@ -4344,6 +4344,271 @@ class SyncStateEntriesCompanion extends UpdateCompanion<SyncStateEntry> {
   }
 }
 
+class $PendingExamResultsTable extends PendingExamResults
+    with TableInfo<$PendingExamResultsTable, PendingExamResult> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PendingExamResultsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, payload, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pending_exam_results';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PendingExamResult> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PendingExamResult map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PendingExamResult(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PendingExamResultsTable createAlias(String alias) {
+    return $PendingExamResultsTable(attachedDatabase, alias);
+  }
+}
+
+class PendingExamResult extends DataClass
+    implements Insertable<PendingExamResult> {
+  final String id;
+  final String payload;
+  final String createdAt;
+  const PendingExamResult({
+    required this.id,
+    required this.payload,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['payload'] = Variable<String>(payload);
+    map['created_at'] = Variable<String>(createdAt);
+    return map;
+  }
+
+  PendingExamResultsCompanion toCompanion(bool nullToAbsent) {
+    return PendingExamResultsCompanion(
+      id: Value(id),
+      payload: Value(payload),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PendingExamResult.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PendingExamResult(
+      id: serializer.fromJson<String>(json['id']),
+      payload: serializer.fromJson<String>(json['payload']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'payload': serializer.toJson<String>(payload),
+      'createdAt': serializer.toJson<String>(createdAt),
+    };
+  }
+
+  PendingExamResult copyWith({
+    String? id,
+    String? payload,
+    String? createdAt,
+  }) => PendingExamResult(
+    id: id ?? this.id,
+    payload: payload ?? this.payload,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  PendingExamResult copyWithCompanion(PendingExamResultsCompanion data) {
+    return PendingExamResult(
+      id: data.id.present ? data.id.value : this.id,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PendingExamResult(')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, payload, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PendingExamResult &&
+          other.id == this.id &&
+          other.payload == this.payload &&
+          other.createdAt == this.createdAt);
+}
+
+class PendingExamResultsCompanion extends UpdateCompanion<PendingExamResult> {
+  final Value<String> id;
+  final Value<String> payload;
+  final Value<String> createdAt;
+  final Value<int> rowid;
+  const PendingExamResultsCompanion({
+    this.id = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PendingExamResultsCompanion.insert({
+    required String id,
+    required String payload,
+    required String createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       payload = Value(payload),
+       createdAt = Value(createdAt);
+  static Insertable<PendingExamResult> custom({
+    Expression<String>? id,
+    Expression<String>? payload,
+    Expression<String>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (payload != null) 'payload': payload,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PendingExamResultsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? payload,
+    Value<String>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return PendingExamResultsCompanion(
+      id: id ?? this.id,
+      payload: payload ?? this.payload,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PendingExamResultsCompanion(')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4365,6 +4630,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SyncStateEntriesTable syncStateEntries = $SyncStateEntriesTable(
     this,
   );
+  late final $PendingExamResultsTable pendingExamResults =
+      $PendingExamResultsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4380,6 +4647,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     featureFlags,
     outbox,
     syncStateEntries,
+    pendingExamResults,
   ];
 }
 
@@ -6743,6 +7011,192 @@ typedef $$SyncStateEntriesTableProcessedTableManager =
       SyncStateEntry,
       PrefetchHooks Function()
     >;
+typedef $$PendingExamResultsTableCreateCompanionBuilder =
+    PendingExamResultsCompanion Function({
+      required String id,
+      required String payload,
+      required String createdAt,
+      Value<int> rowid,
+    });
+typedef $$PendingExamResultsTableUpdateCompanionBuilder =
+    PendingExamResultsCompanion Function({
+      Value<String> id,
+      Value<String> payload,
+      Value<String> createdAt,
+      Value<int> rowid,
+    });
+
+class $$PendingExamResultsTableFilterComposer
+    extends Composer<_$AppDatabase, $PendingExamResultsTable> {
+  $$PendingExamResultsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PendingExamResultsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PendingExamResultsTable> {
+  $$PendingExamResultsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PendingExamResultsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PendingExamResultsTable> {
+  $$PendingExamResultsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$PendingExamResultsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PendingExamResultsTable,
+          PendingExamResult,
+          $$PendingExamResultsTableFilterComposer,
+          $$PendingExamResultsTableOrderingComposer,
+          $$PendingExamResultsTableAnnotationComposer,
+          $$PendingExamResultsTableCreateCompanionBuilder,
+          $$PendingExamResultsTableUpdateCompanionBuilder,
+          (
+            PendingExamResult,
+            BaseReferences<
+              _$AppDatabase,
+              $PendingExamResultsTable,
+              PendingExamResult
+            >,
+          ),
+          PendingExamResult,
+          PrefetchHooks Function()
+        > {
+  $$PendingExamResultsTableTableManager(
+    _$AppDatabase db,
+    $PendingExamResultsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PendingExamResultsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PendingExamResultsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PendingExamResultsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PendingExamResultsCompanion(
+                id: id,
+                payload: payload,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String payload,
+                required String createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PendingExamResultsCompanion.insert(
+                id: id,
+                payload: payload,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PendingExamResultsTable, PendingExamResult>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PendingExamResultsTable,
+                    PendingExamResult
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PendingExamResultsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PendingExamResultsTable,
+      PendingExamResult,
+      $$PendingExamResultsTableFilterComposer,
+      $$PendingExamResultsTableOrderingComposer,
+      $$PendingExamResultsTableAnnotationComposer,
+      $$PendingExamResultsTableCreateCompanionBuilder,
+      $$PendingExamResultsTableUpdateCompanionBuilder,
+      (
+        PendingExamResult,
+        BaseReferences<
+          _$AppDatabase,
+          $PendingExamResultsTable,
+          PendingExamResult
+        >,
+      ),
+      PendingExamResult,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6767,4 +7221,6 @@ class $AppDatabaseManager {
       $$OutboxTableTableManager(_db, _db.outbox);
   $$SyncStateEntriesTableTableManager get syncStateEntries =>
       $$SyncStateEntriesTableTableManager(_db, _db.syncStateEntries);
+  $$PendingExamResultsTableTableManager get pendingExamResults =>
+      $$PendingExamResultsTableTableManager(_db, _db.pendingExamResults);
 }

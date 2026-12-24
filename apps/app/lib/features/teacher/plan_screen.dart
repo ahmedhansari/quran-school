@@ -8,6 +8,8 @@ import '../../core/db/app_database.dart';
 import '../../core/db/database_providers.dart';
 import '../../core/progress/next_range.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/auth/session_controller.dart';
+import '../modules/notes_screen.dart';
 import 'halaqa_repository.dart';
 import 'range_editor.dart';
 
@@ -42,6 +44,8 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   late final _minor = TextEditingController(text: '${_plan?.minorReviewPages?.toInt() ?? 0}');
   late final _major = TextEditingController(text: _trim(_majorHizbs(_plan)));
   bool _busy = false;
+
+  String? get _schoolId => switch (ref.watch(sessionProvider)) { Ready(:final membership) => membership?.schoolId, _ => null };
 
   /// The teacher chooses the major review in hizbs, half a hizb at least. A plan
   /// still measured in juz (two hizbs each) is rounded up to the next half.
@@ -125,7 +129,9 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final maxAmount = switch (_unit) { 'thumns' => 16, 'lines' => 150, _ => 286 };
 
     return Scaffold(
-      appBar: AppBar(title: Text('${l10n.planTitle}: ${widget.student.name}')),
+      appBar: AppBar(title: Text('${l10n.planTitle}: ${widget.student.name}'), actions: [
+        NotesAction(schoolId: _schoolId, studentId: widget.student.id, name: widget.student.name),
+      ]),
       body: Form(
         key: _form,
         child: ListView(

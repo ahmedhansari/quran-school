@@ -938,4 +938,265 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get weeklySummaryDayLabel => 'يوم الملخص الأسبوعي';
+
+  @override
+  String get modulesTitle => 'وحدات إضافية';
+
+  @override
+  String get modulesNone => 'لا توجد وحدات مفعّلة لمدرستك';
+
+  @override
+  String get examsTitle => 'الاختبار المستقل';
+
+  @override
+  String get examsReadyTab => 'جاهزون';
+
+  @override
+  String get examsGapTab => 'الفجوة';
+
+  @override
+  String get examsSettingsTab => 'الإعدادات';
+
+  @override
+  String get examsNoneReady => 'لا طالب جاهز للاختبار الآن';
+
+  @override
+  String get examsAssign => 'تعيين ممتحن';
+
+  @override
+  String get examsExaminer => 'الممتحن';
+
+  @override
+  String get examsUnitJuz => 'وحدة الاختبار: كل كم جزءا';
+
+  @override
+  String get examsPassMark => 'حد النجاح من 100';
+
+  @override
+  String get examsNoGap => 'لا نتائج بعد';
+
+  @override
+  String get examsMyTitle => 'اختباراتي';
+
+  @override
+  String get examsNoAssignments => 'لا اختبار معيَّن لك';
+
+  @override
+  String get examsEnterResult => 'تسجيل النتيجة';
+
+  @override
+  String get examsScore => 'الدرجة من 100';
+
+  @override
+  String get examsFromSurah => 'من سورة (رقم)';
+
+  @override
+  String get examsFromAyah => 'من آية';
+
+  @override
+  String get examsToSurah => 'إلى سورة (رقم)';
+
+  @override
+  String get examsToAyah => 'إلى آية';
+
+  @override
+  String get examsPass => 'ناجح';
+
+  @override
+  String get examsRetry => 'يعيد';
+
+  @override
+  String get examsGuardianTitle => 'نتائج الاختبار';
+
+  @override
+  String get examsNoResults => 'لا نتائج اختبار بعد';
+
+  @override
+  String get staffAttendanceTitle => 'حضور الموظفين';
+
+  @override
+  String get staffRecordedToday => 'سجّل اليوم';
+
+  @override
+  String get waitingListTitle => 'قائمة الانتظار';
+
+  @override
+  String get waitingNone => 'لا طلبات';
+
+  @override
+  String get waitingStudentName => 'اسم الطالب';
+
+  @override
+  String get waitingGuardianName => 'اسم ولي الأمر';
+
+  @override
+  String get waitingAccept => 'قبول';
+
+  @override
+  String get waitingReject => 'رفض';
+
+  @override
+  String get waitingWithdraw => 'انسحاب';
+
+  @override
+  String get waitingStatusWaiting => 'ينتظر';
+
+  @override
+  String get waitingStatusAccepted => 'مقبول';
+
+  @override
+  String get waitingStatusRejected => 'مرفوض';
+
+  @override
+  String get waitingStatusWithdrawn => 'منسحب';
+
+  @override
+  String get whatsappConsentTitle => 'إشعارات واتساب عند غياب الابن';
+
+  @override
+  String get messagingTitle => 'المراسلة';
+
+  @override
+  String get messagingNone => 'لا توجد محادثات';
+
+  @override
+  String get messagingNew => 'محادثة جديدة';
+
+  @override
+  String get messagingWithAdmin => 'الإدارة';
+
+  @override
+  String get messagingReviewNotice => 'قد تراجع المدرسة هذه المحادثات';
+
+  @override
+  String get messagingTeacherAway =>
+      'المعلم خارج ساعات الرد، وسيصلك الرد لاحقا';
+
+  @override
+  String get messagingWrite => 'اكتب رسالة';
+
+  @override
+  String get messagingSend => 'إرسال';
+
+  @override
+  String get messagingClosed => 'المحادثة مغلقة';
+
+  @override
+  String get messagingTo => 'إلى';
+
+  @override
+  String get messagingStudent => 'الابن';
+
+  @override
+  String get transfersTitle => 'التحويل بين المدارس';
+
+  @override
+  String get transfersNone => 'لا توجد تحويلات';
+
+  @override
+  String get transfersRedeem => 'إدخال رمز تحويل';
+
+  @override
+  String get transfersCode => 'الرمز';
+
+  @override
+  String get transfersApprove => 'موافقة';
+
+  @override
+  String get transfersComplete => 'إكمال التحويل';
+
+  @override
+  String get transfersIncoming => 'وارد';
+
+  @override
+  String get transfersOutgoing => 'صادر';
+
+  @override
+  String get transfersStatusClaimed => 'بانتظار الموافقة';
+
+  @override
+  String get transfersStatusReady => 'جاهز للإكمال';
+
+  @override
+  String get transfersStatusCompleted => 'مكتمل';
+
+  @override
+  String get transfersGuardianButton => 'رمز تحويل إلى مدرسة أخرى';
+
+  @override
+  String get transfersCodeHelp =>
+      'أعطِ هذا الرمز للمدرسة الجديدة. ينتهي قريبا ويُستعمل مرة واحدة.';
+
+  @override
+  String get reportsTitle => 'تقرير الحلقة';
+
+  @override
+  String get reportsPrint => 'طباعة';
+
+  @override
+  String get reportsStruggling => 'يحتاجون متابعة';
+
+  @override
+  String get reportsStudents => 'الطلاب';
+
+  @override
+  String get reportsSolid => 'الصفحات الراسخة';
+
+  @override
+  String get orgStatsTitle => 'إحصاءات الجهة';
+
+  @override
+  String get orgStatsSuppressed => 'لا تظهر الأرقام لمجموعة صغيرة';
+
+  @override
+  String get orgStatsTotal => 'المجموع';
+
+  @override
+  String get examsSavedOffline =>
+      'حُفظت النتيجة على الجهاز وستُرسل عند عودة الاتصال';
+
+  @override
+  String get examsPendingBanner => 'نتائج بانتظار الإرسال';
+
+  @override
+  String get examsSendNow => 'أرسل الآن';
+
+  @override
+  String get notesTitle => 'ملاحظات';
+
+  @override
+  String get notesNone => 'لا توجد ملاحظات';
+
+  @override
+  String get notesAdd => 'ملاحظة جديدة';
+
+  @override
+  String get notesBody => 'نص الملاحظة';
+
+  @override
+  String get notesAudio => 'ملاحظة صوتية';
+
+  @override
+  String get notesAudioGone => 'حُذف التسجيل بعد مدة الحفظ';
+
+  @override
+  String get voiceTitle => 'ملاحظة صوتية';
+
+  @override
+  String get voiceRecord => 'ابدأ التسجيل';
+
+  @override
+  String get voiceStop => 'إيقاف';
+
+  @override
+  String get voiceSend => 'إرسال';
+
+  @override
+  String get voiceDiscard => 'تجاهل';
+
+  @override
+  String get voiceNoPermission => 'لا يوجد إذن للميكروفون';
+
+  @override
+  String get voiceMax => 'الحد الأقصى 60 ثانية';
 }
