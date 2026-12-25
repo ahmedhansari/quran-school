@@ -1,17 +1,14 @@
-# quran_school_app
+# التطبيق · App
 
-A new Flutter project.
+تطبيق Flutter للمعلم والمدير وولي الأمر، عربي أولًا ويعمل دون اتصال. خطوات التشغيل في [README الرئيسي](../../README.md#التشغيل-محليًا).
 
-## Getting Started
+يتصل التطبيق افتراضيًا بـ `http://localhost:3000/api/v1`. لتغيير العنوان، مثلًا عند التجربة من محاكي أندرويد:
 
-This project is a starting point for a Flutter application.
+```bash
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000/api/v1
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| الأمر | الغرض |
+| --- | --- |
+| `dart run build_runner build --delete-conflicting-outputs` | توليد كود قاعدة البيانات المحلية |
+| `flutter analyze` / `flutter test` | الفحص والاختبارات |
