@@ -1,0 +1,60 @@
+# Daily encrypted backup of the production database, kept OUTSIDE the server (T101 script, spec 003 hosting).
+# Needs the repository secrets:
+#   BACKUP_DATABASE_URL    Neon direct connection string of the owner role (read access is enough)
+#   BACKUP_AGE_RECIPIENT   the PUBLIC key (starts with age1...). The private key stays with Ahmed.
+# Optional, a second copy in the S3-compatible bucket: BACKUP_S3_BUCKET, BACKUP_S3_ENDPOINT,
+#   BACKUP_S3_ACCESS_KEY_ID, BACKUP_S3_SECRET_ACCESS_KEY.
+# Restore: docs/deploy-free.md.
+name: Backup daily
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      BACKUP_AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
+      BACKUP_DIR: ${{ runner.temp }}/backups
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop if the secrets are missing (a silent run with no backup is worse than a red one)
+        run: |
+          [ -n "$BACKUP_DATABASE_URL" ] || { echo "::error::BACKUP_DATABASE_URL secret is missing"; exit 1; }
+          [ -n "$BACKUP_AGE_RECIPIENT" ] || { echo "::error::BACKUP_AGE_RECIPIENT secret is missing"; exit 1; }
+          case "$BACKUP_AGE_RECIPIENT" in age1*) ;; *) echo "::error::BACKUP_AGE_RECIPIENT must be the PUBLIC key (age1...)"; exit 1;; esac
+      - name: Tooling (age, pg_dump 17)
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -q && sudo apt-get install -y -q age postgresql-client-17
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - name: Back up
+        id: dump
+        run: |
+          file=$(apps/server/scripts/backup.sh)
+          test -s "$file"
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup-${{ github.run_id }}
+          path: ${{ steps.dump.outputs.file }}
+          retention-days: 30
+          if-no-files-found: error
+      - name: Second copy in the bucket (optional)
+        if: ${{ env.BUCKET != '' }}
+        run: aws s3 cp "${{ steps.dump.outputs.file }}" "s3://$BUCKET/backups/" --endpoint-url "$ENDPOINT"
+        env:
+          BUCKET: ${{ secrets.BACKUP_S3_BUCKET }}
+          ENDPOINT: ${{ secrets.BACKUP_S3_ENDPOINT }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto

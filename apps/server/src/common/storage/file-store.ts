@@ -1,7 +1,7 @@
 import { Global, Module } from '@nestjs/common';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, normalize, sep } from 'node:path';
-import { tmpdir } from 'node:os';
+import { fileStoreFromEnv } from './s3-file-store.js';
 
 export const FILE_STORE = Symbol('FILE_STORE');
 
@@ -37,7 +37,7 @@ export class LocalFileStore implements FileStore {
 
 @Global()
 @Module({
-  providers: [{ provide: FILE_STORE, useFactory: (): FileStore => new LocalFileStore(process.env.FILE_STORE_DIR ?? join(tmpdir(), 'quran-school-files')) }],
+  providers: [{ provide: FILE_STORE, useFactory: (): FileStore => fileStoreFromEnv(process.env) }],
   exports: [FILE_STORE],
 })
 export class StorageModule {}

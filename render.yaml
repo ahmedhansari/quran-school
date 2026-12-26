@@ -1,0 +1,70 @@
+# Free hosting on Render (see docs/deploy-free.md). Create it with: Render dashboard → New → Blueprint → this repository.
+# The database is Neon (free PostgreSQL) and the files go to a free S3-compatible bucket: their keys are typed in the
+# Render dashboard (the values marked `sync: false`), never written here.
+services:
+  - type: web
+    name: quran-school-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./apps/server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # One proxy stands in front of the server; without this every phone looks like one address to the rate limit.
+      - key: TRUST_PROXY
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: EXPORT_SIGNING_SECRET
+        generateValue: true
+      # Password of the `app_user` role the server connects as. Generated once; the start script sets the role to it.
+      - key: APP_DB_PASSWORD
+        generateValue: true
+      # Neon: the DIRECT connection string (not the "pooled" one) of the owner role.
+      - key: MIGRATION_DATABASE_URL
+        sync: false
+      # The first platform admin, created at start if missing. Delete the password variable after the first sign-in.
+      - key: PLATFORM_ADMIN_PHONE
+        sync: false
+      - key: PLATFORM_ADMIN_NAME
+        value: مشرف المنصة
+      - key: PLATFORM_ADMIN_PASSWORD
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: quran-school-redis
+          property: connectionString
+      # Voice notes and exports: the disk of a free service is wiped at every restart, so they live in a bucket.
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: SCHOOL_JOBS_SCHEDULE
+        value: "on"
+      - key: STORAGE_CLEANUP_SCHEDULE
+        value: "on"
+      - key: NOTES_RETENTION_SCHEDULE
+        value: "on"
+      - key: EXTERNAL_DISPATCH_SCHEDULE
+        value: "on"
+      - key: ORG_STATS_SCHEDULE
+        value: "on"
+  - type: keyvalue
+    name: quran-school-redis
+    plan: free
+    region: frankfurt
+    # Empty: reachable only from the services of this account, never from the internet.
+    ipAllowList: []
+    maxmemoryPolicy: noeviction
+    persistenceMode: off
